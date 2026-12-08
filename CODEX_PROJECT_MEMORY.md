@@ -7,7 +7,7 @@
 - ArkTS + ArkUI，Stage 模型，单 `entry` HAP；包名 `com.example.sortingline`。
 - 固定 HarmonyOS SDK `5.0.5(17)`，target 与 compatible 相同，SDK 包版本 `5.0.5.165`。保留工程模型和依赖，不擅自升级。
 - 五页面：运行总览、设备管理、分拣规则、统计与日志、仿真设置。
-- 第一阶段方案：`docs/TECHNICAL_DESIGN.md`，用户已确认，开始 M1。需求说明书见 `docs/REQUIREMENTS.md`。
+- 第一阶段方案：`docs/TECHNICAL_DESIGN.md`，用户已确认，M1 已完成，M2 尚未开始。需求说明书见 `docs/REQUIREMENTS.md`。
 
 ## 已确定的业务方案
 
@@ -54,3 +54,11 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - 条件校验用阈值及相邻整数克覆盖比较结果，检查规则是否可满足及被单条高优先级规则完全覆盖；覆盖只警告。规则决策为独立标量快照，规则编辑不影响已产生的决策。
 - 工程基线 Commit：`60ca54a`，M1 Commit：`b1c6adf`。模块通过后按授权本地提交并推送 GitHub。
 - 临时内容放根目录 `codex-work/`，完成后清理无用内容；不要提交构建缓存、依赖、IDE 个人配置或本地签名材料。
+
+## 接续入口
+
+- 用户于 2026-12-08 明确要求今天暂停开发，后续继续；暂停期间不主动启动后续模块。
+- 下次在本聊天或本项目中继续时，从 M2 开始：读取现有模型及 RuleEngine，完成 RDB 建表与版本管理、规则/配置仓储、运行检查点与事务恢复；再验证保存、重启、回滚和幂等。
+- 开始前检查 Git 工作区和模拟器连接，保留用户新增修改；模拟器可以关闭，下次测试前重新启动即可。
+- 已完成代码和模拟器验证已推送，业务验证提交为 `25334f1`。继续沿用 API 17 和现有 Stage 工程；业务页面尚未实现，当前 Hello World 属正常模板。
+- 后续各模块验证通过后自动提交并推送的授权持续有效，无需重复询问。
