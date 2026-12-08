@@ -1,0 +1,48 @@
+# SortingLine 项目记忆
+
+## 项目与边界
+
+- 项目：智能分拣线控制与仿真系统，个人独立完成的 HarmonyOS 期末大作业。
+- 根目录：`D:\HarmonyOS_Projects\SortingLine`。
+- ArkTS + ArkUI，Stage 模型，单 `entry` HAP；包名 `com.example.sortingline`。
+- 固定 HarmonyOS SDK `5.0.5(17)`，target 与 compatible 相同，SDK 包版本 `5.0.5.165`。保留工程模型和依赖，不擅自升级。
+- 五页面：运行总览、设备管理、分拣规则、统计与日志、仿真设置。
+- 第一阶段方案：`docs/TECHNICAL_DESIGN.md`，用户已确认，开始 M1。需求说明书见 `docs/REQUIREMENTS.md`。
+
+## 已确定的业务方案
+
+- 设备/测量使用 Mock，分拣判断、运动、联锁与持久化实际执行；2D 等距 Canvas 场景由唯一业务状态驱动。
+- 每件货物显示编号、识别颜色、重量、命中规则、计划出口与实际出口；颜色/重量源属性和测量值分离。
+- 颜色/重量规则支持 ALL/ANY、多条件、数字小者优先；识别成功时锁定规则集版本与决策；默认去向为待处理区。
+- 示例规则：红色且 >5000g → A；红色 → B；蓝色 → C；其余 → 待处理。
+- 模拟堵塞、颜色传感器故障、分流机构故障；故障解除、报警确认、用户继续分开，多故障全部解除才可恢复。
+- 首版沿用 ArkUI V1 状态管理；一个应用级 Controller 串行协调，纯规则/仿真逻辑与 UI、存储分离。
+- 设计选用 ArkData RDB 保存规则、配置、结果、日志、故障与检查点，Preferences 仅保存界面偏好。
+- 结果/事件/检查点同事务、唯一键避免重复计数；后台暂停，重启恢复为暂停或故障，不自动运行。
+
+## 本机工具链与有效命令
+
+- DevEco Studio `5.0.13.240`：`D:\DevEco Studio\DevEco Studio`。
+- 内置 Node `18.20.1`；Hvigor 与 OHOS Plugin `5.17.6`；工程 modelVersion `5.0.5`。
+- 测试依赖已安装：`@ohos/hypium 1.0.21`、`@ohos/hamock 1.0.0`；生产依赖为空。
+- 页面入口：`entry/src/main/ets/entryability/EntryAbility.ets` 加载 `pages/Index`；路由表 `entry/src/main/resources/base/profile/main_pages.json`。
+- 在根目录运行以下命令已成功生成未签名 HAP（2026-12-08，基线模板编译约 34 秒）。命令中的变量仅影响当前进程：
+
+```powershell
+$env:DEVECO_SDK_HOME = 'D:\DevEco Studio\DevEco Studio\sdk'
+$env:JAVA_HOME = 'D:\DevEco Studio\DevEco Studio\jbr'
+$env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco Studio\tools\ohpm\bin;' + $env:PATH
+& 'D:\DevEco Studio\DevEco Studio\tools\node\node.exe' 'D:\DevEco Studio\DevEco Studio\tools\hvigor\bin\hvigorw.js' --mode module -p product=default -p module=entry@default -p buildMode=debug -p enableSignTask=false assembleHap --no-daemon
+```
+
+- 构建产物：`entry/build/default/outputs/default/entry-default-unsigned.hap`；构建日志在 `.hvigor/outputs/build-logs/build.log`。
+- 检查设备：`& 'D:\DevEco Studio\DevEco Studio\sdk\default\openharmony\toolchains\hdc.exe' list targets`。
+- 本地纯逻辑测试可使用相同工具链和参数，将 `assembleHap` 换成 `test`，由 SDK Previewer 执行 Hypium，不需要已连接模拟器。实际结果在 `entry/.test/default/intermediates/test/coverage_data/test_result.txt`；需核对结果而非仅看构建成功。原模板的 1 条示例已实际通过，此结果不代表业务测试。
+
+## Git、验证与下一步
+
+- 用户已明确授权：后续每个开发模块编译及必要测试通过后自动 `git add`、`git commit`，清晰说明；不包含推送或发布。
+- 已建立本地 Git 仓库，分支 `main`，远端 `origin` 为 `https://github.com/song412-clod/Sortingline.git`。用户明确指定提交姓名“宋毅”及其 GitHub 已验证 QQ 邮箱，身份仅配置当前仓库，读取方式为 `git config --local user.name/user.email`。
+- 当前签名配置为空，未连接模拟器/设备。基线只验证 ArkTS/资源/HAP 编译，尚无设备运行或测试通过证据。
+- 下一步：完成 M1 的模型、输入校验、规则引擎和正常/边界/异常测试。设备存储/生命周期/UI 模块必须实际验证后才能标记通过并提交。
+- 临时内容放根目录 `codex-work/`，完成后清理无用内容；不要提交构建缓存、依赖、IDE 个人配置或本地签名材料。
