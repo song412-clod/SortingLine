@@ -1,0 +1,50 @@
+export enum CargoColor {
+  UNKNOWN = 'UNKNOWN', RED = 'RED', BLUE = 'BLUE', YELLOW = 'YELLOW', OTHER = 'OTHER'
+}
+
+export enum ExitId {
+  NONE = 'NONE', A = 'A', B = 'B', C = 'C', PENDING = 'PENDING'
+}
+
+export enum MeasurementStatus {
+  PENDING = 'PENDING', VALID = 'VALID', INVALID = 'INVALID'
+}
+
+export enum DataQuality {
+  UNKNOWN = 'UNKNOWN', GOOD = 'GOOD', FAULT = 'FAULT', STALE = 'STALE'
+}
+
+export enum CargoStage {
+  QUEUED = 'QUEUED', CONVEYING = 'CONVEYING', READING = 'READING',
+  IDENTIFIED = 'IDENTIFIED', DIVERTING = 'DIVERTING', EXITING = 'EXITING',
+  COMPLETED = 'COMPLETED', FAILED = 'FAILED', CANCELLED = 'CANCELLED'
+}
+
+export enum RouteId {
+  MAIN = 'MAIN', A = 'A', B = 'B', C = 'C', PENDING = 'PENDING'
+}
+
+export enum ConditionField { COLOR = 'COLOR', WEIGHT = 'WEIGHT' }
+export enum CompareOperator { EQ = 'EQ', NE = 'NE', GT = 'GT', GE = 'GE', LT = 'LT', LE = 'LE' }
+export enum MatchMode { ALL = 'ALL', ANY = 'ANY' }
+export enum DecisionStatus { UNDECIDED = 'UNDECIDED', MATCHED = 'MATCHED', DEFAULT = 'DEFAULT', BLOCKED = 'BLOCKED' }
+export enum DeviceHealth { HEALTHY = 'HEALTHY', OFFLINE = 'OFFLINE', FAULTED = 'FAULTED' }
+export enum SensorType { PRESENCE = 'PRESENCE', COLOR = 'COLOR', WEIGHT = 'WEIGHT' }
+export enum MotionState { STOPPED = 'STOPPED', RUNNING = 'RUNNING', PAUSED = 'PAUSED' }
+export enum DiverterPhase { IDLE = 'IDLE', SWITCHING = 'SWITCHING', HOLDING = 'HOLDING' }
+export enum RunMode { MANUAL = 'MANUAL', AUTO = 'AUTO' }
+export enum LineStatus {
+  LOADING = 'LOADING', IDLE = 'IDLE', RUNNING = 'RUNNING', PAUSED = 'PAUSED',
+  STOPPED = 'STOPPED', FAULTED = 'FAULTED', RECOVERY_REQUIRED = 'RECOVERY_REQUIRED'
+}
+export enum FaultType {
+  CONVEYOR_JAM = 'CONVEYOR_JAM', COLOR_SENSOR = 'COLOR_SENSOR', DIVERTER = 'DIVERTER',
+  INVALID_MEASUREMENT = 'INVALID_MEASUREMENT', STORAGE = 'STORAGE'
+}
+export enum FaultSeverity { WARNING = 'WARNING', BLOCKING = 'BLOCKING' }
+export enum LogLevel { INFO = 'INFO', WARNING = 'WARNING', ERROR = 'ERROR' }
+export enum LogType {
+  OPERATION = 'OPERATION', CARGO_CREATED = 'CARGO_CREATED', MEASUREMENT = 'MEASUREMENT',
+  DECISION = 'DECISION', COMPLETED = 'COMPLETED', CANCELLED = 'CANCELLED',
+  FAULT_RAISED = 'FAULT_RAISED', FAULT_CLEARED = 'FAULT_CLEARED', FAULT_ACKNOWLEDGED = 'FAULT_ACKNOWLEDGED'
+}
