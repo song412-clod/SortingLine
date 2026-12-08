@@ -41,12 +41,12 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 
 ## Git、验证与下一步
 
-- 用户已明确授权：后续每个开发模块编译及必要测试通过后自动 `git add`、`git commit`，清晰说明；不包含推送或发布。
+- 用户已明确授权：立即推送现有提交；后续每个开发模块编译及必要测试通过后自动 `git add`、`git commit`、`git push`，清晰说明修改和验证结果。推送至当前项目的 origin；合并、强推、发布另按用户明确指令执行。
 - 已建立本地 Git 仓库，分支 `main`，远端 `origin` 为 `https://github.com/song412-clod/Sortingline.git`。用户明确指定提交姓名“宋毅”及其 GitHub 已验证 QQ 邮箱，身份仅配置当前仓库，读取方式为 `git config --local user.name/user.email`。
 - 当前签名配置为空，未连接模拟器/设备。基线只验证 ArkTS/资源/HAP 编译，尚无设备运行或测试通过证据。
 - M1 已实现 models、InputValidator、RuleEngine 与默认规则；35 条 Hypium 业务测试在 API 17 SDK Previewer 实际全部通过，应用 ArkTS/HAP 编译通过。证据见 `docs/TEST_RECORDS.md`、`docs/test-evidence/m1-hypium-result.txt`。
 - 当前业务尚未接入页面，仍为模板。后续按 M2 实现 RDB、配置仓储和恢复；存储/生命周期/UI 模块必须实际设备验证后才能标记通过并提交。
 - 规则采用 1—4 个扁平 ALL/ANY 条件，上限 50 条；有效优先级为 1—N 唯一排列。空规则集合法；未知/异常读数 BLOCKED，出口 NONE；无命中才 DEFAULT/PENDING。
 - 条件校验用阈值及相邻整数克覆盖比较结果，检查规则是否可满足及被单条高优先级规则完全覆盖；覆盖只警告。规则决策为独立标量快照，规则编辑不影响已产生的决策。
-- 工程基线 Commit：`60ca54a`。模块完成后按授权在本地提交，不自动推送。
+- 工程基线 Commit：`60ca54a`，M1 Commit：`b1c6adf`。模块通过后按授权本地提交并推送 GitHub。
 - 临时内容放根目录 `codex-work/`，完成后清理无用内容；不要提交构建缓存、依赖、IDE 个人配置或本地签名材料。
