@@ -1,0 +1,31 @@
+{
+  "Device": "127.0.0.1:5555",
+  "ApiVersion": "17",
+  "SystemVersion": "emulator 5.0.1.121(SP1DEVC00E120R4P11log)",
+  "Architecture": "x86_64",
+  "BundleName": "com.example.sortingline",
+  "Ability": "EntryAbility",
+  "Checks": [
+    {
+      "Stage": "initial_load",
+      "NodeId": "HelloWorld",
+      "Expected": "Hello World",
+      "Actual": "Hello World",
+      "Passed": true
+    },
+    {
+      "Stage": "after_click",
+      "NodeId": "HelloWorld",
+      "Expected": "Welcome",
+      "Actual": "Welcome",
+      "Passed": true
+    },
+    {
+      "Stage": "after_process_restart",
+      "NodeId": "HelloWorld",
+      "Expected": "Hello World",
+      "Actual": "Hello World",
+      "Passed": true
+    }
+  ]
+}

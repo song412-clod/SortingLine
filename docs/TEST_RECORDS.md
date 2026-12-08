@@ -40,4 +40,36 @@
 
 独立执行应用 `assembleHap`，退出码 0，耗时 `15 s 46 ms`，ArkTS 和未签名 HAP 打包通过。原始构建日志由 Hvigor 保存在 `.hvigor/outputs/build-logs/build.log`；可复用测试报告在 `entry/.test/default/outputs/test/reports/index.html`。上述生成目录不提交 Git。
 
-本阶段没有真机/模拟器安装运行记录；页面仍为工程模板。SDK Previewer 纯逻辑测试不能代替后续存储、生命周期、动画和 UI 的设备验证。
+上述首次测试使用 SDK Previewer；同一批用例随后也在 API 17 模拟器执行，结果见下节。页面仍为工程模板，后续存储、动画和业务 UI 需要分别验证。
+
+## M1 补充：API 17 模拟器验证
+
+执行日期：2026-12-08。设备目标 `127.0.0.1:5555`，架构 `x86_64`，`const.ohos.apiversion` 返回 `17`。系统软件版本字符串为 `emulator 5.0.1.121(SP1DEVC00E120R4P11log)`；该字符串与工程 SDK 包版本不是同一字段，实际 API 兼容性以系统报告的 API 17 和实际安装运行为依据。
+
+### 安装、启动与模板交互
+
+- 未签名应用 HAP 安装返回 `install bundle successfully`。
+- 启动 `com.example.sortingline/EntryAbility` 返回 `start ability successfully`，页面树确认加载 `pages/Index`。
+- 自动读取 UI 节点 `HelloWorld`：初始为 `Hello World`；点击实际节点区域后变为 `Welcome`。
+- 强制停止本应用进程后重新启动，页面重新显示 `Hello World`；日志确认重新执行 onCreate、onWindowStageCreate、onForeground，内容加载成功。
+- 结构化结果：[m1-emulator-smoke.json](test-evidence/m1-emulator-smoke.json)。仅验证模板调试链路，不代表业务持久化测试。
+
+### 业务用例在模拟器执行
+
+设备测试入口导入同一套 DomainModels、InputValidator、RuleEngine 测试，不复制测试或替换业务实现。
+
+使用现有工具链，以 `entry@ohosTest` 目标构建 HAP，ArkTS 及打包通过，`BUILD SUCCESSFUL in 16 s 936 ms`。安装测试 HAP 后执行：
+
+```text
+hdc -t 127.0.0.1:5555 shell aa test -b com.example.sortingline -m entry_test -s unittest OpenHarmonyTestRunner -w 30
+```
+
+实际输出：
+
+```text
+Tests run: 35, Failure: 0, Error: 0, Pass: 35, Ignore: 0
+OHOS_REPORT_CODE: 0
+TestFinished-ResultCode: 0
+```
+
+完整原始输出：[m1-emulator-result.txt](test-evidence/m1-emulator-result.txt)。未添加新业务依赖、未升级 SDK、未更改签名。测试生成物保留在已忽略的构建目录；模拟器上的本次临时页面树文件已清理。
