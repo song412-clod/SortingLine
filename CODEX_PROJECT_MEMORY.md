@@ -7,7 +7,7 @@
 - ArkTS + ArkUI，Stage 模型，单 `entry` HAP；包名 `com.example.sortingline`。
 - 固定 HarmonyOS SDK `5.0.5(17)`，target 与 compatible 相同，SDK 包版本 `5.0.5.165`。保留工程模型和依赖，不擅自升级。
 - 五页面：运行总览、设备管理、分拣规则、统计与日志、仿真设置。
-- 第一阶段方案：`docs/TECHNICAL_DESIGN.md`，用户已确认，M1 已完成，M2 尚未开始。需求说明书见 `docs/REQUIREMENTS.md`。
+- 第一阶段方案：`docs/TECHNICAL_DESIGN.md`，用户已确认，M1、M2 已完成。需求说明书见 `docs/REQUIREMENTS.md`。
 
 ## 已确定的业务方案
 
@@ -49,16 +49,23 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - 工程签名配置仍为空；API 17 模拟器已实际验证未签名 HAP 安装、EntryAbility 启动、模板点击反馈和进程重启。此结论不代表真机签名已配置。
 - M1 已实现 models、InputValidator、RuleEngine 与默认规则；35 条 Hypium 业务测试在 API 17 SDK Previewer 实际全部通过，应用 ArkTS/HAP 编译通过。证据见 `docs/TEST_RECORDS.md`、`docs/test-evidence/m1-hypium-result.txt`。
 - M1 的同一批 35 条测试已在 API 17 模拟器实际全部通过（35/35，失败/错误/忽略均 0，TestFinished-ResultCode 0）。证据见 `docs/test-evidence/m1-emulator-result.txt`，模板交互检查见 `m1-emulator-smoke.json`。存储、动画和业务页面仍未实现，不能据此声称这些已验证。
-- 当前业务尚未接入页面，仍为模板。后续按 M2 实现 RDB、配置仓储和恢复；存储/生命周期/UI 模块必须实际设备验证后才能标记通过并提交。
+- M2 已实现 `storage/`、`StorageService`、配置模型，EntryAbility 启动调用真实存储初始化。界面仍为模板；运行控制、后台暂停/周期保存、恢复按钮在 M3/M4 接入。
+- M2 累计 70 条测试在 API 17 模拟器全部通过（35 条 M1 + 10 条 codec + 23 条数据库 + 2 条恢复）；另外分两次进程执行 Seed/Verify，中间 force-stop，确认不同 PID 下恢复、旧规则决策、故障、位置、配置、偏好和计数正确。证据在 `docs/test-evidence/m2-*`。
+- API 17 沙箱编译曾报 SDK 资源 DLL 加载失败（126），同一现有工具链在获准的沙箱外编译通过；不因此修改 SDK。数据库测试应取 `(await abilityDelegator.getCurrentTopAbility()).context`，getAppContext 在本机 RDB 返回 Illegal context。
 - 规则采用 1—4 个扁平 ALL/ANY 条件，上限 50 条；有效优先级为 1—N 唯一排列。空规则集合法；未知/异常读数 BLOCKED，出口 NONE；无命中才 DEFAULT/PENDING。
 - 条件校验用阈值及相邻整数克覆盖比较结果，检查规则是否可满足及被单条高优先级规则完全覆盖；覆盖只警告。规则决策为独立标量快照，规则编辑不影响已产生的决策。
 - 工程基线 Commit：`60ca54a`，M1 Commit：`b1c6adf`。模块通过后按授权本地提交并推送 GitHub。
 - 临时内容放根目录 `codex-work/`，完成后清理无用内容；不要提交构建缓存、依赖、IDE 个人配置或本地签名材料。
 
-## 接续入口
+## M2 存储约定与接续入口
 
-- 用户于 2026-12-08 明确要求今天暂停开发，后续继续；暂停期间不主动启动后续模块。
-- 下次在本聊天或本项目中继续时，从 M2 开始：读取现有模型及 RuleEngine，完成 RDB 建表与版本管理、规则/配置仓储、运行检查点与事务恢复；再验证保存、重启、回滚和幂等。
+- 用户于 2026-12-10 已要求继续并完成 M2，此前暂停指令已结束。下一阶段从 M3 开始：实现 Controller、固定步进仿真、工位流程、设备联锁与故障状态机，调用 M2 仓储接口，不重建项目或替换 SDK。
+- `Database` 每实例一个连接和串行队列；所有仓储共用该实例，禁止嵌套事务或在外部另开并行写连接。建表版本 1，`allowRebuild=false`，未知版本/损坏数据保留并报告。
+- 实际表：schema_meta、rule_sets（整版本 JSON）、configuration（设备/仿真完整快照）、sessions、runtime_checkpoint、cargo_results、fault_records、run_logs。规则版本为最大版本，历史不覆盖；会话自增 ID 与序列组合生成货物 ID。
+- `RuntimeTransition` 是原子保存接口：checkpoint/events/results/可选 configuration。检查点包含 configurationRevision；已有现场的配置变更必须走此接口。事件序列连续，结果与日志同事务，revision 重试一致才幂等；在途货物消失必须有终结结果，未处理故障不能直接移除。
+- RDB 查询可能使用读连接；事务内保存新配置后，用已校验的配置快照校验检查点，不重新查询未提交配置。该行为、结果/日志/检查点整体回滚、配置回滚均已设备测试。
+- 恢复返回 EMPTY/RESTORED/RECOVERY_REQUIRED，成功恢复后停止驱动、保持暂停/故障、清除旧传感器读数，保留已识别决策；原检查点不被覆盖。故障重建成 DeviceFault 实例，保留 isBlocking 方法。
+- 下次先读模型和 `RuntimeRepository/StorageCodec/StorageService`。设备参数的 speedMmPerSec、minGapMm 和传感器配置须与检查点一致；M3 的工艺计时/识别/机构动作剩余量若新增字段，需同步 codec 和测试。
 - 开始前检查 Git 工作区和模拟器连接，保留用户新增修改；模拟器可以关闭，下次测试前重新启动即可。
-- 已完成代码和模拟器验证已推送，业务验证提交为 `25334f1`。继续沿用 API 17 和现有 Stage 工程；业务页面尚未实现，当前 Hello World 属正常模板。
+- M1 模拟器验证提交为 `25334f1`。M2 后按模块验证并推送；当前 Hello World 属正常模板，业务页面与动画仍未实现。
 - 后续各模块验证通过后自动提交并推送的授权持续有效，无需重复询问。

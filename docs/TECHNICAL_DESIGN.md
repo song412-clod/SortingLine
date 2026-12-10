@@ -423,10 +423,9 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 | 表 | 内容 |
 | --- | --- |
 | `schema_meta` | 数据版本与迁移记录 |
-| `rule_sets` / `rules` | 不可变版本的规则集、条件 JSON 与当前有效版本标记 |
-| `device_configs` | 设备参数与启用配置 |
-| `simulation_configs` | 生成配置、随机种子与范围 |
-| `sessions` | 会话、工艺运行时间与状态摘要 |
+| `rule_sets` | 不可变版本规则集 JSON，最大版本为当前有效版本；保留历史供在途决策核查 |
+| `configuration` | 单条带 revision 的配置快照，包含设备参数与仿真配置，避免分别保存造成版本不一致 |
+| `sessions` | 数据库自增会话编号、创建时间、工艺运行时间；会话编号参与货物唯一 ID |
 | `cargo_results` | 终结货物与测量、决策快照、实际出口；`cargo_id` 唯一 |
 | `fault_records` | 故障产生、解除、确认及当前活动状态 |
 | `run_logs` | 有序业务事件，`session_id + event_sequence` 唯一 |
@@ -445,6 +444,7 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 - 全部业务写入走单一串行队列。使用本机已存在的 `beginTransaction/commit/rollBack` 与 SQL Promise 重载，在事务结束前不插入其他写操作。
 - 保存失败回滚，不更新已提交 revision，不丢弃待提交事件；暂停并允许幂等重试。事务成功后才对外发布完成事件与统计变更。
 - 每件货物结果使用唯一键，事件使用唯一序列；相同恢复/重试不会增加第二条完成记录。
+- M2 设备验证发现：RDB 事务中的查询可能使用读连接，无法读到本事务尚未提交的新配置。配置更新事务使用已校验的写入快照核查新检查点，提交后再正常查询；该路径和写入失败回滚均有设备用例覆盖。
 
 ### 12.3 启动恢复
 
@@ -478,7 +478,7 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 提交规则：
 
 - 首次建立仓库前读取 `.gitignore` 并排除构建缓存、依赖、IDE 个人配置、临时目录和本地签名材料；保留必要源码、资源、锁文件和文档。
-- 本机尚无可读取的 Git 姓名/邮箱。首次 Commit 前询问用户指定的姓名和 GitHub 关联邮箱；只配置当前仓库，不猜测、不修改全局身份。
+- Git 提交身份已按用户明确提供的姓名和已验证邮箱配置在当前仓库，后续沿用，不修改全局身份。
 - 先提交模板/文档基线，后按模块形成可核查的实际贡献。使用明确路径 `git add <本模块文件>`，检查暂存差异后提交，不自动夹带无关修改。
 - 单元测试、设备测试、编译分别记录。编译通过不代表业务测试通过；必要测试未运行或失败时不将模块标为验收通过，不提交“通过”记录。
 - 存储、生命周期与 UI 模块需要模拟器/设备。若无法运行必要测试，说明具体阻碍并保持模块待验收。
@@ -528,3 +528,16 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 保存示例规则 → 手动生成红色 6000g、红色 5000g、蓝色和其他颜色货物 → 启动并观察识别信息、A/B/C/待处理分流 → 调速与暂停/继续 → 运行中修改规则并验证新旧货物版本差异 → 注入三种设备故障并分别解除、确认、恢复 → 查看真实统计与日志 → 关闭重启并核对配置、历史、故障和在途暂停恢复。
 
 这一流程通过后，再整理真实运行截图、录屏、需求文档与个人 Git 提交证据，用于期末报告；不将效果图或模拟测试预期作为实际运行结果。
+
+## 16. M2 已落地的接口和接入边界
+
+- `StorageService.open(context, databaseName?)` 初始化数据库、默认配置/规则并提供 `rules/configurations/runtime/logs` 仓储及 `recovery` 结果。默认数据只在完全空库建立；已有历史但配置缺失时拒绝用默认数据覆盖。
+- `RuleRepository.load/loadVersion/saveVersion` 保留不可变历史；保存版本必须为当前最大版本加一。
+- `ConfigurationRepository.load/save` 保存带 revision 的完整配置；已有检查点时通过 `RuntimeTransition.configuration` 与新现场一起保存。
+- `RuntimeRepository.beginSession` 创建持久化自增会话 ID；`commitTransition(RuntimeTransition)` 事务保存检查点、事件、终结货物和可选配置，返回 true 表示新提交，false 表示完全相同的幂等重试。
+- `RuntimeTransition` 包含 `checkpoint/events/results/configuration`。检查点增加 `configurationRevision`；现场 revision、事件序列、配置引用必须一致。
+- `RuntimeRepository.restore` 返回 EMPTY、RESTORED 或 RECOVERY_REQUIRED，恢复不修改保存的原始检查点。错误数据不自动清空；成功恢复时重建对象方法并归一为暂停/故障和停止驱动。
+- `RuntimeRepository.statistics` 读取按出口/终结状态聚合的计数与工艺时间；`LogRepository.query` 提供时间、货物、会话、级别、类型筛选及复合游标分页。图表时间桶属于 M6。
+- `PreferencesStore` 保存界面偏好并等待 flush。建表版本为 1，禁用数据库自动重建；未来迁移必须显式实现并测试，不降低或重置未知版本。
+- `EntryAbility` 已调用真实存储初始化并记录结果；仿真运行状态、后台暂停、两秒周期保存和用户恢复操作将在 M3 Controller/M4 页面接入，M2 没有假造这些未实现行为。
+- 模拟器数据库测试使用当前顶层 UIAbility 的 Context；ApplicationContext 不作为本机 RDB 设备测试上下文。

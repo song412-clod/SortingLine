@@ -46,6 +46,7 @@ export class SimulationState {
 
 export class RuntimeCheckpoint {
   schemaVersion: number = 1;
+  configurationRevision: number = 1;
   sessionId: string = '';
   stateRevision: number = 0;
   lastEventSequence: number = 0;

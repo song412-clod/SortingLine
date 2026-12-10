@@ -1,0 +1,10 @@
+{
+  "Device": "127.0.0.1:5555",
+  "ApiVersion": 17,
+  "SeedProcessId": "13629",
+  "StopResult": "force stop process successfully.",
+  "VerifyProcessId": "13801",
+  "DifferentProcess": true,
+  "SeedPassed": true,
+  "VerifyPassed": true
+}
