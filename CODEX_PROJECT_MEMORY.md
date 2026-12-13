@@ -7,7 +7,7 @@
 - ArkTS + ArkUI，Stage 模型，单 `entry` HAP；包名 `com.example.sortingline`。
 - 固定 HarmonyOS SDK `5.0.5(17)`，target 与 compatible 相同，SDK 包版本 `5.0.5.165`。保留工程模型和依赖，不擅自升级。
 - 五页面：运行总览、设备管理、分拣规则、统计与日志、仿真设置。
-- 第一阶段方案：`docs/TECHNICAL_DESIGN.md`，用户已确认，M1、M2 已完成。需求说明书见 `docs/REQUIREMENTS.md`。
+- 第一阶段方案：`docs/TECHNICAL_DESIGN.md`，用户已确认，M1、M2、M3 已完成。需求说明书见 `docs/REQUIREMENTS.md`。
 
 ## 已确定的业务方案
 
@@ -40,7 +40,7 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - 本地纯逻辑测试可使用相同工具链和参数，将 `assembleHap` 换成 `test`，由 SDK Previewer 执行 Hypium，不需要已连接模拟器。实际结果在 `entry/.test/default/intermediates/test/coverage_data/test_result.txt`；需核对结果而非仅看构建成功。原模板的 1 条示例已实际通过，此结果不代表业务测试。
 - API 17 模拟器调试链路已验证：本次目标为 `127.0.0.1:5555`，`x86_64`，系统版本字符串 `emulator 5.0.1.121(SP1DEVC00E120R4P11log)`。系统报告 API 为 17；连接标识可能随重启改变，每次使用前重新查询。
 - 本模拟器可直接安装未签名 HAP，无需改工程签名配置。应用安装：`hdc -t <设备> install <entry-default-unsigned.hap>`；启动：`hdc -t <设备> shell aa start -a EntryAbility -b com.example.sortingline`。
-- 设备测试复用 `entry/src/test` 三个业务测试套，入口为 `entry/src/ohosTest/ets/test/List.test.ets`。同工具链构建 `-p module=entry@ohosTest ... assembleHap`，安装 `entry/build/default/outputs/ohosTest/entry-ohosTest-unsigned.hap`，执行 `hdc -t <设备> shell aa test -b com.example.sortingline -m entry_test -s unittest OpenHarmonyTestRunner -w 30`；Runner 由 Hvigor 生成，不修改生成文件。
+- 设备测试复用 `entry/src/test` 逻辑测试并包含设备数据库测试，入口为 `entry/src/ohosTest/ets/test/List.test.ets`。同工具链构建 `-p module=entry@ohosTest ... assembleHap`，安装 `entry/build/default/outputs/ohosTest/entry-ohosTest-unsigned.hap`，执行 `hdc -t <设备> shell aa test -b com.example.sortingline -m entry_test -s unittest OpenHarmonyTestRunner -w 120`；Runner 由 Hvigor 生成，不修改生成文件。
 
 ## Git、验证与下一步
 
@@ -49,7 +49,7 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - 工程签名配置仍为空；API 17 模拟器已实际验证未签名 HAP 安装、EntryAbility 启动、模板点击反馈和进程重启。此结论不代表真机签名已配置。
 - M1 已实现 models、InputValidator、RuleEngine 与默认规则；35 条 Hypium 业务测试在 API 17 SDK Previewer 实际全部通过，应用 ArkTS/HAP 编译通过。证据见 `docs/TEST_RECORDS.md`、`docs/test-evidence/m1-hypium-result.txt`。
 - M1 的同一批 35 条测试已在 API 17 模拟器实际全部通过（35/35，失败/错误/忽略均 0，TestFinished-ResultCode 0）。证据见 `docs/test-evidence/m1-emulator-result.txt`，模板交互检查见 `m1-emulator-smoke.json`。存储、动画和业务页面仍未实现，不能据此声称这些已验证。
-- M2 已实现 `storage/`、`StorageService`、配置模型，EntryAbility 启动调用真实存储初始化。界面仍为模板；运行控制、后台暂停/周期保存、恢复按钮在 M3/M4 接入。
+- M2 已实现 `storage/`、`StorageService`、配置模型；M3 已接入应用级运行控制器。界面仍为模板，业务页面与恢复按钮留待 M4 及后续阶段。
 - M2 累计 70 条测试在 API 17 模拟器全部通过（35 条 M1 + 10 条 codec + 23 条数据库 + 2 条恢复）；另外分两次进程执行 Seed/Verify，中间 force-stop，确认不同 PID 下恢复、旧规则决策、故障、位置、配置、偏好和计数正确。证据在 `docs/test-evidence/m2-*`。
 - API 17 沙箱编译曾报 SDK 资源 DLL 加载失败（126），同一现有工具链在获准的沙箱外编译通过；不因此修改 SDK。数据库测试应取 `(await abilityDelegator.getCurrentTopAbility()).context`，getAppContext 在本机 RDB 返回 Illegal context。
 - 规则采用 1—4 个扁平 ALL/ANY 条件，上限 50 条；有效优先级为 1—N 唯一排列。空规则集合法；未知/异常读数 BLOCKED，出口 NONE；无命中才 DEFAULT/PENDING。
@@ -59,7 +59,7 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 
 ## M2 存储约定与接续入口
 
-- 用户于 2026-12-10 已要求继续并完成 M2，此前暂停指令已结束。下一阶段从 M3 开始：实现 Controller、固定步进仿真、工位流程、设备联锁与故障状态机，调用 M2 仓储接口，不重建项目或替换 SDK。
+- M3 已实现 Controller、固定步进仿真、工位流程、设备联锁与故障状态机，并调用 M2 仓储接口；下一阶段为 M4 运行总览及 Canvas 动画，不重建项目或替换 SDK。
 - `Database` 每实例一个连接和串行队列；所有仓储共用该实例，禁止嵌套事务或在外部另开并行写连接。建表版本 1，`allowRebuild=false`，未知版本/损坏数据保留并报告。
 - 实际表：schema_meta、rule_sets（整版本 JSON）、configuration（设备/仿真完整快照）、sessions、runtime_checkpoint、cargo_results、fault_records、run_logs。规则版本为最大版本，历史不覆盖；会话自增 ID 与序列组合生成货物 ID。
 - `RuntimeTransition` 是原子保存接口：checkpoint/events/results/可选 configuration。检查点包含 configurationRevision；已有现场的配置变更必须走此接口。事件序列连续，结果与日志同事务，revision 重试一致才幂等；在途货物消失必须有终结结果，未处理故障不能直接移除。
@@ -69,3 +69,12 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - 开始前检查 Git 工作区和模拟器连接，保留用户新增修改；模拟器可以关闭，下次测试前重新启动即可。
 - M1 模拟器验证提交为 `25334f1`。M2 后按模块验证并推送；当前 Hello World 属正常模板，业务页面与动画仍未实现。
 - 后续各模块验证通过后自动提交并推送的授权持续有效，无需重复询问。
+
+## M3 控制器与验证
+
+- `SortingLineController` 串行处理命令、固定 20ms 步进、现场保存和重试；普通运动约每 2 秒保存，关键事件和后台切换即时保存。保存失败会冻结业务，重试成功后保持暂停。
+- `SimulationEngine` 与 `LineGeometry` 提供唯一业务位置、测量/规则决策、分流及完成结果；三类模拟故障须解除、确认并手动继续。M4 的 Canvas 应读取控制器快照，不能另起业务时钟。
+- M2 检查点兼容缺失的 `processingRemainingMs`；重启恢复时未完成识别的货物重新计时，已锁定决策不重算。
+- `AppRuntime` 的 RuntimeOwner 串行处理获取/释放，关闭失败时保留待重试的控制器，避免快速重建时并发连接。
+- 2026-12-13：API 17 模拟器上应用和测试 HAP 均编译通过，设备测试 112/112 通过；隔离 RDB 验证了四种出口、事务失败回滚、重试和故障恢复。另用独立进程 25043/25383 验证重启恢复。见 `docs/TEST_RECORDS.md`。
+- 测试使用专用名称的独立数据库，未清理模拟器上的 M3 临时测试数据库；它们不属于业务数据库。未配置签名，未签名包已在本机模拟器安装启动，真机签名尚未验证。

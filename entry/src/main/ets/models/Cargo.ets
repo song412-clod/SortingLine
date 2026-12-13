@@ -31,6 +31,7 @@ export class Cargo {
   stage: CargoStage = CargoStage.QUEUED;
   routeId: RouteId = RouteId.MAIN;
   distanceMm: number = 0;
+  processingRemainingMs: number = 0;
   createdAtMs: number = 0;
   completedAtMs: number = 0;
   actualExit: ExitId = ExitId.NONE;

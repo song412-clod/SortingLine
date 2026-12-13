@@ -541,3 +541,10 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 - `PreferencesStore` 保存界面偏好并等待 flush。建表版本为 1，禁用数据库自动重建；未来迁移必须显式实现并测试，不降低或重置未知版本。
 - `EntryAbility` 已调用真实存储初始化并记录结果；仿真运行状态、后台暂停、两秒周期保存和用户恢复操作将在 M3 Controller/M4 页面接入，M2 没有假造这些未实现行为。
 - 模拟器数据库测试使用当前顶层 UIAbility 的 Context；ApplicationContext 不作为本机 RDB 设备测试上下文。
+
+### 16.1 M3 已落地的控制接口
+
+- `SortingLineController.execute` 串行处理启停、上料、模式与速度、设备故障等命令；`snapshot/subscribe` 向后续页面提供隔离的现场快照。
+- `SimulationEngine.step` 使用 20ms 固定步长更新货物、识别和分流状态；识别及终结事件经 `RuntimeTransition` 与检查点原子保存。
+- `setBackground` 暂停并保存现场；写入失败冻结运行并保留待重试事务。`RuntimeOwner` 串行管理控制器创建和关闭。
+- 恢复时未决策货物清除旧测量和采样计时，已锁定的规则决策保留。M3 验证结果见 `docs/TEST_RECORDS.md`；页面与 Canvas 由 M4 开始接入。

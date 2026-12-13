@@ -51,6 +51,8 @@ export class JsonReader {
     return value as boolean;
   }
 
+  has(key: string): boolean { return this.value[key] !== undefined; }
+
   object(key: string): JsonReader {
     return new JsonReader(this.value[key], `${this.path}.${key}`);
   }

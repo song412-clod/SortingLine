@@ -164,6 +164,9 @@ export class StorageCodec {
       CargoStage.FAILED, CargoStage.CANCELLED]);
     result.routeId = json.enumValue('routeId', [RouteId.MAIN, RouteId.A, RouteId.B, RouteId.C, RouteId.PENDING]);
     result.distanceMm = json.number('distanceMm', 0, 1000000, false);
+    // M2 checkpoints did not contain the processing timer. A missing timer restarts
+    // sampling; invalid values in new checkpoints still fail validation.
+    result.processingRemainingMs = json.has('processingRemainingMs') ? json.number('processingRemainingMs', 0, 10000) : 0;
     result.createdAtMs = json.number('createdAtMs');
     result.completedAtMs = json.number('completedAtMs');
     result.actualExit = json.enumValue('actualExit', EXITS);
@@ -347,6 +350,7 @@ export class StorageCodec {
       if (cargo.decision.status !== DecisionStatus.MATCHED && cargo.decision.status !== DecisionStatus.DEFAULT) {
         cargo.measurement = new CargoMeasurement();
         cargo.decision = new RuleDecision();
+        cargo.processingRemainingMs = 0;
       }
     }
     return copy;
