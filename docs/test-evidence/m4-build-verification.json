@@ -1,0 +1,38 @@
+{
+  "sdk": "5.0.5(17)",
+  "target": "entry@default; buildMode=debug; enableSignTask=false; assembleHap --no-daemon",
+  "logLine": "[2026-12-13T15:19:43.823] [DEBUG] debug-file - BUILD SUCCESSFUL in 12 s 415 ms ",
+  "artifact": {
+    "path": "entry/build/default/outputs/default/entry-default-unsigned.hap",
+    "bytes": 657097,
+    "sha256": "ACFEBD6B25F62EE5B68EC3938A49376475C628AF69A4EBAB2534895AF6E9E2B3"
+  },
+  "sources": [
+    {
+      "path": "entry/src/main/ets/pages/Index.ets",
+      "sha256": "FC685548A2CEBCA52B4A4ECF02F80F53059349843086DD6EBAA5272BC13377FC"
+    },
+    {
+      "path": "entry/src/main/ets/pages/OverviewPage.ets",
+      "sha256": "04E48A8AAF4E97FD22FA102A19BA4F10D2EFAD56E1F3ED206B39CA2F9FFEB182"
+    },
+    {
+      "path": "entry/src/main/ets/components/ConveyorScene.ets",
+      "sha256": "AEF27049C9CA2F480B126687CF42AD5998AD37648FDBA86842723031E1E01610"
+    },
+    {
+      "path": "entry/src/main/ets/services/ControllerStorage.ets",
+      "sha256": "31DAE21EE739FBEC7CC2DFF899B0488A6C7AAB28EAA735C93BA10E4348750E73"
+    },
+    {
+      "path": "entry/src/main/ets/services/SortingLineController.ets",
+      "sha256": "F0DD533423471365DE4B7C1335BC3569DF9F5BD0D10F0A0E28DFD45C6553820F"
+    },
+    {
+      "path": "entry/src/main/ets/storage/RuntimeRepository.ets",
+      "sha256": "12366FADC90AD4C667ED4819C35AA14C640480DEE3B699A7924BA371AE747AD0"
+    }
+  ],
+  "deviceTests": "114 passed; Failure 0; Error 0; Ignore 0; TestFinished-ResultCode 0",
+  "scope": "Existing successful build rechecked against source timestamps and hashes; no business code changed during the 2026-12-14 UI closeout."
+}

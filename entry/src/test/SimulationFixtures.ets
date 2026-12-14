@@ -2,7 +2,7 @@ import { ConfigurationSnapshot, createDefaultConfiguration } from '../main/ets/m
 import { RuntimeCheckpoint } from '../main/ets/models/SimulationState';
 import { Sensor } from '../main/ets/models/Sensor';
 import { RuleSet } from '../main/ets/models/SortingRule';
-import { ControllerInitialState, ControllerStorage, SimulationClock } from '../main/ets/services/ControllerStorage';
+import { ControllerInitialState, ControllerStorage, OverviewHistory, SimulationClock } from '../main/ets/services/ControllerStorage';
 import { createDefaultRuleSet } from '../main/ets/services/DefaultRules';
 import { RuntimeTransition } from '../main/ets/storage/RuntimeRepository';
 import { StorageCodec } from '../main/ets/storage/StorageCodec';
@@ -63,6 +63,7 @@ export class MemoryControllerStorage implements ControllerStorage {
     return true;
   }
   async saveRules(rules: RuleSet): Promise<void> { this.initial.rules = rules; }
+  async loadOverview(): Promise<OverviewHistory> { return new OverviewHistory(); }
   async close(): Promise<void> { this.closed = true; }
 }
 

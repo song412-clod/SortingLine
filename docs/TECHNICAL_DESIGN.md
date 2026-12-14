@@ -2,6 +2,8 @@
 
 状态：用户已确认，按 M1—M7 分阶段实施。本文中的模型和接口属于设计契约，实际进展以项目记忆和测试记录为准。
 
+当前进展（2026-12-14）：M1—M4 已实现并完成各阶段记录的验证。运行总览与 Canvas 已接入真实控制器，设备/规则/仿真设置与导航由 M5 实现，统计与日志完整页由 M6 实现。第 2 节保留首次工程检查的历史结果；M4 实际接口与剩余验证见第 16.2 节。
+
 检查日期：2026-12-08。工程根目录：`D:\HarmonyOS_Projects\SortingLine`。
 
 ## 1. 目标与范围
@@ -136,7 +138,7 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 | 状态管理 V1 | 模板已使用 `@Component/@State`，ETS 工具链提供 `@Prop/@Observed/@ObjectLink` 等 | 首版沿用 V1，不混入 V2 装饰器 |
 | Canvas 2D | `CanvasRenderingContext2D`、`Canvas.onReady` 有声明 | 自绘等距场景和轻量统计图 |
 | UIContext | `getUIContext()`、`getRouter()` 有声明 | 从组件获取 UI 上下文；导航集中封装 |
-| 帧回调 | `postFrameCallback(FrameCallback)`，`onFrame(frameTimeInNano)` 标注 since 12 | 场景可见时请求下一帧，离开/后台停止继续注册 |
+| 帧回调 | `postFrameCallback(FrameCallback)`，`onFrame(frameTimeInNano)` 标注 since 12 | 可选渲染能力；M4 采用快照变化触发绘制，未注册独立帧回调 |
 | 单调时钟 | `systemDateTime.getUptime(TimeType.ACTIVE, false)` 有声明，since 10/12 | 用毫秒推进仿真，不用系统日期计算运动 |
 | 生命周期 | `UIAbility.onForeground/onBackground` 有声明 | 后台暂停并保存，前台重新校验 |
 | RDB | `relationalStore.getRdbStore`、SQL、事务 API 有声明 | 保存业务数据、结果与检查点 |
@@ -349,12 +351,14 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 - 时间差累积后执行固定步进；每次步进约束最小间距与工位占用。跨越工位使用区间检测，不能靠坐标相等触发。
 - 识别或分流工位未完成时，当前货物等待，后车按间距停止；不会穿透或直接越过机构。
 - 长时间卡顿（首版阈值建议 250ms）暂停并提示，避免大量补帧让货物瞬移；阈值通过实际设备验证调整。
-- Canvas 使用已核对的 UIContext 帧回调重绘；可在最近两个业务快照间插值，插值不能跨未确认工位或触发业务事件。
+- M4 的 Canvas 随控制器快照变化重绘，不注册独立业务定时器或帧回调，也不在两个业务快照间推测工位结果。
 - 页面切换时业务 Controller 保留，切出总览只停止场景重绘；切入后台则暂停业务、冻结工艺时间并保存。
-- 页面销毁/隐藏与后台转换均清理订阅；已经提交的帧回调通过活动标记失效，不再递归注册。
-- 场景帧数据与低频指标分开，避免每帧重建全页列表或访问数据库。先以最多 32 件货物验证 30fps 目标，再据设备结果调整。
+- 页面销毁时释放状态订阅，已发起的异步查询通过 generation 标记失效。Canvas 不可见时跳过绘制，重新可见时绘制最新快照；后台暂停由应用级 Controller 处理。
+- M4 对普通运动快照约 40ms 节流，故障、保存阻断和业务事件立即刷新；历史数据仅随事件读取。最多 32 件货物、30fps 为后续性能验证目标，当前未验证或承诺达到。
 
 暂停、故障、调速、旋转屏幕都读取同一现场状态。旋转仅重新计算投影与布局，不重置货物进度，也不重复产生识别/完成事件。
+
+当前已验证手机纵屏的真实业务操作、滚动隐藏后恢复绘制和应用后台/重启恢复；横竖屏切换及宽屏布局仍待后续回归。
 
 ## 9. 设备联锁与故障恢复
 
@@ -511,9 +515,9 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 | 风险 | 处理与验收条件 |
 | --- | --- |
 | SDK 声明存在但重载/ArkTS 限制导致新增代码编译失败 | 沿用现有模型与 V1 状态管理，分模块使用本机编译器检查；不通过升级 SDK 回避 |
-| 当前没有设备或模拟器连接 | 首个需要设备的模块前准备 API 17 运行目标；当前仅能确认模板编译 |
+| 设备目标可能随模拟器重启变化 | M1—M4 已在 API 17 模拟器验证；每次设备检查前重新运行 hdc list targets |
 | 签名配置为空 | 设备调试阶段使用 DevEco 的本地签名流程；不将证书、密码写入源码或提交 |
-| Git 未初始化且身份缺失 | 方案确认后的 M1 建库，首次提交前取得用户指定身份，保证个人贡献可核查 |
+| Git 提交或推送夹带无关内容 | 已建立仓库和本地身份；沿用用户授权，在模块验证后显式暂存相关路径并推送 |
 | 动画与业务逻辑漂移 | 固定步进、单一状态、渲染只读；用同一货物 ID 对照场景、识别详情、日志与统计 |
 | 页面退出留下定时器/帧回调 | Controller 与页面渲染分别管理生命周期，失效标记与解除订阅验证 |
 | 在途货物受规则热更新影响 | 识别成功时锁定版本与条件摘要；历史和在途决策不重新解释 |
@@ -548,3 +552,14 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 - `SimulationEngine.step` 使用 20ms 固定步长更新货物、识别和分流状态；识别及终结事件经 `RuntimeTransition` 与检查点原子保存。
 - `setBackground` 暂停并保存现场；写入失败冻结运行并保留待重试事务。`RuntimeOwner` 串行管理控制器创建和关闭。
 - 恢复时未决策货物清除旧测量和采样计时，已锁定的规则决策保留。M3 验证结果见 `docs/TEST_RECORDS.md`；页面与 Canvas 由 M4 开始接入。
+
+### 16.2 M4 已落地的总览与渲染接口
+
+- `pages/Index.ets` 保留原入口，挂载 `OverviewPage`。页面通过 `AppRuntime.get()` 获取应用级控制器，订阅隔离快照，销毁时退订；不会在页面内重复建立存储连接。
+- `ConveyorScene` 接收 `state: SimulationState`、`selectedCargoId: string` 与 `onCargoSelected(id)`。主线、识别工位、分流和四条支路共用 `LineGeometry.point`，货物位置由真实路线与距离决定；Canvas 只负责投影、绘制和点击命中。
+- 总览命令调用现有 `execute(LineCommand)`，覆盖启停、暂停/继续、上料、速度及保存重试；已有故障提供解除原因和报警确认按钮，故障注入及完整设备操作页面留待 M5。
+- 货物详情使用测量与决策快照，分别显示计划出口和实际出口。未识别、未命中、尚未到达等状态明确区分；完成后由最近记录展示真实到达结果。
+- `RuntimeRepository.recentCompleted(limit = 10): Promise<Cargo[]>` 只查已提交完成结果，按完成时间与货物 ID 倒序，限制 1—50 条并校验记录字段一致性；取消或在途货物不会进入最近完成列表。
+- `ControllerStorage.loadOverview()` 返回 `OverviewHistory`（`recentResults`、`statistics`）；`SortingLineController.loadOverview()` 在现有串行队列内调用。页面在事件序列变化时查询历史，普通位置变化不查询数据库。
+- 规则摘要从当前真实规则版本提取前三条启用规则，显示优先级、名称、ALL/ANY 条件和出口，额外启用规则显示数量；默认出口独立显示。运行时长读取 `elapsedRunMs`，表示仿真工艺时间。
+- 当前为最大宽度 720vp 的单列滚动布局；五页导航、宽屏多列布局、横竖屏测试、真机及 32 件货物帧率仍待后续阶段。完整验证与证据见 `docs/TEST_RECORDS.md`。

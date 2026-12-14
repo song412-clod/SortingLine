@@ -86,6 +86,11 @@ export default function controllerIntegrationTest() {
       await advanceFor(controller, clock, 2000);
       const after = await service.runtime.statistics();
       expect(after.completedA + after.completedB + after.completedC + after.pendingCount).assertEqual(4);
+      const overview = await controller.loadOverview();
+      expect(overview.recentResults.length).assertEqual(4);
+      expect(overview.recentResults[0].actualExit).assertEqual(ExitId.PENDING);
+      expect(overview.statistics.completedA + overview.statistics.completedB +
+        overview.statistics.completedC + overview.statistics.pendingCount).assertEqual(4);
     });
 
     it('active_fault_and_identified_cargo_restore_then_resume_and_complete', 0, async (): Promise<void> => {

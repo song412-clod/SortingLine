@@ -209,6 +209,30 @@ export class RuntimeRepository {
     });
   }
 
+  // The overview shows only committed arrivals, never an in-flight or cancelled cargo.
+  recentCompleted(limit: number = 10): Promise<Cargo[]> {
+    if (!Number.isInteger(limit) || limit < 1 || limit > 50) {
+      return Promise.reject(new StorageError('INVALID_LIMIT', '最近完成货物的数量范围为 1—50'));
+    }
+    return this.db.run(async (store: relationalStore.RdbStore): Promise<Cargo[]> => {
+      const rows = await store.querySql(
+        'SELECT cargo_id,exit_id,timestamp,payload FROM cargo_results WHERE stage=? ORDER BY timestamp DESC,cargo_id DESC LIMIT ?',
+        [CargoStage.COMPLETED, limit]);
+      const cargos: Cargo[] = [];
+      try {
+        while (rows.goToNextRow()) {
+          const cargo = StorageCodec.cargo(JsonReader.parse(rows.getString(3)));
+          if (cargo.id !== rows.getString(0) || cargo.actualExit !== rows.getString(1) ||
+            cargo.completedAtMs !== rows.getLong(2) || cargo.stage !== CargoStage.COMPLETED) {
+            throw new StorageError('INVALID_RESULT', '完成货物记录与数据库字段不一致');
+          }
+          cargos.push(cargo);
+        }
+      } finally { rows.close(); }
+      return cargos;
+    });
+  }
+
   statistics(): Promise<StatisticsSnapshot> {
     return this.db.run(async (store: relationalStore.RdbStore): Promise<StatisticsSnapshot> => {
       const result = new StatisticsSnapshot();

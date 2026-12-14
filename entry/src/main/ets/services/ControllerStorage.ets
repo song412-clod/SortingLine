@@ -1,6 +1,8 @@
 import { ConfigurationSnapshot } from '../models/Configuration';
+import { Cargo } from '../models/Cargo';
 import { RuntimeCheckpoint } from '../models/SimulationState';
 import { RuleSet } from '../models/SortingRule';
+import { StatisticsSnapshot } from '../models/Statistics';
 import { RestoreResult, RuntimeTransition } from '../storage/RuntimeRepository';
 import { StorageService } from './StorageService';
 
@@ -10,10 +12,16 @@ export class ControllerInitialState {
   checkpoint: RuntimeCheckpoint = new RuntimeCheckpoint();
 }
 
+export class OverviewHistory {
+  recentResults: Cargo[] = [];
+  statistics: StatisticsSnapshot = new StatisticsSnapshot();
+}
+
 export interface ControllerStorage {
   load(nowMs: number): Promise<ControllerInitialState>;
   commit(transition: RuntimeTransition): Promise<boolean>;
   saveRules(rules: RuleSet): Promise<void>;
+  loadOverview(): Promise<OverviewHistory>;
   close(): Promise<void>;
 }
 
@@ -33,6 +41,12 @@ export class RepositoryControllerStorage implements ControllerStorage {
 
   commit(transition: RuntimeTransition): Promise<boolean> { return this.service.runtime.commitTransition(transition); }
   saveRules(rules: RuleSet): Promise<void> { return this.service.rules.saveVersion(rules); }
+  async loadOverview(): Promise<OverviewHistory> {
+    const result = new OverviewHistory();
+    result.recentResults = await this.service.runtime.recentCompleted();
+    result.statistics = await this.service.runtime.statistics();
+    return result;
+  }
   close(): Promise<void> { return this.service.close(); }
 }
 

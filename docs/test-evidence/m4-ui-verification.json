@@ -1,0 +1,1668 @@
+{
+  "verificationDates": [
+    "2026-12-13",
+    "2026-12-14"
+  ],
+  "environment": "HarmonyOS SDK 5.0.5 / API 17; emulator 127.0.0.1:5555",
+  "method": "Actual hdc uitest operations and extracted UI trees; assertions checked while exporting this file.",
+  "snapshots": {
+    "m4-completed": {
+      "overviewNodes": [
+        {
+          "id": "overview-speed-current",
+          "text": "当前 600 mm/s",
+          "bounds": "[914,224][1156,266]"
+        },
+        {
+          "id": "overview-run",
+          "text": "继续",
+          "bounds": "[104,322][614,465]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,322][1156,465]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "600",
+          "bounds": "[218,504][817,628]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,504][1156,628]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,887][350,998]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,887][619,998]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,887][887,998]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,887][1156,998]"
+        },
+        {
+          "id": "overview-weight",
+          "text": "6",
+          "bounds": "[104,1037][781,1167]"
+        },
+        {
+          "id": "overview-add-cargo",
+          "text": "添加货物",
+          "bounds": "[883,1037][1156,1167]"
+        },
+        {
+          "id": "overview-cargo-stage",
+          "text": "等待货物",
+          "bounds": "[1013,1328][1156,1370]"
+        },
+        {
+          "id": "overview-stat-A",
+          "text": "3",
+          "bounds": "[104,1788][138,1853]"
+        },
+        {
+          "id": "overview-stat-B",
+          "text": "0",
+          "bounds": "[367,1788][401,1853]"
+        },
+        {
+          "id": "overview-stat-C",
+          "text": "0",
+          "bounds": "[630,1788][664,1853]"
+        },
+        {
+          "id": "overview-stat-PENDING",
+          "text": "0",
+          "bounds": "[893,1788][927,1853]"
+        }
+      ],
+      "visibleTexts": [
+        "运行控制",
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "kg",
+        "货物识别",
+        "添加货物后可查看识别结果",
+        "累计分拣",
+        "已保存记录",
+        "A 出口",
+        "B 出口",
+        "C 出口",
+        "待处理",
+        "最近完成",
+        "session-1-3",
+        "A 出口",
+        "红色  ·  6 kg  ·  红色重货",
+        "session-1-2",
+        "A 出口",
+        "红色  ·  6 kg  ·  红色重货",
+        "session-1-1",
+        "A 出口",
+        "红色  ·  6 kg  ·  红色重货",
+        "08:30",
+        "100"
+      ]
+    },
+    "m4-two-cargo-details": {
+      "overviewNodes": [
+        {
+          "id": "overview-speed-current",
+          "text": "当前 600 mm/s",
+          "bounds": "[914,126][1156,132]"
+        },
+        {
+          "id": "overview-run-duration",
+          "text": "00:04:43",
+          "bounds": "[973,188][1156,241]"
+        },
+        {
+          "id": "overview-run",
+          "text": "继续",
+          "bounds": "[104,280][614,423]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,280][1156,423]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "600",
+          "bounds": "[218,462][817,586]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,462][1156,586]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,845][350,956]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,845][619,956]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,845][887,956]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,845][1156,956]"
+        },
+        {
+          "id": "overview-weight",
+          "text": "6",
+          "bounds": "[104,995][781,1125]"
+        },
+        {
+          "id": "overview-add-cargo",
+          "text": "添加货物",
+          "bounds": "[883,995][1156,1125]"
+        },
+        {
+          "id": "overview-cargo-stage",
+          "text": "已识别",
+          "bounds": "[1048,1286][1156,1328]"
+        },
+        {
+          "id": "overview-cargo-id",
+          "text": "session-1-4",
+          "bounds": "[925,1403][1156,1453]"
+        },
+        {
+          "id": "overview-cargo-color",
+          "text": "蓝色",
+          "bounds": "[1071,1491][1156,1541]"
+        },
+        {
+          "id": "overview-cargo-weight",
+          "text": "6 kg",
+          "bounds": "[1073,1579][1156,1629]"
+        },
+        {
+          "id": "overview-cargo-rule",
+          "text": "蓝色货物",
+          "bounds": "[987,1667][1156,1717]"
+        },
+        {
+          "id": "overview-cargo-target",
+          "text": "C 出口",
+          "bounds": "[1032,1755][1156,1805]"
+        },
+        {
+          "id": "overview-cargo-actual",
+          "text": "尚未到达",
+          "bounds": "[987,1843][1156,1893]"
+        },
+        {
+          "id": "overview-rule-version",
+          "text": "版本 1",
+          "bounds": "[1054,2074][1156,2116]"
+        },
+        {
+          "id": "overview-rule-condition-heavy-red",
+          "text": "颜色 = 红色 且 重量 > 5 kg",
+          "bounds": "[104,2269][1156,2311]"
+        },
+        {
+          "id": "overview-rule-condition-red",
+          "text": "颜色 = 红色",
+          "bounds": "[104,2433][1156,2475]"
+        },
+        {
+          "id": "overview-rule-condition-blue",
+          "text": "颜色 = 蓝色",
+          "bounds": "[104,2598][1156,2629]"
+        }
+      ],
+      "visibleTexts": [
+        "运行控制",
+        "仿真运行时长",
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "kg",
+        "货物识别",
+        "货物编号",
+        "识别颜色",
+        "测量重量",
+        "命中规则",
+        "计划出口",
+        "实际出口",
+        "当前分拣规则",
+        "1",
+        "红色重货",
+        "A 出口",
+        "2",
+        "红色货物",
+        "B 出口",
+        "3",
+        "蓝色货物",
+        "C 出口",
+        "12:45",
+        "100"
+      ]
+    },
+    "m4-blue-paused": {
+      "overviewNodes": [
+        {
+          "id": "overview-status",
+          "text": "已暂停",
+          "bounds": "[1020,126][1208,181]"
+        },
+        {
+          "id": "overview-notice",
+          "text": "用户暂停",
+          "bounds": "[52,432][1208,478]"
+        },
+        {
+          "id": "overview-active-count",
+          "text": "1 件在途",
+          "bounds": "[1018,588][1156,630]"
+        },
+        {
+          "id": "overview-conveyor-scene",
+          "text": "",
+          "bounds": "[104,686][1156,1466]"
+        },
+        {
+          "id": "overview-speed-current",
+          "text": "当前 600 mm/s",
+          "bounds": "[914,1695][1156,1737]"
+        },
+        {
+          "id": "overview-run-duration",
+          "text": "00:04:43",
+          "bounds": "[973,1793][1156,1846]"
+        },
+        {
+          "id": "overview-run",
+          "text": "继续",
+          "bounds": "[104,1885][614,2028]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,1885][1156,2028]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "600",
+          "bounds": "[218,2067][817,2191]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,2067][1156,2191]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,2450][350,2561]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,2450][619,2561]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,2450][887,2561]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,2450][1156,2561]"
+        },
+        {
+          "id": "overview-weight",
+          "text": "6",
+          "bounds": "[104,2600][781,2629]"
+        },
+        {
+          "id": "overview-add-cargo",
+          "text": "添加货物",
+          "bounds": "[883,2600][1156,2629]"
+        }
+      ],
+      "visibleTexts": [
+        "智能分拣线",
+        "SORTING LINE  /  运行总览",
+        "现场状态",
+        "用户暂停",
+        "分拣线现场",
+        "点击货物查看识别详情 · 场景位置与现场同步",
+        "运行控制",
+        "仿真运行时长",
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "12:44",
+        "100"
+      ]
+    },
+    "m4-stopped": {
+      "overviewNodes": [
+        {
+          "id": "overview-status",
+          "text": "已停止",
+          "bounds": "[1020,208][1208,292]"
+        },
+        {
+          "id": "overview-notice",
+          "text": "用户停止，保留现场",
+          "bounds": "[52,543][1208,589]"
+        },
+        {
+          "id": "overview-active-count",
+          "text": "0 件在途",
+          "bounds": "[1018,699][1156,741]"
+        },
+        {
+          "id": "overview-conveyor-scene",
+          "text": "",
+          "bounds": "[104,797][1156,1577]"
+        },
+        {
+          "id": "overview-speed-current",
+          "text": "当前 900 mm/s",
+          "bounds": "[914,1806][1156,1848]"
+        },
+        {
+          "id": "overview-run-duration",
+          "text": "00:04:53",
+          "bounds": "[973,1904][1156,1957]"
+        },
+        {
+          "id": "overview-run",
+          "text": "启动",
+          "bounds": "[104,1996][614,2139]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,1996][1156,2139]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "900",
+          "bounds": "[218,2178][817,2302]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,2178][1156,2302]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,2561][350,2629]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,2561][619,2629]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,2561][887,2629]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,2561][1156,2629]"
+        }
+      ],
+      "visibleTexts": [
+        "智能分拣线",
+        "SORTING LINE  /  运行总览",
+        "现场状态",
+        "用户停止，保留现场",
+        "分拣线现场",
+        "点击货物查看识别详情 · 场景位置与现场同步",
+        "运行控制",
+        "仿真运行时长",
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "12:48",
+        "100"
+      ]
+    },
+    "m4-selected-details": {
+      "overviewNodes": [
+        {
+          "id": "overview-run",
+          "text": "继续",
+          "bounds": "[104,150][614,293]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,150][1156,293]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "600",
+          "bounds": "[218,332][817,456]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,332][1156,456]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,715][350,826]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,715][619,826]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,715][887,826]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,715][1156,826]"
+        },
+        {
+          "id": "overview-weight",
+          "text": "6",
+          "bounds": "[104,865][781,995]"
+        },
+        {
+          "id": "overview-add-cargo",
+          "text": "添加货物",
+          "bounds": "[883,865][1156,995]"
+        },
+        {
+          "id": "overview-cargo-stage",
+          "text": "等待输送",
+          "bounds": "[1013,1156][1156,1198]"
+        },
+        {
+          "id": "overview-cargo-id",
+          "text": "session-1-5",
+          "bounds": "[925,1273][1156,1323]"
+        },
+        {
+          "id": "overview-cargo-color",
+          "text": "待识别",
+          "bounds": "[1029,1361][1156,1411]"
+        },
+        {
+          "id": "overview-cargo-weight",
+          "text": "待识别",
+          "bounds": "[1029,1449][1156,1499]"
+        },
+        {
+          "id": "overview-cargo-rule",
+          "text": "待判断",
+          "bounds": "[1029,1537][1156,1587]"
+        },
+        {
+          "id": "overview-cargo-target",
+          "text": "待判断",
+          "bounds": "[1029,1625][1156,1675]"
+        },
+        {
+          "id": "overview-cargo-actual",
+          "text": "尚未到达",
+          "bounds": "[987,1713][1156,1763]"
+        },
+        {
+          "id": "overview-rule-version",
+          "text": "版本 1",
+          "bounds": "[1054,1944][1156,1986]"
+        },
+        {
+          "id": "overview-rule-condition-heavy-red",
+          "text": "颜色 = 红色 且 重量 > 5 kg",
+          "bounds": "[104,2139][1156,2181]"
+        },
+        {
+          "id": "overview-rule-condition-red",
+          "text": "颜色 = 红色",
+          "bounds": "[104,2303][1156,2345]"
+        },
+        {
+          "id": "overview-rule-condition-blue",
+          "text": "颜色 = 蓝色",
+          "bounds": "[104,2468][1156,2510]"
+        },
+        {
+          "id": "overview-default-rule",
+          "text": "默认 · 未命中 → 待处理区",
+          "bounds": "[104,2561][1156,2607]"
+        }
+      ],
+      "visibleTexts": [
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "kg",
+        "货物识别",
+        "货物编号",
+        "识别颜色",
+        "测量重量",
+        "命中规则",
+        "计划出口",
+        "实际出口",
+        "当前分拣规则",
+        "1",
+        "红色重货",
+        "A 出口",
+        "2",
+        "红色货物",
+        "B 出口",
+        "3",
+        "蓝色货物",
+        "C 出口",
+        "12:45",
+        "100"
+      ]
+    },
+    "m4-restored-detail": {
+      "overviewNodes": [
+        {
+          "id": "overview-run",
+          "text": "继续",
+          "bounds": "[104,126][614,195]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,126][1156,195]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "600",
+          "bounds": "[218,234][817,358]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,234][1156,358]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,617][350,728]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,617][619,728]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,617][887,728]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,617][1156,728]"
+        },
+        {
+          "id": "overview-weight",
+          "text": "6",
+          "bounds": "[104,767][781,897]"
+        },
+        {
+          "id": "overview-add-cargo",
+          "text": "添加货物",
+          "bounds": "[883,767][1156,897]"
+        },
+        {
+          "id": "overview-cargo-stage",
+          "text": "已识别",
+          "bounds": "[1048,1058][1156,1100]"
+        },
+        {
+          "id": "overview-cargo-id",
+          "text": "session-1-3",
+          "bounds": "[925,1175][1156,1225]"
+        },
+        {
+          "id": "overview-cargo-color",
+          "text": "红色",
+          "bounds": "[1071,1263][1156,1313]"
+        },
+        {
+          "id": "overview-cargo-weight",
+          "text": "6 kg",
+          "bounds": "[1073,1351][1156,1401]"
+        },
+        {
+          "id": "overview-cargo-rule",
+          "text": "红色重货",
+          "bounds": "[987,1439][1156,1489]"
+        },
+        {
+          "id": "overview-cargo-target",
+          "text": "A 出口",
+          "bounds": "[1033,1527][1156,1577]"
+        },
+        {
+          "id": "overview-cargo-actual",
+          "text": "尚未到达",
+          "bounds": "[987,1615][1156,1665]"
+        },
+        {
+          "id": "overview-stat-A",
+          "text": "2",
+          "bounds": "[104,1943][138,2008]"
+        },
+        {
+          "id": "overview-stat-B",
+          "text": "0",
+          "bounds": "[367,1943][401,2008]"
+        },
+        {
+          "id": "overview-stat-C",
+          "text": "0",
+          "bounds": "[630,1943][664,2008]"
+        },
+        {
+          "id": "overview-stat-PENDING",
+          "text": "0",
+          "bounds": "[893,1943][927,2008]"
+        }
+      ],
+      "visibleTexts": [
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "kg",
+        "货物识别",
+        "货物编号",
+        "识别颜色",
+        "测量重量",
+        "命中规则",
+        "计划出口",
+        "实际出口",
+        "累计分拣",
+        "已保存记录",
+        "A 出口",
+        "B 出口",
+        "C 出口",
+        "待处理",
+        "最近完成",
+        "session-1-2",
+        "A 出口",
+        "红色  ·  6 kg  ·  红色重货",
+        "session-1-1",
+        "A 出口",
+        "红色  ·  6 kg  ·  红色重货",
+        "08:28",
+        "100"
+      ]
+    },
+    "m4-two-cargo": {
+      "overviewNodes": [
+        {
+          "id": "overview-status",
+          "text": "已暂停",
+          "bounds": "[1020,126][1208,181]"
+        },
+        {
+          "id": "overview-notice",
+          "text": "货物已添加",
+          "bounds": "[52,432][1208,478]"
+        },
+        {
+          "id": "overview-active-count",
+          "text": "2 件在途",
+          "bounds": "[1018,588][1156,630]"
+        },
+        {
+          "id": "overview-conveyor-scene",
+          "text": "",
+          "bounds": "[104,686][1156,1466]"
+        },
+        {
+          "id": "overview-speed-current",
+          "text": "当前 600 mm/s",
+          "bounds": "[914,1695][1156,1737]"
+        },
+        {
+          "id": "overview-run-duration",
+          "text": "00:04:43",
+          "bounds": "[973,1793][1156,1846]"
+        },
+        {
+          "id": "overview-run",
+          "text": "继续",
+          "bounds": "[104,1885][614,2028]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,1885][1156,2028]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "600",
+          "bounds": "[218,2067][817,2191]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,2067][1156,2191]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,2450][350,2561]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,2450][619,2561]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,2450][887,2561]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,2450][1156,2561]"
+        },
+        {
+          "id": "overview-weight",
+          "text": "6",
+          "bounds": "[104,2600][781,2629]"
+        },
+        {
+          "id": "overview-add-cargo",
+          "text": "添加货物",
+          "bounds": "[883,2600][1156,2629]"
+        }
+      ],
+      "visibleTexts": [
+        "智能分拣线",
+        "SORTING LINE  /  运行总览",
+        "现场状态",
+        "用户暂停",
+        "分拣线现场",
+        "点击货物查看识别详情 · 场景位置与现场同步",
+        "运行控制",
+        "仿真运行时长",
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "12:45",
+        "100"
+      ]
+    },
+    "m4-final-rules2": {
+      "overviewNodes": [
+        {
+          "id": "overview-speed-input",
+          "text": "600",
+          "bounds": "[218,126][817,197]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,126][1156,197]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,456][350,567]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,456][619,567]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,456][887,567]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,456][1156,567]"
+        },
+        {
+          "id": "overview-weight",
+          "text": "6",
+          "bounds": "[104,606][781,736]"
+        },
+        {
+          "id": "overview-add-cargo",
+          "text": "添加货物",
+          "bounds": "[883,606][1156,736]"
+        },
+        {
+          "id": "overview-cargo-stage",
+          "text": "等待货物",
+          "bounds": "[1013,897][1156,939]"
+        },
+        {
+          "id": "overview-rule-version",
+          "text": "版本 1",
+          "bounds": "[1054,1258][1156,1300]"
+        },
+        {
+          "id": "overview-rule-condition-heavy-red",
+          "text": "颜色 = 红色 且 重量 > 5 kg",
+          "bounds": "[104,1453][1156,1495]"
+        },
+        {
+          "id": "overview-rule-condition-red",
+          "text": "颜色 = 红色",
+          "bounds": "[104,1617][1156,1659]"
+        },
+        {
+          "id": "overview-rule-condition-blue",
+          "text": "颜色 = 蓝色",
+          "bounds": "[104,1782][1156,1824]"
+        },
+        {
+          "id": "overview-default-rule",
+          "text": "默认 · 未命中 → 待处理区",
+          "bounds": "[104,1875][1156,1921]"
+        },
+        {
+          "id": "overview-stat-A",
+          "text": "3",
+          "bounds": "[104,2181][138,2246]"
+        },
+        {
+          "id": "overview-stat-B",
+          "text": "0",
+          "bounds": "[367,2181][401,2246]"
+        },
+        {
+          "id": "overview-stat-C",
+          "text": "0",
+          "bounds": "[630,2181][664,2246]"
+        },
+        {
+          "id": "overview-stat-PENDING",
+          "text": "0",
+          "bounds": "[893,2181][927,2246]"
+        }
+      ],
+      "visibleTexts": [
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "kg",
+        "货物识别",
+        "添加货物后可查看识别结果",
+        "当前分拣规则",
+        "1",
+        "红色重货",
+        "A 出口",
+        "2",
+        "红色货物",
+        "B 出口",
+        "3",
+        "蓝色货物",
+        "C 出口",
+        "累计分拣",
+        "已保存记录",
+        "A 出口",
+        "B 出口",
+        "C 出口",
+        "待处理",
+        "最近完成",
+        "session-1-3",
+        "A 出口",
+        "红色  ·  6 kg  ·  红色重货",
+        "session-1-2",
+        "A 出口",
+        "12:43",
+        "100"
+      ]
+    },
+    "m4-blue-running": {
+      "overviewNodes": [
+        {
+          "id": "overview-status",
+          "text": "运行中",
+          "bounds": "[1020,126][1208,181]"
+        },
+        {
+          "id": "overview-notice",
+          "text": "输送线已启动",
+          "bounds": "[52,263][1208,309]"
+        },
+        {
+          "id": "overview-active-count",
+          "text": "1 件在途",
+          "bounds": "[1018,418][1156,460]"
+        },
+        {
+          "id": "overview-conveyor-scene",
+          "text": "",
+          "bounds": "[104,516][1156,1296]"
+        },
+        {
+          "id": "overview-speed-current",
+          "text": "当前 600 mm/s",
+          "bounds": "[914,1526][1156,1568]"
+        },
+        {
+          "id": "overview-run-duration",
+          "text": "00:04:42",
+          "bounds": "[973,1624][1156,1677]"
+        },
+        {
+          "id": "overview-run",
+          "text": "暂停",
+          "bounds": "[104,1716][614,1859]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,1716][1156,1859]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "600",
+          "bounds": "[218,1898][817,2022]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,1898][1156,2022]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,2281][350,2392]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,2281][619,2392]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,2281][887,2392]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,2281][1156,2392]"
+        },
+        {
+          "id": "overview-weight",
+          "text": "6",
+          "bounds": "[104,2431][781,2561]"
+        },
+        {
+          "id": "overview-add-cargo",
+          "text": "添加货物",
+          "bounds": "[883,2431][1156,2561]"
+        }
+      ],
+      "visibleTexts": [
+        "智能分拣线",
+        "SORTING LINE  /  运行总览",
+        "分拣线现场",
+        "点击货物查看识别详情 · 场景位置与现场同步",
+        "运行控制",
+        "仿真运行时长",
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "kg",
+        "12:44",
+        "100"
+      ]
+    },
+    "m4-final-state": {
+      "overviewNodes": [
+        {
+          "id": "overview-status",
+          "text": "已停止",
+          "bounds": "[1020,228][1208,312]"
+        },
+        {
+          "id": "overview-notice",
+          "text": "输送速度已更新",
+          "bounds": "[52,563][1208,609]"
+        },
+        {
+          "id": "overview-active-count",
+          "text": "0 件在途",
+          "bounds": "[1018,719][1156,761]"
+        },
+        {
+          "id": "overview-conveyor-scene",
+          "text": "",
+          "bounds": "[104,817][1156,1597]"
+        },
+        {
+          "id": "overview-speed-current",
+          "text": "当前 600 mm/s",
+          "bounds": "[914,1826][1156,1868]"
+        },
+        {
+          "id": "overview-run-duration",
+          "text": "00:04:53",
+          "bounds": "[973,1924][1156,1977]"
+        },
+        {
+          "id": "overview-run",
+          "text": "启动",
+          "bounds": "[104,2016][614,2159]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,2016][1156,2159]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "600",
+          "bounds": "[218,2198][817,2322]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,2198][1156,2322]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,2581][350,2629]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,2581][619,2629]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,2581][887,2629]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,2581][1156,2629]"
+        }
+      ],
+      "visibleTexts": [
+        "智能分拣线",
+        "SORTING LINE  /  运行总览",
+        "现场状态",
+        "用户停止，保留现场",
+        "分拣线现场",
+        "点击货物查看识别详情 · 场景位置与现场同步",
+        "运行控制",
+        "仿真运行时长",
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "12:50",
+        "100"
+      ]
+    },
+    "m4-speed-confirmed": {
+      "overviewNodes": [
+        {
+          "id": "overview-status",
+          "text": "已暂停",
+          "bounds": "[1020,208][1208,292]"
+        },
+        {
+          "id": "overview-notice",
+          "text": "输送速度已更新",
+          "bounds": "[52,543][1208,589]"
+        },
+        {
+          "id": "overview-active-count",
+          "text": "2 件在途",
+          "bounds": "[1018,699][1156,741]"
+        },
+        {
+          "id": "overview-conveyor-scene",
+          "text": "",
+          "bounds": "[104,797][1156,1577]"
+        },
+        {
+          "id": "overview-speed-current",
+          "text": "当前 900 mm/s",
+          "bounds": "[914,1806][1156,1848]"
+        },
+        {
+          "id": "overview-run-duration",
+          "text": "00:04:43",
+          "bounds": "[973,1904][1156,1957]"
+        },
+        {
+          "id": "overview-run",
+          "text": "继续",
+          "bounds": "[104,1996][614,2139]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,1996][1156,2139]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "900",
+          "bounds": "[218,2178][817,2302]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,2178][1156,2302]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,2561][350,2629]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,2561][619,2629]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,2561][887,2629]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,2561][1156,2629]"
+        }
+      ],
+      "visibleTexts": [
+        "智能分拣线",
+        "SORTING LINE  /  运行总览",
+        "现场状态",
+        "用户暂停",
+        "分拣线现场",
+        "点击货物查看识别详情 · 场景位置与现场同步",
+        "运行控制",
+        "仿真运行时长",
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "12:48",
+        "100"
+      ]
+    },
+    "m4-foreground": {
+      "overviewNodes": [
+        {
+          "id": "overview-status",
+          "text": "已暂停",
+          "bounds": "[1020,228][1208,312]"
+        },
+        {
+          "id": "overview-notice",
+          "text": "输送线已启动",
+          "bounds": "[52,563][1208,609]"
+        },
+        {
+          "id": "overview-active-count",
+          "text": "0 件在途",
+          "bounds": "[1018,719][1156,761]"
+        },
+        {
+          "id": "overview-conveyor-scene",
+          "text": "",
+          "bounds": "[104,817][1156,1597]"
+        },
+        {
+          "id": "overview-speed-current",
+          "text": "当前 600 mm/s",
+          "bounds": "[914,1826][1156,1868]"
+        },
+        {
+          "id": "overview-run",
+          "text": "继续",
+          "bounds": "[104,1924][614,2067]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,1924][1156,2067]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "600",
+          "bounds": "[218,2106][817,2230]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,2106][1156,2230]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,2489][350,2600]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,2489][619,2600]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,2489][887,2600]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,2489][1156,2600]"
+        }
+      ],
+      "visibleTexts": [
+        "智能分拣线",
+        "SORTING LINE  /  运行总览",
+        "现场状态",
+        "应用进入后台，等待手动继续",
+        "分拣线现场",
+        "点击货物查看识别详情 · 场景位置与现场同步",
+        "运行控制",
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "08:38",
+        "100"
+      ]
+    },
+    "m4-prerestart": {
+      "overviewNodes": [
+        {
+          "id": "overview-speed-current",
+          "text": "当前 600 mm/s",
+          "bounds": "[914,211][1156,253]"
+        },
+        {
+          "id": "overview-run",
+          "text": "暂停",
+          "bounds": "[104,309][614,452]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,309][1156,452]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "600",
+          "bounds": "[218,491][817,615]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,491][1156,615]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,874][350,985]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,874][619,985]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,874][887,985]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,874][1156,985]"
+        },
+        {
+          "id": "overview-weight",
+          "text": "6",
+          "bounds": "[104,1024][781,1154]"
+        },
+        {
+          "id": "overview-add-cargo",
+          "text": "添加货物",
+          "bounds": "[883,1024][1156,1154]"
+        },
+        {
+          "id": "overview-cargo-stage",
+          "text": "已识别",
+          "bounds": "[1048,1315][1156,1357]"
+        },
+        {
+          "id": "overview-cargo-id",
+          "text": "session-1-3",
+          "bounds": "[925,1432][1156,1482]"
+        },
+        {
+          "id": "overview-cargo-color",
+          "text": "红色",
+          "bounds": "[1071,1520][1156,1570]"
+        },
+        {
+          "id": "overview-cargo-weight",
+          "text": "6 kg",
+          "bounds": "[1073,1608][1156,1658]"
+        },
+        {
+          "id": "overview-cargo-rule",
+          "text": "红色重货",
+          "bounds": "[987,1696][1156,1746]"
+        },
+        {
+          "id": "overview-cargo-target",
+          "text": "A 出口",
+          "bounds": "[1033,1784][1156,1834]"
+        },
+        {
+          "id": "overview-cargo-actual",
+          "text": "尚未到达",
+          "bounds": "[987,1872][1156,1922]"
+        },
+        {
+          "id": "overview-stat-A",
+          "text": "2",
+          "bounds": "[104,2200][138,2265]"
+        },
+        {
+          "id": "overview-stat-B",
+          "text": "0",
+          "bounds": "[367,2200][401,2265]"
+        },
+        {
+          "id": "overview-stat-C",
+          "text": "0",
+          "bounds": "[630,2200][664,2265]"
+        },
+        {
+          "id": "overview-stat-PENDING",
+          "text": "0",
+          "bounds": "[893,2200][927,2265]"
+        }
+      ],
+      "visibleTexts": [
+        "运行控制",
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "kg",
+        "货物识别",
+        "货物编号",
+        "识别颜色",
+        "测量重量",
+        "命中规则",
+        "计划出口",
+        "实际出口",
+        "累计分拣",
+        "已保存记录",
+        "A 出口",
+        "B 出口",
+        "C 出口",
+        "待处理",
+        "最近完成",
+        "session-1-2",
+        "A 出口",
+        "红色  ·  6 kg  ·  红色重货",
+        "session-1-1",
+        "A 出口",
+        "08:26",
+        "100"
+      ]
+    },
+    "m4-history-details": {
+      "overviewNodes": [
+        {
+          "id": "overview-cargo-stage",
+          "text": "等待货物",
+          "bounds": "[1013,191][1156,233]"
+        },
+        {
+          "id": "overview-rule-version",
+          "text": "版本 1",
+          "bounds": "[1054,553][1156,595]"
+        },
+        {
+          "id": "overview-rule-condition-heavy-red",
+          "text": "颜色 = 红色 且 重量 > 5 kg",
+          "bounds": "[104,748][1156,790]"
+        },
+        {
+          "id": "overview-rule-condition-red",
+          "text": "颜色 = 红色",
+          "bounds": "[104,912][1156,954]"
+        },
+        {
+          "id": "overview-rule-condition-blue",
+          "text": "颜色 = 蓝色",
+          "bounds": "[104,1077][1156,1119]"
+        },
+        {
+          "id": "overview-default-rule",
+          "text": "默认 · 未命中 → 待处理区",
+          "bounds": "[104,1170][1156,1216]"
+        },
+        {
+          "id": "overview-stat-A",
+          "text": "4",
+          "bounds": "[104,1475][138,1540]"
+        },
+        {
+          "id": "overview-stat-B",
+          "text": "0",
+          "bounds": "[367,1475][401,1540]"
+        },
+        {
+          "id": "overview-stat-C",
+          "text": "1",
+          "bounds": "[630,1475][664,1540]"
+        },
+        {
+          "id": "overview-stat-PENDING",
+          "text": "0",
+          "bounds": "[893,1475][927,1540]"
+        }
+      ],
+      "visibleTexts": [
+        "货物识别",
+        "添加货物后可查看识别结果",
+        "当前分拣规则",
+        "1",
+        "红色重货",
+        "A 出口",
+        "2",
+        "红色货物",
+        "B 出口",
+        "3",
+        "蓝色货物",
+        "C 出口",
+        "累计分拣",
+        "已保存记录",
+        "A 出口",
+        "B 出口",
+        "C 出口",
+        "待处理",
+        "最近完成",
+        "session-1-5",
+        "A 出口",
+        "红色  ·  6 kg  ·  红色重货",
+        "session-1-4",
+        "C 出口",
+        "蓝色  ·  6 kg  ·  蓝色货物",
+        "session-1-3",
+        "A 出口",
+        "红色  ·  6 kg  ·  红色重货",
+        "session-1-2",
+        "A 出口",
+        "红色  ·  6 kg  ·  红色重货",
+        "session-1-1",
+        "A 出口",
+        "红色  ·  6 kg  ·  红色重货",
+        "12:49",
+        "100"
+      ]
+    },
+    "m4-two-finished": {
+      "overviewNodes": [
+        {
+          "id": "overview-status",
+          "text": "运行中",
+          "bounds": "[1020,208][1208,292]"
+        },
+        {
+          "id": "overview-notice",
+          "text": "输送线已启动",
+          "bounds": "[52,374][1208,420]"
+        },
+        {
+          "id": "overview-active-count",
+          "text": "0 件在途",
+          "bounds": "[1018,529][1156,571]"
+        },
+        {
+          "id": "overview-conveyor-scene",
+          "text": "",
+          "bounds": "[104,627][1156,1407]"
+        },
+        {
+          "id": "overview-speed-current",
+          "text": "当前 900 mm/s",
+          "bounds": "[914,1637][1156,1679]"
+        },
+        {
+          "id": "overview-run-duration",
+          "text": "00:04:52",
+          "bounds": "[973,1735][1156,1788]"
+        },
+        {
+          "id": "overview-run",
+          "text": "暂停",
+          "bounds": "[104,1827][614,1970]"
+        },
+        {
+          "id": "overview-stop",
+          "text": "停止",
+          "bounds": "[646,1827][1156,1970]"
+        },
+        {
+          "id": "overview-speed-input",
+          "text": "900",
+          "bounds": "[218,2009][817,2133]"
+        },
+        {
+          "id": "overview-set-speed",
+          "text": "设置",
+          "bounds": "[973,2009][1156,2133]"
+        },
+        {
+          "id": "overview-color-RED",
+          "text": "红色",
+          "bounds": "[104,2392][350,2503]"
+        },
+        {
+          "id": "overview-color-BLUE",
+          "text": "蓝色",
+          "bounds": "[373,2392][619,2503]"
+        },
+        {
+          "id": "overview-color-YELLOW",
+          "text": "黄色",
+          "bounds": "[641,2392][887,2503]"
+        },
+        {
+          "id": "overview-color-OTHER",
+          "text": "其他",
+          "bounds": "[910,2392][1156,2503]"
+        },
+        {
+          "id": "overview-weight",
+          "text": "6",
+          "bounds": "[104,2542][781,2629]"
+        },
+        {
+          "id": "overview-add-cargo",
+          "text": "添加货物",
+          "bounds": "[883,2542][1156,2629]"
+        }
+      ],
+      "visibleTexts": [
+        "智能分拣线",
+        "SORTING LINE  /  运行总览",
+        "分拣线现场",
+        "点击货物查看识别详情 · 场景位置与现场同步",
+        "运行控制",
+        "仿真运行时长",
+        "速度",
+        "mm/s",
+        "手动上料",
+        "选择颜色并输入重量",
+        "kg",
+        "12:48",
+        "100"
+      ]
+    }
+  },
+  "preservedData": "Business database retained: five completed demo records (A=4, C=1); speed restored to 600 mm/s; stopped with no cargo in flight.",
+  "limitations": [
+    "No physical device/signing validation",
+    "No orientation or wide-screen validation",
+    "No 32-cargo 30-fps performance measurement",
+    "Other four pages and navigation are pending M5/M6"
+  ]
+}

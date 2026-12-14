@@ -3,7 +3,7 @@ import { preferences, relationalStore } from '@kit.ArkData';
 import { abilityDelegatorRegistry } from '@kit.TestKit';
 import { afterEach, beforeEach, describe, expect, it } from '@ohos/hypium';
 import { DeviceFault } from '../../../main/ets/models/DeviceFault';
-import { ExitId, LineStatus, LogType, MotionState } from '../../../main/ets/models/Enums';
+import { CargoStage, ExitId, LineStatus, LogType, MotionState } from '../../../main/ets/models/Enums';
 import { RuntimeCheckpoint } from '../../../main/ets/models/SimulationState';
 import { createDefaultRuleSet } from '../../../main/ets/services/DefaultRules';
 import { StorageService } from '../../../main/ets/services/StorageService';
@@ -115,6 +115,44 @@ export default function storageTest() {
       expect(page.items.length).assertEqual(2);
       await service.close(); service = await StorageService.open(context, TEST_DATABASE);
       expect((await service.runtime.statistics()).completedA).assertEqual(1);
+    });
+
+    it('recent_completed_reads_committed_results_newest_first_and_excludes_cancelled', 0, async (): Promise<void> => {
+      expect((await service.runtime.recentCompleted()).length).assertEqual(0);
+      let checkpoint = await service.runtime.beginSession(1000);
+      const ids: string[] = [];
+      for (let i = 0; i < 2; i++) {
+        const active = activeCargoTransition(checkpoint); await service.runtime.commitTransition(active);
+        const done = completedTransition(active.checkpoint); await service.runtime.commitTransition(done);
+        ids.push(done.results[0].id); checkpoint = done.checkpoint;
+      }
+      const active = activeCargoTransition(checkpoint); await service.runtime.commitTransition(active);
+      const cancelled = completedTransition(active.checkpoint);
+      cancelled.results[0].stage = CargoStage.CANCELLED;
+      cancelled.results[0].actualExit = ExitId.NONE;
+      cancelled.events[0].type = LogType.CANCELLED;
+      await service.runtime.commitTransition(cancelled);
+
+      const one = await service.runtime.recentCompleted(1);
+      expect(one.length).assertEqual(1); expect(one[0].id).assertEqual(ids[1]);
+      expect(one[0].actualExit).assertEqual(ExitId.A); expect(one[0].measurement.weightGrams).assertEqual(6000);
+      expect(one[0].decision.ruleId).assertEqual('heavy-red');
+      await service.close(); service = await StorageService.open(context, TEST_DATABASE);
+      const all = await service.runtime.recentCompleted(10);
+      expect(all.length).assertEqual(2); expect(all[0].id).assertEqual(ids[1]); expect(all[1].id).assertEqual(ids[0]);
+      await rejects(async (): Promise<void> => { await service.runtime.recentCompleted(0); });
+      await rejects(async (): Promise<void> => { await service.runtime.recentCompleted(51); });
+      await rejects(async (): Promise<void> => { await service.runtime.recentCompleted(1.5); });
+    });
+
+    it('recent_completed_rejects_inconsistent_result_payload', 0, async (): Promise<void> => {
+      const first = await service.runtime.beginSession(1000);
+      const active = activeCargoTransition(first); await service.runtime.commitTransition(active);
+      const done = completedTransition(active.checkpoint); await service.runtime.commitTransition(done);
+      await service.database.run(async (store: relationalStore.RdbStore): Promise<void> => {
+        await store.executeSql('UPDATE cargo_results SET exit_id=? WHERE cargo_id=?', [ExitId.B, done.results[0].id]);
+      });
+      await rejects(async (): Promise<void> => { await service.runtime.recentCompleted(); });
     });
 
     it('storage_failure_rolls_back_all_writes_and_retry_succeeds', 0, async (): Promise<void> => {

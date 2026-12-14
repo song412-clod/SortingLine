@@ -7,7 +7,7 @@
 - ArkTS + ArkUI，Stage 模型，单 `entry` HAP；包名 `com.example.sortingline`。
 - 固定 HarmonyOS SDK `5.0.5(17)`，target 与 compatible 相同，SDK 包版本 `5.0.5.165`。保留工程模型和依赖，不擅自升级。
 - 五页面：运行总览、设备管理、分拣规则、统计与日志、仿真设置。
-- 第一阶段方案：`docs/TECHNICAL_DESIGN.md`，用户已确认，M1、M2、M3 已完成。需求说明书见 `docs/REQUIREMENTS.md`。
+- 第一阶段方案：`docs/TECHNICAL_DESIGN.md`，用户已确认；M1—M4 已实现并完成各阶段记录的验证，M4 的横竖屏、真机与满载性能留待后续回归。需求说明书见 `docs/REQUIREMENTS.md`。
 
 ## 已确定的业务方案
 
@@ -48,8 +48,8 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - 已建立本地 Git 仓库，分支 `main`，远端 `origin` 为 `https://github.com/song412-clod/Sortingline.git`。用户明确指定提交姓名“宋毅”及其 GitHub 已验证 QQ 邮箱，身份仅配置当前仓库，读取方式为 `git config --local user.name/user.email`。
 - 工程签名配置仍为空；API 17 模拟器已实际验证未签名 HAP 安装、EntryAbility 启动、模板点击反馈和进程重启。此结论不代表真机签名已配置。
 - M1 已实现 models、InputValidator、RuleEngine 与默认规则；35 条 Hypium 业务测试在 API 17 SDK Previewer 实际全部通过，应用 ArkTS/HAP 编译通过。证据见 `docs/TEST_RECORDS.md`、`docs/test-evidence/m1-hypium-result.txt`。
-- M1 的同一批 35 条测试已在 API 17 模拟器实际全部通过（35/35，失败/错误/忽略均 0，TestFinished-ResultCode 0）。证据见 `docs/test-evidence/m1-emulator-result.txt`，模板交互检查见 `m1-emulator-smoke.json`。存储、动画和业务页面仍未实现，不能据此声称这些已验证。
-- M2 已实现 `storage/`、`StorageService`、配置模型；M3 已接入应用级运行控制器。界面仍为模板，业务页面与恢复按钮留待 M4 及后续阶段。
+- M1 的同一批 35 条测试已在 API 17 模拟器实际全部通过（35/35，失败/错误/忽略均 0，TestFinished-ResultCode 0）。证据见 `docs/test-evidence/m1-emulator-result.txt`，模板交互检查见 `m1-emulator-smoke.json`；这些历史结果只覆盖 M1。
+- M2 已实现 `storage/`、`StorageService`、配置模型；M3 已接入应用级运行控制器；M4 已用运行总览替换模板并接入动态场景和真实操作。
 - M2 累计 70 条测试在 API 17 模拟器全部通过（35 条 M1 + 10 条 codec + 23 条数据库 + 2 条恢复）；另外分两次进程执行 Seed/Verify，中间 force-stop，确认不同 PID 下恢复、旧规则决策、故障、位置、配置、偏好和计数正确。证据在 `docs/test-evidence/m2-*`。
 - API 17 沙箱编译曾报 SDK 资源 DLL 加载失败（126），同一现有工具链在获准的沙箱外编译通过；不因此修改 SDK。数据库测试应取 `(await abilityDelegator.getCurrentTopAbility()).context`，getAppContext 在本机 RDB 返回 Illegal context。
 - 规则采用 1—4 个扁平 ALL/ANY 条件，上限 50 条；有效优先级为 1—N 唯一排列。空规则集合法；未知/异常读数 BLOCKED，出口 NONE；无命中才 DEFAULT/PENDING。
@@ -59,7 +59,7 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 
 ## M2 存储约定与接续入口
 
-- M3 已实现 Controller、固定步进仿真、工位流程、设备联锁与故障状态机，并调用 M2 仓储接口；下一阶段为 M4 运行总览及 Canvas 动画，不重建项目或替换 SDK。
+- M3 已实现 Controller、固定步进仿真、工位流程、设备联锁与故障状态机，并调用 M2 仓储接口；M4 已接入总览与 Canvas，下一阶段为 M5 设备、规则、仿真设置和导航，不重建项目或替换 SDK。
 - `Database` 每实例一个连接和串行队列；所有仓储共用该实例，禁止嵌套事务或在外部另开并行写连接。建表版本 1，`allowRebuild=false`，未知版本/损坏数据保留并报告。
 - 实际表：schema_meta、rule_sets（整版本 JSON）、configuration（设备/仿真完整快照）、sessions、runtime_checkpoint、cargo_results、fault_records、run_logs。规则版本为最大版本，历史不覆盖；会话自增 ID 与序列组合生成货物 ID。
 - `RuntimeTransition` 是原子保存接口：checkpoint/events/results/可选 configuration。检查点包含 configurationRevision；已有现场的配置变更必须走此接口。事件序列连续，结果与日志同事务，revision 重试一致才幂等；在途货物消失必须有终结结果，未处理故障不能直接移除。
@@ -67,7 +67,7 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - 恢复返回 EMPTY/RESTORED/RECOVERY_REQUIRED，成功恢复后停止驱动、保持暂停/故障、清除旧传感器读数，保留已识别决策；原检查点不被覆盖。故障重建成 DeviceFault 实例，保留 isBlocking 方法。
 - 下次先读模型和 `RuntimeRepository/StorageCodec/StorageService`。设备参数的 speedMmPerSec、minGapMm 和传感器配置须与检查点一致；M3 的工艺计时/识别/机构动作剩余量若新增字段，需同步 codec 和测试。
 - 开始前检查 Git 工作区和模拟器连接，保留用户新增修改；模拟器可以关闭，下次测试前重新启动即可。
-- M1 模拟器验证提交为 `25334f1`。M2 后按模块验证并推送；当前 Hello World 属正常模板，业务页面与动画仍未实现。
+- M1 模拟器验证提交为 `25334f1`，M3 提交为 `53ece4d`；后续继续按模块验证并推送。
 - 后续各模块验证通过后自动提交并推送的授权持续有效，无需重复询问。
 
 ## M3 控制器与验证
@@ -78,3 +78,13 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - `AppRuntime` 的 RuntimeOwner 串行处理获取/释放，关闭失败时保留待重试的控制器，避免快速重建时并发连接。
 - 2026-12-13：API 17 模拟器上应用和测试 HAP 均编译通过，设备测试 112/112 通过；隔离 RDB 验证了四种出口、事务失败回滚、重试和故障恢复。另用独立进程 25043/25383 验证重启恢复。见 `docs/TEST_RECORDS.md`。
 - 测试使用专用名称的独立数据库，未清理模拟器上的 M3 临时测试数据库；它们不属于业务数据库。未配置签名，未签名包已在本机模拟器安装启动，真机签名尚未验证。
+
+## M4 总览与场景接续
+
+- 入口 `pages/Index.ets` 挂载 `OverviewPage`；总览提供真实启停/暂停/继续/调速、颜色与 kg 重量上料、选中货物详情、前三条启用规则摘要及默认出口、仿真时长、累计数量与最近完成记录。其他四页和导航尚待 M5/M6。
+- `ConveyorScene` 只读 `SimulationState`，通过 `LineGeometry.point` 投影 `routeId + distanceMm`，没有独立业务时钟；按投影深度绘制、同投影点击命中，隐藏时停绘，重新可见时画最新快照。
+- 总览订阅 Controller，普通位移约 40ms 节流，事件/故障/后台/保存阻断即时更新；销毁时释放订阅，异步返回使用 generation 防护。API 17 的 Canvas 字体需用 `UIContext.vp2px` 换算后设置 px；自定义组件需显式高度。
+- `SortingLineController.loadOverview()` 经串行队列读取 `OverviewHistory`；仓储 `recentCompleted(limit=10)` 仅返回已提交完成记录，限制 1—50，校验 payload 与索引字段一致，关闭 ResultSet。界面只随业务事件刷新历史，不每帧查库。
+- 2026-12-13 应用最终 ArkTS/HAP 编译通过（12s415ms），设备测试累计 114/114，通过数、Failure/Error/Ignore 与结束码均核对。2026-12-14 补验规则摘要、时长暂停冻结、双货物点击、900mm/s 调速、完成计数与停止提示；另已验证在途现场重启恢复及后台回来暂停。
+- UI 验证在模拟器业务数据库中保留了 5 条完成演示记录（A=4、C=1），没有清空数据库；结束时已停止、0 件在途，速度恢复为 600mm/s。证据见 `docs/test-evidence/m4-*` 和 `docs/TEST_RECORDS.md`。
+- 超长 uitest 抓取/滚动曾触发现有 250ms 卡顿保护；已做显示节流和不可见 Canvas 停绘。未测量或承诺 32 件货物 30fps；横竖屏、宽屏、真机与故障按钮全流程待后续验收。

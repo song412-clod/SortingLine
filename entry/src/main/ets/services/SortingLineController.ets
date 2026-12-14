@@ -9,7 +9,7 @@ import { RuntimeCheckpoint } from '../models/SimulationState';
 import { RuleSet } from '../models/SortingRule';
 import { RuntimeTransition } from '../storage/RuntimeRepository';
 import { StorageCodec } from '../storage/StorageCodec';
-import { ControllerInitialState, ControllerStorage, SimulationClock } from './ControllerStorage';
+import { ControllerInitialState, ControllerStorage, OverviewHistory, SimulationClock } from './ControllerStorage';
 import { DeviceService } from './DeviceService';
 import { emitEvent } from './DomainEvents';
 import { FaultService } from './FaultService';
@@ -307,6 +307,10 @@ export class SortingLineController {
         this.publish(); return new CommandResult(true, '规则已保存，仅影响后续识别', true);
       } catch (error) { return new CommandResult(false, (error as Error).message); }
     });
+  }
+
+  loadOverview(): Promise<OverviewHistory> {
+    return this.enqueue((): Promise<OverviewHistory> => this.storage.loadOverview());
   }
 
   setBackground(value: boolean): Promise<void> {
