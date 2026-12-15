@@ -32,6 +32,36 @@ function branchCargo(sequence: number, distance: number): Cargo {
 
 export default function simulationEngineTest() {
   describe('SimulationEngine', () => {
+    it('max_capacity_32_cargo_stress_completes_without_loss_or_duplicates', 0, () => {
+      const state = running();
+      const config = createDefaultConfiguration();
+      const exits: ExitId[] = [ExitId.A, ExitId.B, ExitId.C, ExitId.PENDING];
+      const routes: RouteId[] = [RouteId.A, RouteId.B, RouteId.C, RouteId.PENDING];
+      for (let i = 0; i < 32; i++) {
+        const cargo = branchCargo(i + 1, (i % 8) * 160);
+        cargo.routeId = routes[i % routes.length];
+        cargo.decision.targetExit = exits[i % exits.length];
+        state.cargos.push(cargo);
+      }
+      state.conveyor.activeCargoCount = state.cargos.length;
+
+      const startedAt = Date.now();
+      let completed = 0;
+      const completedIds: string[] = [];
+      for (let step = 0; step < 400 && state.cargos.length > 0; step++) {
+        const result = SimulationEngine.step(state, config, createDefaultRuleSet(), 10020 + step * LineGeometry.STEP_MS);
+        completed += result.results.length;
+        for (let i = 0; i < result.results.length; i++) { completedIds.push(result.results[i].id); }
+      }
+      const elapsedMs = Date.now() - startedAt;
+
+      expect(completed).assertEqual(32);
+      expect(state.cargos.length).assertEqual(0);
+      expect(completedIds.length).assertEqual(32);
+      expect(new Set(completedIds).size).assertEqual(32);
+      expect(elapsedMs < 5000).assertTrue();
+    });
+
     it('fixed_step_moves_speed_times_delta', 0, () => {
       const state = running(); const events: RunLog[] = [];
       MockCargoSource.add(state, createDefaultConfiguration().simulation, CargoColor.RED, 6000, 10000, events);

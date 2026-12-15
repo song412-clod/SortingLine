@@ -95,7 +95,7 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - `LineCommand.SET_CONFIGURATION` 校验后将设备和仿真参数与检查点通过既有 `RuntimeTransition` 原子提交；仅暂停/停止且分流机构空闲时可修改。速度 100—2000mm/s，最小间距 200—2000mm，分流 20—10000ms，上料间隔 500—10000ms，最大在途 1—32 且不得小于当前货物数。
 - 2026-12-15 固定 API 17 工具链下应用和 ohosTest HAP 编译通过；本地 Hypium 82/82，API 17 模拟器设备测试 115/115（Failure/Error/Ignore 0）。新增配置测试覆盖运行时拒绝、边界校验、当前货物数约束和配置/检查点 revision 一致。
 - API 17 模拟器 UI 已实际验证设备页三类故障的注入、解除、确认流程；规则保存生成版本 2；仿真速度和设备最小间距分别验证保存为 600mm/s、200mm。强制停止后重启，规则版本 2、参数、暂停状态和 0 件在途均恢复；设备页显示无活动故障。业务数据库未清空。
-- README、技术方案和 `docs/TEST_RECORDS.md` 已记录 M5 设备验收。M6 统计与日志页面完成，M7 全流程回归和交付材料待做；横竖屏、宽屏、真机签名与运行、满载帧率仍待验证。
+- README、技术方案和 `docs/TEST_RECORDS.md` 已记录 M5 设备验收。M6 统计与日志页面完成。M7 正在进行：2026-12-15 模拟器设备测试 117/117；32 件货物引擎压力用例报告 85ms，无货物丢失或重复。横屏/宽屏和 UI 帧率尚未有效验证，真机签名与运行仍待进行。
 
 ## M6 统计与日志接续
 
@@ -104,3 +104,11 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - `LogRepository.query` 按时间戳和 ID 倒序；游标条件向较早记录移动。支持时间、货物、会话、级别及类型筛选。Controller 入队前复制筛选对象，防止调用方后续修改影响排队查询。
 - 统计页显示 A/B/C、待处理、失败、取消、在途、成功率、累计运行时间及每小时完成量；日志页按时间/事件类型/级别/货物编号筛选并加载更早记录。
 - 2026-12-15：API 17 应用 HAP 编译通过，本地 Hypium 82/82；设备测试 116/116，包含七日桶和最新优先分页测试。模拟器已验证现有统计 A=4、B=0、C=1、完成 5，七日图 12 月 11 日 3 件、12 月 12 日 2 件；“分拣完成”过滤 5 条，“今天”过滤 13 条。证据见 `docs/test-evidence/m6-*`。
+
+## M7 回归接续（2026-12-15）
+
+- 增加 `SimulationEngine.test.ets` 32 件压力用例；确保 32 件均完成且 ID 唯一。API 17 设备报告用例耗时 85ms；这是引擎计算用例，不是场景 Canvas FPS。
+- 清理后重新构建 ohosTest HAP，模拟器 117/117 通过，Failure/Error/Ignore 均 0，`TestFinished-ResultCode: 0`。本地 Hypium 83/83。
+- 应用 HAP 编译通过，未签名；重新构建 HAP 位于标准输出目录。证据：`docs/test-evidence/m7-emulator-result.txt`、`m7-verification-summary.txt`、`m7-overview.png`。
+- 旋转工具只转动模拟器外框；DMS 仍报告 1260×2720、Rotation 0。没有完成有效横屏/宽屏验收。UI 帧率、真机签名/运行、完整五页操作录屏和报告素材仍待做。
+- 桌面 computer-use 操作被物理 Escape 中断；不要继续操作锁屏界面。继续 M7 前可在 DevEco 手动打开模拟器并启用自动旋转，再验证横屏与宽屏。

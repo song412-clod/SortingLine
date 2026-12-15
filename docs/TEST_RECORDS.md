@@ -223,3 +223,22 @@ M5 的应用 HAP、设备测试 HAP 和本地 Hypium 均通过；设备测试使
 | 日志 UI 筛选 | 选择“分拣完成”后列表为 5 条；选择“今天”后列表为 13 条；最新事件排在前面 |
 
 模拟器业务数据库仅执行读取，没有清空或新增货物。截图见 [M6 统计与日志页面](test-evidence/m6-statistics.png)。日志级别与货物编号筛选已接入 UI 和仓储查询；本轮 UI 手动验证覆盖时间和事件类型筛选，数据库设备测试覆盖字段筛选及分页。
+
+## M7：全流程回归与压力验证（进行中，2026-12-15）
+
+工程仍使用 DevEco Studio 5.0.13.240、HarmonyOS SDK 5.0.5（API 17）、ArkTS 和 Stage 单 entry。M7 本轮没有更改 SDK、工程模型或生产依赖。
+
+| 验证项 | 实际结果 |
+| --- | --- |
+| 应用 HAP ArkTS 编译及打包 | 通过，未签名 HAP；日志提示当前工程没有配置 signingConfigs |
+| 本地 Hypium | 83/83 通过，Failure 0、Error 0、Ignore 0 |
+| API 17 模拟器设备测试 | 117/117 通过，Failure 0、Error 0、Ignore 0，`TestFinished-ResultCode: 0`；完整输出见 [M7 模拟器回归结果](test-evidence/m7-emulator-result.txt) |
+| 最大在途数量业务压力 | 新增 `max_capacity_32_cargo_stress_completes_without_loss_or_duplicates`；32 件货物经 400 步内完成，结果数量及唯一编号均为 32；API 17 模拟器测试报告该用例耗时 85ms |
+| 竖屏运行总览 | 通过模拟器屏幕截图确认页面可见、内容可滚动、底部五项导航保持显示；截图见 [M7 竖屏运行总览](test-evidence/m7-overview.png) |
+| 横屏/宽屏布局 | 未完成有效验证。模拟器旋转按钮转动了外框，但系统屏幕仍报告 1260×2720、Rotation 0；随后进入系统锁屏，未继续操作 |
+| 32 件货物 UI 渲染帧率 | 未测量。85ms 是 `SimulationEngine.step` 业务压力用例的测试耗时，不代表 Canvas 帧率或 UI 响应时延 |
+| 真机签名与运行 | 未验证；当前工程没有 signingConfigs，也没有接入真机 |
+
+本轮先前执行的 116 项回归和 M7 新增用例被 Hvigor 增量构建缓存分开；执行 `clean` 并重新构建测试 HAP 后，再在模拟器验证完整 117 项，最终结果以 117/117 报告为准。清理仅删除可再生构建产物，没有触碰模拟器业务数据库。
+
+剩余验收包括启用模拟器自动旋转后实际检查横屏与宽屏页面、在 UI 场景中测量 32 件货物渲染帧率、整理五页操作录屏和课程报告素材。桌面 computer-use 自动化在本轮被 Escape 中断，因此未继续操作锁屏界面。

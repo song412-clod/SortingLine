@@ -1,0 +1,11 @@
+M7 API 17 verification summary
+Date: 2026-12-15
+工程：HarmonyOS SDK 5.0.5 (API 17), ArkTS, Stage single-entry
+Application HAP: BUILD SUCCESSFUL (34 s 844 ms), unsigned because signingConfigs is not configured
+Local Hypium: 83 passed, 0 failed, 0 errors, 0 ignored
+Device ohosTest HAP: BUILD SUCCESSFUL after clean rebuild
+API 17 emulator device suite: 117 passed, 0 failed, 0 errors, 0 ignored; TestFinished-ResultCode 0
+32-cargo engine stress case: 32/32 completed within the 400-step loop, all cargo ids unique, 85 ms reported test duration
+UI frame rate: not measured
+Landscape and wide layout: not verified; rotation attempt left device display at 1260x2720, Rotation 0
+Real-device signing/run: not verified
