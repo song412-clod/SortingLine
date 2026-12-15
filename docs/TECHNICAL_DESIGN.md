@@ -1,8 +1,8 @@
 # 智能分拣线控制与仿真系统：第一阶段技术方案
 
-状态：用户已确认。M1—M7 核心开发及竖屏验收已完成；2026-12-15 最终修复已落地，API 17 应用与设备测试 HAP 均编译通过，本地 Hypium 91/91。修复后的模拟器设备测试因当前 HDC 无连接而未执行；完整边界见 `docs/TEST_RECORDS.md`。本文中的模型和接口属于设计契约，实际落地以源码目录和测试记录为准。
+状态：用户已确认。M1—M7 核心开发及竖屏验收已完成；2026-12-15 最终修复已落地，API 17 应用与设备测试 HAP 均编译通过，本地 Hypium 91/91，API 17 模拟器设备测试 125/125。最终 UI 复测覆盖规则重排与试算、界面偏好即时生效及强停恢复。细节和边界见 `docs/TEST_RECORDS.md`。本文中的模型和接口属于设计契约，实际落地以源码目录和测试记录为准。
 
-当前进展（2026-12-15）：最终源码应用 HAP 与 `entry@ohosTest` HAP 均在固定 SDK 配置下编译通过，本地 Hypium 91/91。最后一次 117/117 模拟器回归发生在本轮规则编辑修复之前；新设备测试 HAP 已包含新增回归用例并成功编译，但 HDC 当前无连接，本轮未实际运行。第 2 节保留首次工程检查的历史结果；实际落地结构、接口与验证边界见本节末尾及第 16 节。
+当前进展（2026-12-15）：最终源码应用 HAP 与 `entry@ohosTest` HAP 均在固定 SDK 配置下编译通过，本地 Hypium 91/91；最终设备测试 HAP 在 API 17 模拟器运行 125/125，Failure/Error/Ignore 均为 0。规则页交互、偏好即时同步和两次强停恢复也已实际检查。第 2 节保留首次工程检查的历史结果；实际落地结构、接口与验证边界见本节末尾及第 16 节。
 
 检查日期：2026-12-08。工程根目录：`D:\HarmonyOS_Projects\SortingLine`。
 
@@ -600,7 +600,8 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 
 ### 16.5 最终修复与验证边界（2026-12-15）
 
+- 实际源码落地在 `entry/src/main/ets/`：`pages/` 含 `Index` 页面入口以及运行总览、设备管理、分拣规则、统计与日志、仿真设置五个业务页面；`components/ConveyorScene.ets` 实现输送场景；另有 `models/`、`services/`、`storage/`、`common/`。早期规划目录仅作为方案，不代表当前源码位置。
 - 规则草稿复制时按持久化优先级排序，移动和删除操作同时维护数组顺序及连续优先级；重量输入忽略空白值，试算重量使用 API 17 声明的 `InputType.NUMBER_DECIMAL`，并由 `InputValidator.weightFromKilograms` 校验。
 - 规则试算只以同一时间戳构造测量并调用 `RuleEngine.evaluate`；结果状态、规则名、条件摘要/原因和预计出口在页面显示。代码路径不调用 Controller 或仓储。
-- `ConveyorScene.showLabels` 只控制工位与出口文字，开关前后工位图形保持一致。仿真设置页的 `showCargoLabels` 经 AppRuntime 管理的 PreferencesStore 保存，Overview 订阅并传入场景。
-- 最新应用 HAP 和设备测试 HAP 均编译通过；本地 Hypium 91/91。最新设备测试 HAP 没有在模拟器执行：检查时 `hdc list targets` 返回 `[Empty]`。上一次 117/117 设备结果属于修复前版本，不作为本轮设备联调结果。详情见 `docs/TEST_RECORDS.md`。
+- `ConveyorScene.showLabels` 只控制工位与出口文字，开关前后工位图形保持一致。仿真设置页的 `showCargoLabels` 经 AppRuntime 管理的 PreferencesStore 保存，Overview 订阅并传入场景。模拟器实测关闭后总览标签即时隐藏，强制停止/重启后仍保持关闭；再恢复为原值开启并再次重启后保持开启。
+- 最新应用 HAP 和设备测试 HAP 均编译通过；本地 Hypium 91/91，最终 API 17 模拟器设备测试 125/125，Failure/Error/Ignore 均为 0。UI 检查实际覆盖规则上移/下移、红/蓝命中和黄/其他默认待处理试算。详情见 `docs/TEST_RECORDS.md`。

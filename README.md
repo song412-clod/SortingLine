@@ -24,7 +24,13 @@ HarmonyOS 期末个人项目，使用 ArkTS、ArkUI V1 与 HarmonyOS SDK 5.0.5�
 
 ![统计与日志](docs/test-evidence/m6-statistics.png)
 
-最终验收截图按统一名称补入 `docs/test-evidence/`：`final-devices-faults.png`（设备管理与故障页）、`final-rules-trial.png`（分拣规则与试算页）、`final-simulation-settings.png`（仿真设置页）、`final-statistics-log-filter.png`（统计页日志筛选区）。这些截图目前尚未采集，补拍后在本节按上述文件名添加 Markdown 图片。
+![设备管理与故障模拟（API 17 模拟器）](docs/test-evidence/final-devices-faults.png)
+
+![分拣规则与规则试算（红色 6kg 命中 A 出口）](docs/test-evidence/final-rules-trial.png)
+
+![仿真设置与界面显示偏好](docs/test-evidence/final-simulation-settings.png)
+
+![统计与日志筛选区](docs/test-evidence/final-statistics-log-filter.png)
 
 ## 真实应用操作录屏
 
@@ -80,10 +86,13 @@ $hdc = 'D:\DevEco Studio\DevEco Studio\sdk\default\openharmony\toolchains\hdc.ex
 ## 已有验证
 
 - 最新源码：`entry@default` 应用 HAP 与 `entry@ohosTest` 设备测试 HAP 均在 HarmonyOS SDK 5.0.5（API 17）配置下编译、打包通过；本地 Hypium 91/91，Failure/Error/Ignore 均为 0。测试结果位于 `entry/.test/default/intermediates/test/coverage_data/test_result.txt`。
-- 设备测试最近一次 117/117 通过发生在最终规则修复之前。最终修复后的设备测试 HAP 已成功构建，但本次检查 `hdc list targets` 返回 `[Empty]`，因此尚未运行更新后的设备测试，也未在模拟器实际检查规则移动、试算和 Preferences 重启恢复。
+- 最终修复后的设备测试 HAP 已在 API 17 模拟器运行，**125/125 通过**，Failure/Error/Ignore 均为 0，结束码为 0；完整输出见 [最终设备测试记录](docs/test-evidence/m8-final-device-test.txt)。独立存储回归为 26/26，见 [存储测试记录](docs/test-evidence/m8-storage-device-test.txt)。
+- 模拟器已实测规则上移/下移及优先级连续排列；规则试算中红色 6kg 命中“红色重货”并预计 A 出口，蓝色命中 C，黄色与其他颜色走默认待处理。试算未上料，统计读数保持 7 件完成、2 件待处理、0 件在途。
+- `showCargoLabels` 从开启切为关闭后，总览场景文字标签即时隐藏；强制停止并重启后偏好保持，恢复为原来的开启状态后再重启也正确恢复。应用复测结束时仍为暂停、0 件在途、无活动故障。
 - M7 基线的 32 件货物业务引擎用例全部完成且 ID 唯一；该结果不是最终修复后的设备 UI 或 Canvas 帧率测试。
 - 五个竖屏页面均已打开检查；横屏/平板多栏布局不属于当前交付范围。
 - 上述 85ms 是引擎测试用例时长，不是 Canvas FPS。当前没有应用窗口帧率采样；真机签名与运行也未验证。
+- 模拟器 UI 自动检查曾误触规则保存按钮两次，导致本机业务数据库规则版本号由 2 增至 4；现存规则内容、条件、出口和顺序与原配置一致。该情况及其对业务数据的影响已在 [测试记录](docs/TEST_RECORDS.md) 中说明。
 - 本次最终修复、测试时间与设备验证边界见 `docs/TEST_RECORDS.md` 最新记录。
 
 ## 项目文档

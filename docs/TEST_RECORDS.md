@@ -254,8 +254,8 @@ M5 的应用 HAP、设备测试 HAP 和本地 Hypium 均通过；设备测试使
 - 规则试算允许选择红、蓝、黄、其他颜色并输入 kg 重量；输入使用 API 17 的 `InputType.NUMBER_DECIMAL`，由 `InputValidator.weightFromKilograms` 验证。计算使用页面当前未保存草稿直接调用纯逻辑 `RuleEngine.evaluate`，显示状态、命中规则、条件摘要或原因以及预计出口，不写数据库、不计产量。
 - 新增/扩展的 `RuleDraftOperations` 测试覆盖空白和合法/非法重量、上移、下移、旧数组乱序恢复、移动后删除的优先级连续性、无效边界，以及命中/默认/阻断试算。最终本地 Hypium **91/91 通过，Failure 0、Error 0、Ignore 0**；完整输出见 `entry/.test/default/intermediates/test/coverage_data/test_result.txt`。
 - API 17 SDK 声明确认十进制键盘类型为 `InputType.NUMBER_DECIMAL`（SDK ETS 声明 `since 11`）；最终 ArkTS 编译接受该 API。
-- `AppRuntime` 复用 EntryAbility 的 `UIAbilityContext` 并共享 PreferencesStore；设置页 Toggle 保存 `showCargoLabels`，总览订阅后将偏好传给 `ConveyorScene`。场景开关只显示或隐藏工位/出口标签文字，不重复绘制或移除工位图形。现有 PreferencesStore 设备测试覆盖 flush 后移除缓存再打开恢复；本轮 UI 即时联动和应用强停后恢复尚未设备复测。
-- 桌面应用名称与 Ability 标签为“智能分拣线”。README、需求说明、技术方案与本记录已对齐竖屏边界、试算能力、最新验证数量与待补设备检查；保留 `CODEX_PROJECT_MEMORY.md` 和统一的截图/录屏占位。
+- `AppRuntime` 复用 EntryAbility 的 `UIAbilityContext` 并共享 PreferencesStore；设置页 Toggle 保存 `showCargoLabels`，总览订阅后将偏好传给 `ConveyorScene`。场景开关只显示或隐藏工位/出口标签文字，不重复绘制或移除工位图形。PreferencesStore 设备测试覆盖 flush 后移除缓存再打开恢复；本轮模拟器 UI 复测确认标签即时联动，强制停止并重启后偏好仍恢复。最终结束时恢复了原偏好值“显示”。
+- 桌面应用名称与 Ability 标签为“智能分拣线”。README、需求说明、技术方案与本记录已对齐竖屏边界、试算能力及最新验证数量；保留 `CODEX_PROJECT_MEMORY.md` 和录屏链接占位，四张最终 UI 截图已采集。
 
 ### 最终源码构建结果与限制
 
@@ -264,7 +264,11 @@ M5 的应用 HAP、设备测试 HAP 和本地 Hypium 均通过；设备测试使
 | `entry@default` 应用 HAP | ArkTS 编译、HAP 打包成功；SDK 5.0.5 / API 17；产物未签名 |
 | 本地 Hypium | **91/91 通过**，Failure 0、Error 0、Ignore 0 |
 | `entry@ohosTest` 设备测试 HAP | ArkTS 编译、HAP 打包成功，包含更新的规则编辑测试 |
-| 最终设备测试执行 | 未执行；本次 `hdc list targets` 返回 `[Empty]`。修复前 117/117 是历史基线，不代表最终源码的设备测试结果 |
-| 最新规则/试算/Preferences UI | 本地纯逻辑规则与试算用例通过；规则卡片按钮交互、偏好即时同步与强制停止重启恢复待 API 17 模拟器复测 |
+| 最终设备测试执行 | API 17 模拟器 `127.0.0.1:5555` 上 125/125 通过，Failure 0、Error 0、Ignore 0，`TestFinished-ResultCode: 0`；完整结果见 [m8-final-device-test.txt](test-evidence/m8-final-device-test.txt) |
+| 规则优先级 UI | 实际点击上移和下移后，卡片顺序同步交换，显示优先级连续为 1..N；再将草稿恢复原顺序，没有因移动主动保存规则 |
+| 规则试算 UI | 红色 6kg 命中“红色重货”并预计 A 出口；蓝色 6kg 命中“蓝色货物”并预计 C 出口；黄色和其他 6kg 显示默认待处理、无命中规则并预计待处理区。过程未上料；复测中统计读数为 A=5、B=0、C=2、待处理=2、完成=7、在途=0 |
+| Preferences UI 与进程重启 | 原值为显示；切换关闭后总览标签即时隐藏，强制停止并重启后仍关闭。切回原值显示后再次强停重启仍为开启；运行总览保持暂停、0 件在途 |
+| 统计与日志页面 | 读取统计和近 7 天图表正常；日志筛选区域及现有事件列表可见。复测前后观察到累计数保持 7 件完成、2 件待处理、0 件在途 |
+| 模拟器业务数据边界 | 未清空数据库，未注入故障、未上料；试算自身没有增加产量。UI 自动操作期间误触“保存新版本”两次，规则版本由 2 增至 4；当前页面显示的规则名称、条件、出口和顺序与原配置一致，业务产量未变。该额外版本历史无法通过应用界面删除，后续不应为清理而再写入规则版本 |
 
-无模拟器连接时没有安装或运行 HAP，也没有更改或清空设备业务数据。应用、规则编辑和偏好设置的真实设备联调应在 API 17 模拟器重新连接后执行。M7 的 UI FPS 与真机签名/运行限制仍按上文记录。
+最终设备测试 HAP 已在 API 17 模拟器安装并运行，完整设备回归 125/125 通过。设备测试原始日志与单独存储回归日志分别见 [最终设备测试](test-evidence/m8-final-device-test.txt) 和 [存储测试](test-evidence/m8-storage-device-test.txt)。最终 UI 截图见 README 和报告素材。模拟器业务数据库未清空；最终现场保持暂停、0 件在途、无活动故障，界面偏好恢复到原值“显示”。误触产生的规则版本 3、4 已在上表如实记录，当前规则内容与次序仍显示为原配置。M7 的 UI FPS 与真机签名/运行限制仍未验证。

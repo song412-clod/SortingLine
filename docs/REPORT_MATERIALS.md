@@ -24,14 +24,17 @@
 | 应用 HAP | ArkTS 编译及打包通过；当前未配置签名，产物为未签名 HAP |
 | 本地 Hypium（最终源码） | 91/91 通过，0 失败、0 错误、0 忽略 |
 | 应用及设备测试 HAP（最终源码） | 均在 API 17 配置下编译、打包通过；未签名 |
-| API 17 模拟器设备测试 | 修复前最近一次 117/117 通过；更新后的设备测试 HAP 已编译但未执行，本次 HDC 目标列表为空 |
+| API 17 模拟器设备测试 | 最终源码设备测试 HAP 在 API 17 模拟器运行 125/125 通过，Failure/Error/Ignore 均为 0；独立存储测试 26/26 通过 |
+| 规则页面交互 | 优先级上移/下移后卡片顺序与 1..N 优先级一致；红色 6kg 命中 A、蓝色命中 C，黄色与其他颜色进入默认待处理区 |
+| Preferences 与重启恢复 | 关闭场景标签后总览即时隐藏；强制停止并重启仍保持关闭，恢复为原来的开启状态后再次重启也正确恢复 |
+| 统计与日志页面 | 累计 A=5、B=0、C=2、待处理=2、完成=7、在途=0；近七日图及运行日志筛选区域正常显示 |
 | 32 件货物业务压力回归 | 32 件均在 400 步循环内完成，结果 ID 唯一；该测试用例耗时 85ms，属于仿真引擎计算结果，不是 UI FPS |
 | 五页面竖屏操作 | 逐页打开运行总览、设备管理、分拣规则、统计与日志、仿真设置；底部导航可用，统计页可滚动到日志区并执行默认筛选 |
 | 横屏 | 用户确定应用按竖屏交付，横屏/宽屏不纳入验收 |
 | UI 帧率 | 未测得。DevEco Profiler 设备列表未显示可分析的 HarmonyOS 设备；模拟器 RenderService 显示屏幕活动刷新率 60Hz，但没有应用窗口 FPS 采样 |
 | 真机运行 | 未验证。HDC 当前只发现 API 17 模拟器，项目尚未配置 `signingConfigs` |
 
-修复前设备测试完整输出：[M7 模拟器结果](test-evidence/m7-emulator-result.txt)。该结果不覆盖本次最终规则编辑修复。最终源码 Hypium 输出位于 `entry/.test/default/intermediates/test/coverage_data/test_result.txt`；逐次验证记录见 [测试记录](TEST_RECORDS.md)。
+最终设备测试完整输出：[M8 模拟器结果](test-evidence/m8-final-device-test.txt)；独立存储恢复测试：[M8 存储测试](test-evidence/m8-storage-device-test.txt)。本地 Hypium 输出位于 `entry/.test/default/intermediates/test/coverage_data/test_result.txt`；逐次验证记录见 [测试记录](TEST_RECORDS.md)。
 
 ## 可用界面证据
 
@@ -40,9 +43,13 @@
 - [M4 分拣规则摘要](test-evidence/m4-rules.png)
 - [M4 统计结果](test-evidence/m4-statistics.png)
 - [M6 统计与日志](test-evidence/m6-statistics.png)
+- [最终设备管理与故障模拟](test-evidence/final-devices-faults.png)
+- [最终分拣规则与规则试算](test-evidence/final-rules-trial.png)
+- [最终仿真设置与显示偏好](test-evidence/final-simulation-settings.png)
+- [最终统计与日志筛选区](test-evidence/final-statistics-log-filter.png)
 
-五页面检查为实时操作观察，没有为本次检查另行录屏或保存五张新截图。
+本轮最终复测保存了设备管理、规则试算、仿真设置、统计日志四张竖屏截图。真实应用操作录屏尚未制作。
 
 ## 报告中可说明的限制与后续工作
 
-当前历史验证覆盖 API 17 模拟器及竖屏主要页面。最终修复后的代码已通过 HAP 编译和 91 条本地 Hypium 测试，但更新后的设备测试 HAP 尚未在模拟器运行，偏好强制停止重启恢复和本次规则 UI 交互仍待设备复测。32 件货物的压力结果证明规则仿真引擎在该用例中没有丢失或重复货物，不能据此推断 Canvas 渲染帧率。若报告需要给出应用 FPS，需在 Profiler 可识别的设备上运行满载 UI 场景并记录帧率。若课程要求真机演示，还需在 DevEco 配置签名并连接设备安装验证。
+最终修复后的应用和设备测试 HAP 已在 API 17 模拟器运行，设备测试 125/125 通过；本地 Hypium 91/91 通过。当前尚未测量应用窗口 FPS；32 件货物压力测试的 85ms 仅是仿真引擎计算用例耗时，不能作为 Canvas 帧率。真机签名与安装运行也未验证，若课程要求真机演示，需在 DevEco 配置签名并连接设备验证。模拟器 UI 复测过程中误触两次规则保存，规则版本从 2 增至 4；当前规则内容和顺序仍与原配置一致，货物产量未增加，详见 [测试记录](TEST_RECORDS.md)。

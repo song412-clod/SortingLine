@@ -1,0 +1,511 @@
+start ability successfully.
+
+OHOS_REPORT_SUM: 26
+OHOS_REPORT_STATUS: class=M2Storage
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=1
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=first_open_initializes_default_data_once
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=1
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=first_open_initializes_default_data_once
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=607
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=2
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=rules_are_immutable_versioned_and_survive_reopen
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=2
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=rules_are_immutable_versioned_and_survive_reopen
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=240
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=3
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_rules_are_not_written
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=3
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_rules_are_not_written
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=152
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=4
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=configuration_survives_reopen_and_stale_save_is_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=4
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=configuration_survives_reopen_and_stale_save_is_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=199
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=5
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=active_site_restores_paused_with_position_and_decision
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=5
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=active_site_restores_paused_with_position_and_decision
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=242
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=6
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=faults_are_real_instances_after_restore
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=6
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=faults_are_real_instances_after_restore
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=205
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=7
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=completion_result_log_and_checkpoint_commit_once
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=7
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=completion_result_log_and_checkpoint_commit_once
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=284
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=8
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recent_completed_reads_committed_results_newest_first_and_excludes_cancelled
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=8
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recent_completed_reads_committed_results_newest_first_and_excludes_cancelled
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=390
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=9
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recent_completed_rejects_inconsistent_result_payload
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=9
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recent_completed_rejects_inconsistent_result_payload
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=258
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=10
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=statistics_groups_committed_results_into_seven_local_days
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=10
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=statistics_groups_committed_results_into_seven_local_days
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=206
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=11
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=storage_failure_rolls_back_all_writes_and_retry_succeeds
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=11
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=storage_failure_rolls_back_all_writes_and_retry_succeeds
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=363
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=12
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=same_revision_with_changed_payload_is_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=12
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=same_revision_with_changed_payload_is_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=286
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=13
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=event_gap_is_rejected_without_partial_writes
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=13
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=event_gap_is_rejected_without_partial_writes
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=192
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=14
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=in_transit_cargo_cannot_disappear_without_result
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=14
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=in_transit_cargo_cannot_disappear_without_result
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=211
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=15
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unhandled_fault_cannot_be_removed_from_site
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=15
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unhandled_fault_cannot_be_removed_from_site
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=192
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=16
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=changed_replay_event_is_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=16
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=changed_replay_event_is_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=196
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=17
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=failed_configuration_checkpoint_transaction_keeps_old_configuration
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=17
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=failed_configuration_checkpoint_transaction_keeps_old_configuration
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=177
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=18
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=session_identifier_is_not_reused_after_reopen
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=18
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=session_identifier_is_not_reused_after_reopen
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=270
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=19
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=missing_configuration_with_history_is_not_replaced_by_defaults
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=19
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=missing_configuration_with_history_is_not_replaced_by_defaults
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=223
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=20
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=config_change_requires_atomic_checkpoint
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=20
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=config_change_requires_atomic_checkpoint
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=189
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=21
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=rule_changes_do_not_reinterpret_old_in_transit_decision
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=21
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=rule_changes_do_not_reinterpret_old_in_transit_decision
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=190
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=22
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=corrupt_checkpoint_is_retained_and_requires_recovery
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=22
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=corrupt_checkpoint_is_retained_and_requires_recovery
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=173
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=23
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=missing_historical_rule_blocks_recovery
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=23
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=missing_historical_rule_blocks_recovery
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=247
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=24
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=newer_schema_is_rejected_without_reinitializing_it
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=24
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=newer_schema_is_rejected_without_reinitializing_it
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=277
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=25
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=log_pagination_and_filters_are_consistent
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=25
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=log_pagination_and_filters_are_consistent
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=255
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=26
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=preferences_are_flushed_and_survive_cache_removal
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=26
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=26
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=preferences_are_flushed_and_survive_cache_removal
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=175
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: suiteconsuming=6399
+
+
+OHOS_REPORT_RESULT: stream=Tests run: 26, Failure: 0, Error: 0, Pass: 26, Ignore: 0
+OHOS_REPORT_CODE: 0
+OHOS_REPORT_STATUS: taskconsuming=6399
+
+TestFinished-ResultCode: 0
+TestFinished-ResultMsg: your test finished!!!
+user test finished.

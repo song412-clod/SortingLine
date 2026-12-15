@@ -113,3 +113,11 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - 用户决定项目按竖屏交付，横屏/宽屏不作为验收项。2026-12-15 电脑操作逐页打开运行总览、设备管理、分拣规则、统计与日志、仿真设置；统计页可滚动至运行日志并应用默认筛选。未触发会改写设备/规则/货物数据的控制。
 - DevEco Profiler 的设备选择器显示没有 OpenHarmony/HarmonyOS 设备；HDC 当前只列出 API 17 模拟器 `127.0.0.1:5555`。RenderService 报告屏幕支持/活动刷新率 60Hz，但没有应用窗口帧率采样，不能据此声称 FPS 达标。真机签名和安装运行仍未验证。
 - 报告文字、证据链接整理在 `docs/REPORT_MATERIALS.md`。M7 若要关闭全部原计划验收，仍需一台 Profiler 可识别设备做满载 UI 帧率测量，并配置签名后完成真机安装运行；未完成前保持标注为待验证。
+
+## 最终修复后的设备复测（2026-12-15）
+
+- 最新源码应用 HAP、ohosTest HAP 均按 SDK 5.0.5/API 17 构建；本地 Hypium 91/91。目标模拟器为 `127.0.0.1:5555`，最终设备回归 **125/125**、Failure/Error/Ignore 均为 0，结束码 0；单独存储恢复测试 26/26。完整证据：`docs/test-evidence/m8-final-device-test.txt`、`m8-storage-device-test.txt`。
+- 模拟器 UI 复测：规则上移/下移与 1..N 次序同步；红色 6kg → 红色重货/A，蓝色 → 蓝色货物/C，黄色/其他 → 默认待处理。显示标签偏好关闭后即时隐藏，强停重启后保存，恢复原值“显示”并再次重启后保持开启。
+- UI 检查末尾现场：应用暂停、0 件在途、无活动故障；统计读数 A=5、B=0、C=2、待处理=2、完成=7。没有清空业务数据库，没有上料。
+- 复测 UI 自动操作曾误触两次“保存新版本”，本机规则版本由 2 增到 4。当前规则名称、条件、出口和顺序显示与原配置一致，产量未变；版本历史为不可覆盖记录，切勿为清理而继续保存或重置业务数据库。`docs/TEST_RECORDS.md` 已记录此情况。
+- 最终截图已补齐 `final-devices-faults.png`、`final-rules-trial.png`、`final-simulation-settings.png`、`final-statistics-log-filter.png` 并在 README / 报告素材引用。真机签名运行及应用 FPS 仍未验证。
