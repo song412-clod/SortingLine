@@ -95,7 +95,7 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - `LineCommand.SET_CONFIGURATION` 校验后将设备和仿真参数与检查点通过既有 `RuntimeTransition` 原子提交；仅暂停/停止且分流机构空闲时可修改。速度 100—2000mm/s，最小间距 200—2000mm，分流 20—10000ms，上料间隔 500—10000ms，最大在途 1—32 且不得小于当前货物数。
 - 2026-12-15 固定 API 17 工具链下应用和 ohosTest HAP 编译通过；本地 Hypium 82/82，API 17 模拟器设备测试 115/115（Failure/Error/Ignore 0）。新增配置测试覆盖运行时拒绝、边界校验、当前货物数约束和配置/检查点 revision 一致。
 - API 17 模拟器 UI 已实际验证设备页三类故障的注入、解除、确认流程；规则保存生成版本 2；仿真速度和设备最小间距分别验证保存为 600mm/s、200mm。强制停止后重启，规则版本 2、参数、暂停状态和 0 件在途均恢复；设备页显示无活动故障。业务数据库未清空。
-- README、技术方案和 `docs/TEST_RECORDS.md` 已记录 M5 设备验收。M6 统计与日志页面完成。M7 正在进行：2026-12-15 模拟器设备测试 117/117；32 件货物引擎压力用例报告 85ms，无货物丢失或重复。横屏/宽屏和 UI 帧率尚未有效验证，真机签名与运行仍待进行。
+- README、技术方案和 `docs/TEST_RECORDS.md` 已记录 M5 设备验收。M6 统计与日志页面完成。M7：API 17 模拟器设备测试 117/117、本地 Hypium 83/83；32 件引擎压力用例报告 85ms，无货物丢失或重复；五页面竖屏操作检查完成。用户确认横屏不纳入验收。DevEco Profiler 未识别当前模拟器，应用 UI FPS 和真机签名/运行仍未验证。
 
 ## M6 统计与日志接续
 
@@ -110,5 +110,6 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 - 增加 `SimulationEngine.test.ets` 32 件压力用例；确保 32 件均完成且 ID 唯一。API 17 设备报告用例耗时 85ms；这是引擎计算用例，不是场景 Canvas FPS。
 - 清理后重新构建 ohosTest HAP，模拟器 117/117 通过，Failure/Error/Ignore 均 0，`TestFinished-ResultCode: 0`。本地 Hypium 83/83。
 - 应用 HAP 编译通过，未签名；重新构建 HAP 位于标准输出目录。证据：`docs/test-evidence/m7-emulator-result.txt`、`m7-verification-summary.txt`、`m7-overview.png`。
-- 旋转工具只转动模拟器外框；DMS 仍报告 1260×2720、Rotation 0。没有完成有效横屏/宽屏验收。UI 帧率、真机签名/运行、完整五页操作录屏和报告素材仍待做。
-- 桌面 computer-use 操作被物理 Escape 中断；不要继续操作锁屏界面。继续 M7 前可在 DevEco 手动打开模拟器并启用自动旋转，再验证横屏与宽屏。
+- 用户决定项目按竖屏交付，横屏/宽屏不作为验收项。2026-12-15 电脑操作逐页打开运行总览、设备管理、分拣规则、统计与日志、仿真设置；统计页可滚动至运行日志并应用默认筛选。未触发会改写设备/规则/货物数据的控制。
+- DevEco Profiler 的设备选择器显示没有 OpenHarmony/HarmonyOS 设备；HDC 当前只列出 API 17 模拟器 `127.0.0.1:5555`。RenderService 报告屏幕支持/活动刷新率 60Hz，但没有应用窗口帧率采样，不能据此声称 FPS 达标。真机签名和安装运行仍未验证。
+- 报告文字、证据链接整理在 `docs/REPORT_MATERIALS.md`。M7 若要关闭全部原计划验收，仍需一台 Profiler 可识别设备做满载 UI 帧率测量，并配置签名后完成真机安装运行；未完成前保持标注为待验证。

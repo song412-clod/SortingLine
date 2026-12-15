@@ -358,7 +358,7 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 
 暂停、故障、调速、旋转屏幕都读取同一现场状态。旋转仅重新计算投影与布局，不重置货物进度，也不重复产生识别/完成事件。
 
-当前已验证手机纵屏的真实业务操作、滚动隐藏后恢复绘制和应用后台/重启恢复；横竖屏切换及宽屏布局仍待后续回归。
+当前已验证手机纵屏的真实业务操作、滚动隐藏后恢复绘制和应用后台/重启恢复；M7 又逐页检查了五个竖屏页面。用户确定本项目按竖屏交付，横屏与宽屏不纳入本次验收。
 
 ## 9. 设备联锁与故障恢复
 
@@ -562,7 +562,7 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 - `RuntimeRepository.recentCompleted(limit = 10): Promise<Cargo[]>` 只查已提交完成结果，按完成时间与货物 ID 倒序，限制 1—50 条并校验记录字段一致性；取消或在途货物不会进入最近完成列表。
 - `ControllerStorage.loadOverview()` 返回 `OverviewHistory`（`recentResults`、`statistics`）；`SortingLineController.loadOverview()` 在现有串行队列内调用。页面在事件序列变化时查询历史，普通位置变化不查询数据库。
 - 规则摘要从当前真实规则版本提取前三条启用规则，显示优先级、名称、ALL/ANY 条件和出口，额外启用规则显示数量；默认出口独立显示。运行时长读取 `elapsedRunMs`，表示仿真工艺时间。
-- 当前为最大宽度 720vp 的单列滚动布局；M6 已接入总览、设备、规则、统计与日志、仿真设置五项导航。宽屏多列布局、横竖屏测试、真机及 32 件货物帧率仍待后续阶段。完整验证与证据见 `docs/TEST_RECORDS.md`。
+- 当前为最大宽度 720vp 的单列滚动布局；M6 已接入总览、设备、规则、统计与日志、仿真设置五项导航。M7 按竖屏范围完成五页操作检查；横屏与宽屏不作为交付目标。真机签名/运行尚未验证，32 件货物 UI 帧率也未测得；完整验证与证据见 `docs/TEST_RECORDS.md`。
 
 ### 16.3 M5 已落地的设备、规则与仿真页面
 

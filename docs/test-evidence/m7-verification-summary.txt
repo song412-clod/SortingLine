@@ -6,6 +6,8 @@ Local Hypium: 83 passed, 0 failed, 0 errors, 0 ignored
 Device ohosTest HAP: BUILD SUCCESSFUL after clean rebuild
 API 17 emulator device suite: 117 passed, 0 failed, 0 errors, 0 ignored; TestFinished-ResultCode 0
 32-cargo engine stress case: 32/32 completed within the 400-step loop, all cargo ids unique, 85 ms reported test duration
-UI frame rate: not measured
-Landscape and wide layout: not verified; rotation attempt left device display at 1260x2720, Rotation 0
-Real-device signing/run: not verified
+Portrait-only scope: accepted by user; landscape/wide-screen excluded from acceptance
+Five-page portrait UI check: passed navigation across overview, devices, rules, statistics/logs, and simulation settings; statistics page scroll and default log filter exercised
+UI frame rate: not measured. DevEco Profiler lists no OpenHarmony/HarmonyOS devices; emulator RenderService reports 60Hz display refresh but no app-window FPS samples
+Real-device signing/run: not verified; HDC lists only emulator 127.0.0.1:5555 and project has no signingConfigs
+Report material: docs/REPORT_MATERIALS.md
