@@ -5,6 +5,7 @@ import storageCodecTest from './StorageCodec.test';
 import simulationEngineTest from './SimulationEngine.test';
 import sortingLineControllerTest from './SortingLineController.test';
 import runtimeOwnerTest from './RuntimeOwner.test';
+import ruleDraftOperationsTest from './RuleDraftOperations.test';
 
 export default function testsuite() {
   domainModelsTest();
@@ -14,4 +15,5 @@ export default function testsuite() {
   simulationEngineTest();
   sortingLineControllerTest();
   runtimeOwnerTest();
+  ruleDraftOperationsTest();
 }

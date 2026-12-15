@@ -3,7 +3,8 @@ import { CommandType, LineCommand } from '../models/LineCommand';
 import { RunMode, LineStatus } from '../models/Enums';
 import { ConfigurationSnapshot } from '../models/Configuration';
 import { SimulationState } from '../models/SimulationState';
-import { AppRuntime } from '../services/AppRuntime';
+import { AppRuntime, UiPreferencesSubscription } from '../services/AppRuntime';
+import { UiPreferences } from '../storage/PreferencesStore';
 import { ControllerSnapshot, SortingLineController, StateSubscription } from '../services/SortingLineController';
 
 @Component
@@ -16,13 +17,28 @@ export struct SimulationSettingsPage {
   @State private speedText: string = '600';
   @State private intervalText: string = '1500';
   @State private maxCargoText: string = '32';
+  @State private uiPreferences: UiPreferences = new UiPreferences();
+  @State private preferencesReady: boolean = false;
+  @State private preferencesSaving: boolean = false;
 
   private controller: SortingLineController | null = null;
   private subscription: StateSubscription | null = null;
+  private preferencesSubscription: UiPreferencesSubscription | null = null;
   private generation: number = 0;
 
   aboutToAppear(): void {
     const generation = ++this.generation;
+    this.preferencesSubscription = AppRuntime.subscribeUiPreferences((value: UiPreferences): void => {
+      if (generation !== this.generation) { return; }
+      this.uiPreferences = value;
+    });
+    AppRuntime.loadUiPreferences().then((value: UiPreferences): void => {
+      if (generation !== this.generation) { return; }
+      this.uiPreferences = value;
+      this.preferencesReady = true;
+    }).catch((error: Error): void => {
+      if (generation === this.generation) { this.notice = `界面偏好读取失败：${error.message}`; }
+    });
     AppRuntime.get().then((controller: SortingLineController): void => {
       if (generation !== this.generation) { return; }
       this.controller = controller;
@@ -41,6 +57,10 @@ export struct SimulationSettingsPage {
   aboutToDisappear(): void {
     this.generation++;
     if (this.subscription !== null) { this.subscription.dispose(); this.subscription = null; }
+    if (this.preferencesSubscription !== null) {
+      this.preferencesSubscription.dispose();
+      this.preferencesSubscription = null;
+    }
     this.controller = null;
   }
 
@@ -75,6 +95,20 @@ export struct SimulationSettingsPage {
     command.mode = this.config.simulation.mode;
     command.autoGenerate = this.config.simulation.autoGenerate;
     this.send(command);
+  }
+
+  private async setShowCargoLabels(value: boolean): Promise<void> {
+    if (this.preferencesSaving || !this.preferencesReady) { return; }
+    const next = new UiPreferences();
+    next.compactLayout = this.uiPreferences.compactLayout;
+    next.showCargoLabels = value;
+    this.preferencesSaving = true;
+    try {
+      await AppRuntime.saveUiPreferences(next);
+      this.notice = value ? '场景标签已显示并保存' : '场景标签已隐藏并保存';
+    } catch (error) {
+      this.notice = `界面偏好保存失败：${(error as Error).message}`;
+    } finally { this.preferencesSaving = false; }
   }
 
   build() {
@@ -113,6 +147,23 @@ export struct SimulationSettingsPage {
           }.width('100%').padding(12).backgroundColor('#1B2D43').borderRadius(10);
           Text('自动生成仅在运行状态生效，产生的货物遵守最大在途数量和入口间距。')
             .fontSize(11).fontColor('#8197B5').width('100%');
+        }.width('100%').padding(16).backgroundColor('#14243A').borderRadius(14);
+
+        Column({ space: 10 }) {
+          Text('界面显示偏好').fontSize(17).fontWeight(FontWeight.Bold).fontColor('#EDF4FF');
+          Row() {
+            Column({ space: 3 }) {
+              Text('显示场景工位与出口标签').fontSize(13).fontColor('#D7E4F5');
+              Text(this.uiPreferences.showCargoLabels ? '画面显示上料、识别、分流和出口名称' : '隐藏场景中的工位与出口文字')
+                .fontSize(11).fontColor('#91A6C1');
+            }.alignItems(HorizontalAlign.Start).layoutWeight(1);
+            Toggle({ type: ToggleType.Switch, isOn: this.uiPreferences.showCargoLabels })
+              .id('settings-show-cargo-labels').enabled(this.preferencesReady && !this.preferencesSaving)
+              .onChange((value: boolean): void => { this.setShowCargoLabels(value); });
+          }.width('100%').padding(12).backgroundColor('#1B2D43').borderRadius(10);
+          if (this.preferencesSaving) {
+            Text('正在保存界面偏好…').fontSize(11).fontColor('#91A6C1').width('100%');
+          }
         }.width('100%').padding(16).backgroundColor('#14243A').borderRadius(14);
 
         Column({ space: 10 }) {

@@ -1,8 +1,8 @@
 # 智能分拣线控制与仿真系统：第一阶段技术方案
 
-状态：用户已确认，按 M1—M7 分阶段实施。本文中的模型和接口属于设计契约，实际进展以项目记忆和测试记录为准。
+状态：用户已确认。M1—M7 核心开发及竖屏验收已完成；2026-12-15 最终修复已落地，API 17 应用与设备测试 HAP 均编译通过，本地 Hypium 91/91。修复后的模拟器设备测试因当前 HDC 无连接而未执行；完整边界见 `docs/TEST_RECORDS.md`。本文中的模型和接口属于设计契约，实际落地以源码目录和测试记录为准。
 
-当前进展（2026-12-15）：M1—M6 已完成；M6 统计与日志页面已在 API 17 模拟器验证，设备测试累计 116/116 通过。第 2 节保留首次工程检查的历史结果；已落地接口与验证边界见第 16 节。
+当前进展（2026-12-15）：最终源码应用 HAP 与 `entry@ohosTest` HAP 均在固定 SDK 配置下编译通过，本地 Hypium 91/91。最后一次 117/117 模拟器回归发生在本轮规则编辑修复之前；新设备测试 HAP 已包含新增回归用例并成功编译，但 HDC 当前无连接，本轮未实际运行。第 2 节保留首次工程检查的历史结果；实际落地结构、接口与验证边界见本节末尾及第 16 节。
 
 检查日期：2026-12-08。工程根目录：`D:\HarmonyOS_Projects\SortingLine`。
 
@@ -242,6 +242,23 @@ SortingLine/
 ```
 
 一个 entry 中按职责分层即可；当前体量不拆多个 HAP/HAR，不增加多模块构建负担。目录内文件按实际功能逐步建立。
+
+### 4.1 当前实际源码结构
+
+上方是最初的目标目录规划，当前工程按已实现体量采用以下结构，不额外拆分组件子目录：
+
+```text
+entry/src/main/ets/
+├─ entryability/EntryAbility.ets
+├─ pages/                         # Index、OverviewPage、DevicesPage、RulesPage、StatisticsPage、SimulationSettingsPage
+├─ components/ConveyorScene.ets   # 由 SimulationState 驱动的 Canvas 场景
+├─ models/                        # 货物、规则、设备、故障、现场、统计和日志模型
+├─ services/                      # Controller、Runtime、规则/仿真引擎、设备/故障服务
+├─ storage/                       # RDB、仓储、编解码与 PreferencesStore
+└─ common/                        # 输入校验、限制、路线几何和通用校验
+entry/src/test/                    # Hypium 纯逻辑与 Controller 测试
+entry/src/ohosTest/ets/test/       # API 17 设备数据库、恢复与集成测试
+```
 
 ## 5. 架构与数据流
 
@@ -562,14 +579,15 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 - `RuntimeRepository.recentCompleted(limit = 10): Promise<Cargo[]>` 只查已提交完成结果，按完成时间与货物 ID 倒序，限制 1—50 条并校验记录字段一致性；取消或在途货物不会进入最近完成列表。
 - `ControllerStorage.loadOverview()` 返回 `OverviewHistory`（`recentResults`、`statistics`）；`SortingLineController.loadOverview()` 在现有串行队列内调用。页面在事件序列变化时查询历史，普通位置变化不查询数据库。
 - 规则摘要从当前真实规则版本提取前三条启用规则，显示优先级、名称、ALL/ANY 条件和出口，额外启用规则显示数量；默认出口独立显示。运行时长读取 `elapsedRunMs`，表示仿真工艺时间。
-- 当前为最大宽度 720vp 的单列滚动布局；M6 已接入总览、设备、规则、统计与日志、仿真设置五项导航。M7 按竖屏范围完成五页操作检查；横屏与宽屏不作为交付目标。真机签名/运行尚未验证，32 件货物 UI 帧率也未测得；完整验证与证据见 `docs/TEST_RECORDS.md`。
+- 当前为最大宽度 720vp 的竖屏单列滚动布局；M7 已逐页检查总览、设备、规则、统计与日志、仿真设置五页，横屏/宽屏不属于本次交付范围。真机签名/运行尚未验证，32 件货物 UI 帧率也未测得；完整验证与证据见 `docs/TEST_RECORDS.md`。
 
 ### 16.3 M5 已落地的设备、规则与仿真页面
 
 - `DevicesPage`、`RulesPage`、`SimulationSettingsPage` 均通过 `AppRuntime.get()` 使用同一应用级 Controller，订阅页面快照并在离开时释放订阅。
 - 设备页支持编辑最小间距与分流动作时间、启停传感器及三类故障的注入/原因解除/报警确认。故障解除、报警确认和手动继续仍是分离操作，Controller 负责联锁。
-- 规则页先复制规则集作为草稿，由 `RuleEngine.validate` 校验后调用 `saveRules` 写入新版本；优先级通过交换数值调整，既有货物决策保留原规则快照。
+- 规则页先复制规则集作为草稿，由 `RuleEngine.validate` 校验后调用 `saveRules` 写入新版本；优先级移动同步调整数组顺序并重排为 1..N。试算直接对草稿调用纯逻辑 `RuleEngine.evaluate`，不经 Controller 或存储。
 - 设置页编辑模式、自动上料、速度、生成间隔和最大在途量；设备/仿真数值共用 `SET_CONFIGURATION`，由 Controller 校验后和现场检查点原子保存。修改仅允许在暂停/停止且分流机构空闲时执行。
+- `AppRuntime` 统一管理页面共用的 `PreferencesStore` 实例，提供读取、保存和订阅通知；设置页保存 `showCargoLabels`，总览将其传入 `ConveyorScene`，控制工位/出口标签显隐。
 - API 17 模拟器 UI、真实数据库联调和设备重启恢复于 2026-12-15 实际验收；本地 Hypium 82/82，设备测试 115/115。详细记录见 `docs/TEST_RECORDS.md`。
 
 ### 16.4 M6 已落地的统计与日志页面
@@ -579,3 +597,10 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 - 七日图按设备本地日历日汇总已完成分拣、待处理、失败和取消记录。查询仅聚合近七天的终结结果，不读取在途货物作为产量。
 - 日志支持时间范围、事件类型、级别及货物编号筛选；列表按时间倒序显示，使用时间戳与日志 ID 组成游标加载较早记录。Controller 复制筛选参数后再排队，避免 UI 后续编辑改变正在执行的查询条件。
 - API 17 模拟器已核对累计结果 A=4、B=0、C=1、完成总数 5；七日图显示 12 月 11 日 3 件、12 月 12 日 2 件；实际筛选分拣完成事件及今天的日志均正确更新列表。设备测试 116/116 通过。
+
+### 16.5 最终修复与验证边界（2026-12-15）
+
+- 规则草稿复制时按持久化优先级排序，移动和删除操作同时维护数组顺序及连续优先级；重量输入忽略空白值，试算重量使用 API 17 声明的 `InputType.NUMBER_DECIMAL`，并由 `InputValidator.weightFromKilograms` 校验。
+- 规则试算只以同一时间戳构造测量并调用 `RuleEngine.evaluate`；结果状态、规则名、条件摘要/原因和预计出口在页面显示。代码路径不调用 Controller 或仓储。
+- `ConveyorScene.showLabels` 只控制工位与出口文字，开关前后工位图形保持一致。仿真设置页的 `showCargoLabels` 经 AppRuntime 管理的 PreferencesStore 保存，Overview 订阅并传入场景。
+- 最新应用 HAP 和设备测试 HAP 均编译通过；本地 Hypium 91/91。最新设备测试 HAP 没有在模拟器执行：检查时 `hdc list targets` 返回 `[Empty]`。上一次 117/117 设备结果属于修复前版本，不作为本轮设备联调结果。详情见 `docs/TEST_RECORDS.md`。

@@ -9,12 +9,14 @@ import { CommandType, LineCommand } from '../models/LineCommand';
 import { SimulationState } from '../models/SimulationState';
 import { SortingRule } from '../models/SortingRule';
 import { StatisticsSnapshot } from '../models/Statistics';
-import { AppRuntime } from '../services/AppRuntime';
+import { AppRuntime, UiPreferencesSubscription } from '../services/AppRuntime';
 import { OverviewHistory } from '../services/ControllerStorage';
 import { ControllerSnapshot, SortingLineController, StateSubscription } from '../services/SortingLineController';
+import { UiPreferences } from '../storage/PreferencesStore';
 
 @Component
 export struct OverviewPage {
+  @State private showSceneLabels: boolean = true;
   @State private state: SimulationState = new SimulationState();
   @State private connected: boolean = false;
   @State private storageBlocked: boolean = false;
@@ -40,6 +42,7 @@ export struct OverviewPage {
 
   private controller: SortingLineController | null = null;
   private subscription: StateSubscription | null = null;
+  private preferencesSubscription: UiPreferencesSubscription | null = null;
   private generation: number = 0;
   private historyRequest: number = 0;
   private lastEventSequence: number = -1;
@@ -55,6 +58,14 @@ export struct OverviewPage {
     this.operationPending = false;
     this.historyLoaded = false;
     this.rulesReady = false;
+    this.preferencesSubscription = AppRuntime.subscribeUiPreferences((value: UiPreferences): void => {
+      if (generation === this.generation) { this.showSceneLabels = value.showCargoLabels; }
+    });
+    AppRuntime.loadUiPreferences().then((value: UiPreferences): void => {
+      if (generation === this.generation) { this.showSceneLabels = value.showCargoLabels; }
+    }).catch((_error: Error): void => {
+      // Keep the scene's default visible labels if preferences cannot be read.
+    });
     AppRuntime.get().then((controller: SortingLineController): void => {
       if (generation !== this.generation) { return; }
       this.controller = controller;
@@ -74,6 +85,10 @@ export struct OverviewPage {
     this.generation++;
     this.historyRequest++;
     if (this.subscription !== null) { this.subscription.dispose(); this.subscription = null; }
+    if (this.preferencesSubscription !== null) {
+      this.preferencesSubscription.dispose();
+      this.preferencesSubscription = null;
+    }
     this.controller = null;
     this.connected = false;
     this.operationPending = false;
@@ -406,6 +421,7 @@ export struct OverviewPage {
               .fontSize(11).fontColor('#8398B4');
           }.width('100%').margin({ bottom: 14 });
           ConveyorScene({ state: this.state, selectedCargoId: this.selectedId,
+            showLabels: this.showSceneLabels,
             onCargoSelected: (id: string): void => { this.selectCargo(id); } })
             .id('overview-conveyor-scene').height(240);
           Text('点击货物查看识别详情 · 场景位置与现场同步')

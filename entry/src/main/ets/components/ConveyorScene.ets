@@ -15,6 +15,7 @@ class ScreenPoint {
 export struct ConveyorScene {
   @Prop @Watch('sceneChanged') state: SimulationState = new SimulationState();
   @Prop @Watch('sceneChanged') selectedCargoId: string = '';
+  @Prop @Watch('sceneChanged') showLabels: boolean = true;
   onCargoSelected: (id: string) => void = (_id: string): void => {};
 
   private settings: RenderingContextSettings = new RenderingContextSettings(true);
@@ -94,14 +95,16 @@ export struct ConveyorScene {
     this.circle(point, this.beltWidth * 0.70, '#122C3D');
     this.circle(point, this.beltWidth * 0.42, color);
     this.circle(point, this.beltWidth * 0.19, '#D8F8FF');
-    this.text(label, new ScreenPoint(point.x, point.y - this.beltWidth * 0.78 - 5), '#B9D1DE', 10);
+    if (this.showLabels) {
+      this.text(label, new ScreenPoint(point.x, point.y - this.beltWidth * 0.78 - 5), '#B9D1DE', 10);
+    }
   }
 
   private drawExit(route: RouteId, name: string, color: string): void {
     const end = this.projectPoint(route, LineGeometry.BRANCH_LENGTH_MM);
     this.circle(end, 7, '#132A3B');
     this.circle(end, 4, color);
-    this.text(name, new ScreenPoint(end.x + 13, end.y - 6), color, 10);
+    if (this.showLabels) { this.text(name, new ScreenPoint(end.x + 13, end.y - 6), color, 10); }
   }
 
   private cargoColor(color: CargoColor): string {
@@ -180,7 +183,9 @@ export struct ConveyorScene {
       this.state.lineStatus === LineStatus.RUNNING ? '#57DCB0' : '#F6C76E';
     this.drawStation(sensor, '识别', '#4AB8D9');
     this.drawStation(diverter, '分流', statusColor);
-    this.text('上料', new ScreenPoint(start.x, start.y - this.beltWidth * 0.7 - 5), '#AFC6D6', 10);
+    if (this.showLabels) {
+      this.text('上料', new ScreenPoint(start.x, start.y - this.beltWidth * 0.7 - 5), '#AFC6D6', 10);
+    }
 
     // Draw cargo by projected depth without mutating the business snapshot.
     const cargos: Cargo[] = this.state.cargos.slice();

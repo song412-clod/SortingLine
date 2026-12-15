@@ -9,6 +9,7 @@ import sortingLineControllerTest from '../../../test/SortingLineController.test'
 import runtimeOwnerTest from '../../../test/RuntimeOwner.test';
 import controllerIntegrationTest from './ControllerIntegration.test';
 import controllerRestartTest from './ControllerRestart.test';
+import ruleDraftOperationsTest from '../../../test/RuleDraftOperations.test';
 
 export default function testsuite() {
   domainModelsTest();
@@ -22,4 +23,5 @@ export default function testsuite() {
   runtimeOwnerTest();
   controllerIntegrationTest();
   controllerRestartTest();
+  ruleDraftOperationsTest();
 }

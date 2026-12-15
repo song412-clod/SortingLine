@@ -224,7 +224,7 @@ M5 的应用 HAP、设备测试 HAP 和本地 Hypium 均通过；设备测试使
 
 模拟器业务数据库仅执行读取，没有清空或新增货物。截图见 [M6 统计与日志页面](test-evidence/m6-statistics.png)。日志级别与货物编号筛选已接入 UI 和仓储查询；本轮 UI 手动验证覆盖时间和事件类型筛选，数据库设备测试覆盖字段筛选及分页。
 
-## M7：全流程回归与压力验证（进行中，2026-12-15）
+## M7：全流程回归与压力验证（核心验收完成，设备限制项待补，2026-12-15）
 
 工程仍使用 DevEco Studio 5.0.13.240、HarmonyOS SDK 5.0.5（API 17）、ArkTS 和 Stage 单 entry。M7 本轮没有更改 SDK、工程模型或生产依赖。
 
@@ -243,3 +243,28 @@ M5 的应用 HAP、设备测试 HAP 和本地 Hypium 均通过；设备测试使
 本轮先前执行的 116 项回归和 M7 新增用例被 Hvigor 增量构建缓存分开；执行 `clean` 并重新构建测试 HAP 后，再在模拟器验证完整 117 项，最终结果以 117/117 报告为准。清理仅删除可再生构建产物，没有触碰模拟器业务数据库。
 
 五页竖屏检查已完成，横屏/宽屏按用户决定排除。报告文字与已有截图索引已整理至 [个人报告素材](REPORT_MATERIALS.md)。M7 仍有两项未完成的设备级验证：使用可被 Profiler 识别的设备测量 32 件货物 UI 帧率，以及在配置签名后进行真机安装运行；本机当前只有 API 17 模拟器，故不能把这两项记为通过。
+
+## 最终修复：规则试算、偏好接入与文档对齐（2026-12-15）
+
+工程继续使用 DevEco Studio 5.0.13.240、HarmonyOS SDK 5.0.5（API 17）、ArkUI V1、Stage 单 entry 和零新增生产依赖。未修改工程模型或签名配置。
+
+### 实现与回归覆盖
+
+- `RulesPage` 的规则草稿按已保存优先级排序；上移/下移交换数组位置并将优先级重排为 1..N。删除也重排剩余规则。重量输入为空或仅空格时不解析成 0。
+- 规则试算允许选择红、蓝、黄、其他颜色并输入 kg 重量；输入使用 API 17 的 `InputType.NUMBER_DECIMAL`，由 `InputValidator.weightFromKilograms` 验证。计算使用页面当前未保存草稿直接调用纯逻辑 `RuleEngine.evaluate`，显示状态、命中规则、条件摘要或原因以及预计出口，不写数据库、不计产量。
+- 新增/扩展的 `RuleDraftOperations` 测试覆盖空白和合法/非法重量、上移、下移、旧数组乱序恢复、移动后删除的优先级连续性、无效边界，以及命中/默认/阻断试算。最终本地 Hypium **91/91 通过，Failure 0、Error 0、Ignore 0**；完整输出见 `entry/.test/default/intermediates/test/coverage_data/test_result.txt`。
+- API 17 SDK 声明确认十进制键盘类型为 `InputType.NUMBER_DECIMAL`（SDK ETS 声明 `since 11`）；最终 ArkTS 编译接受该 API。
+- `AppRuntime` 复用 EntryAbility 的 `UIAbilityContext` 并共享 PreferencesStore；设置页 Toggle 保存 `showCargoLabels`，总览订阅后将偏好传给 `ConveyorScene`。场景开关只显示或隐藏工位/出口标签文字，不重复绘制或移除工位图形。现有 PreferencesStore 设备测试覆盖 flush 后移除缓存再打开恢复；本轮 UI 即时联动和应用强停后恢复尚未设备复测。
+- 桌面应用名称与 Ability 标签为“智能分拣线”。README、需求说明、技术方案与本记录已对齐竖屏边界、试算能力、最新验证数量与待补设备检查；保留 `CODEX_PROJECT_MEMORY.md` 和统一的截图/录屏占位。
+
+### 最终源码构建结果与限制
+
+| 验证项 | 实际结果 |
+| --- | --- |
+| `entry@default` 应用 HAP | ArkTS 编译、HAP 打包成功；SDK 5.0.5 / API 17；产物未签名 |
+| 本地 Hypium | **91/91 通过**，Failure 0、Error 0、Ignore 0 |
+| `entry@ohosTest` 设备测试 HAP | ArkTS 编译、HAP 打包成功，包含更新的规则编辑测试 |
+| 最终设备测试执行 | 未执行；本次 `hdc list targets` 返回 `[Empty]`。修复前 117/117 是历史基线，不代表最终源码的设备测试结果 |
+| 最新规则/试算/Preferences UI | 本地纯逻辑规则与试算用例通过；规则卡片按钮交互、偏好即时同步与强制停止重启恢复待 API 17 模拟器复测 |
+
+无模拟器连接时没有安装或运行 HAP，也没有更改或清空设备业务数据。应用、规则编辑和偏好设置的真实设备联调应在 API 17 模拟器重新连接后执行。M7 的 UI FPS 与真机签名/运行限制仍按上文记录。
