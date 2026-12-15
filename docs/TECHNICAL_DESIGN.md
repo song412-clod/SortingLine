@@ -2,7 +2,7 @@
 
 状态：用户已确认，按 M1—M7 分阶段实施。本文中的模型和接口属于设计契约，实际进展以项目记忆和测试记录为准。
 
-当前进展（2026-12-15）：M1—M5 已完成；M5 页面在 API 17 模拟器完成实际交互与重启恢复验收，设备测试累计 115/115 通过。统计与日志完整页仍由 M6 实现。第 2 节保留首次工程检查的历史结果；已落地接口与验证边界见第 16 节。
+当前进展（2026-12-15）：M1—M6 已完成；M6 统计与日志页面已在 API 17 模拟器验证，设备测试累计 116/116 通过。第 2 节保留首次工程检查的历史结果；已落地接口与验证边界见第 16 节。
 
 检查日期：2026-12-08。工程根目录：`D:\HarmonyOS_Projects\SortingLine`。
 
@@ -541,7 +541,7 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 - `RuntimeRepository.beginSession` 创建持久化自增会话 ID；`commitTransition(RuntimeTransition)` 事务保存检查点、事件、终结货物和可选配置，返回 true 表示新提交，false 表示完全相同的幂等重试。
 - `RuntimeTransition` 包含 `checkpoint/events/results/configuration`。检查点增加 `configurationRevision`；现场 revision、事件序列、配置引用必须一致。
 - `RuntimeRepository.restore` 返回 EMPTY、RESTORED 或 RECOVERY_REQUIRED，恢复不修改保存的原始检查点。错误数据不自动清空；成功恢复时重建对象方法并归一为暂停/故障和停止驱动。
-- `RuntimeRepository.statistics` 读取按出口/终结状态聚合的计数与工艺时间；`LogRepository.query` 提供时间、货物、会话、级别、类型筛选及复合游标分页。图表时间桶属于 M6。
+- `RuntimeRepository.statistics` 读取按出口/终结状态聚合的计数、工艺时间和近 7 个本地日历日的结果时间桶；`LogRepository.query` 提供时间、货物、会话、级别、类型筛选及最新优先复合游标分页。
 - `PreferencesStore` 保存界面偏好并等待 flush。建表版本为 1，禁用数据库自动重建；未来迁移必须显式实现并测试，不降低或重置未知版本。
 - `EntryAbility` 已调用真实存储初始化并记录结果；仿真运行状态、后台暂停、两秒周期保存和用户恢复操作将在 M3 Controller/M4 页面接入，M2 没有假造这些未实现行为。
 - 模拟器数据库测试使用当前顶层 UIAbility 的 Context；ApplicationContext 不作为本机 RDB 设备测试上下文。
@@ -555,19 +555,27 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 
 ### 16.2 M4 已落地的总览与渲染接口
 
-- `pages/Index.ets` 保留原入口，挂载 `OverviewPage`。页面通过 `AppRuntime.get()` 获取应用级控制器，订阅隔离快照，销毁时退订；不会在页面内重复建立存储连接。M5 已加入设备、规则和仿真设置页面，统计与日志页面待 M6。
+- `pages/Index.ets` 保留原入口，挂载五个页面。页面通过 `AppRuntime.get()` 获取应用级控制器，订阅隔离快照，销毁时退订；不会在页面内重复建立存储连接。
 - `ConveyorScene` 接收 `state: SimulationState`、`selectedCargoId: string` 与 `onCargoSelected(id)`。主线、识别工位、分流和四条支路共用 `LineGeometry.point`，货物位置由真实路线与距离决定；Canvas 只负责投影、绘制和点击命中。
 - 总览命令调用现有 `execute(LineCommand)`，覆盖启停、暂停/继续、上料、速度及保存重试；已有故障提供解除原因和报警确认按钮。M5 的设备页补充了故障注入、原因解除、报警确认和设备参数操作。
 - 货物详情使用测量与决策快照，分别显示计划出口和实际出口。未识别、未命中、尚未到达等状态明确区分；完成后由最近记录展示真实到达结果。
 - `RuntimeRepository.recentCompleted(limit = 10): Promise<Cargo[]>` 只查已提交完成结果，按完成时间与货物 ID 倒序，限制 1—50 条并校验记录字段一致性；取消或在途货物不会进入最近完成列表。
 - `ControllerStorage.loadOverview()` 返回 `OverviewHistory`（`recentResults`、`statistics`）；`SortingLineController.loadOverview()` 在现有串行队列内调用。页面在事件序列变化时查询历史，普通位置变化不查询数据库。
 - 规则摘要从当前真实规则版本提取前三条启用规则，显示优先级、名称、ALL/ANY 条件和出口，额外启用规则显示数量；默认出口独立显示。运行时长读取 `elapsedRunMs`，表示仿真工艺时间。
-- 当前为最大宽度 720vp 的单列滚动布局；M5 已接入总览、设备、规则、仿真设置四项导航，统计与日志入口由 M6 加入。宽屏多列布局、横竖屏测试、真机及 32 件货物帧率仍待后续阶段。完整验证与证据见 `docs/TEST_RECORDS.md`。
+- 当前为最大宽度 720vp 的单列滚动布局；M6 已接入总览、设备、规则、统计与日志、仿真设置五项导航。宽屏多列布局、横竖屏测试、真机及 32 件货物帧率仍待后续阶段。完整验证与证据见 `docs/TEST_RECORDS.md`。
 
 ### 16.3 M5 已落地的设备、规则与仿真页面
 
-- `DevicesPage`、`RulesPage`、`SimulationSettingsPage` 均通过 `AppRuntime.get()` 使用同一应用级 Controller，订阅页面快照并在离开时释放订阅；四项导航保留 M4 总览入口。统计与日志页面由 M6 完成。
+- `DevicesPage`、`RulesPage`、`SimulationSettingsPage` 均通过 `AppRuntime.get()` 使用同一应用级 Controller，订阅页面快照并在离开时释放订阅。
 - 设备页支持编辑最小间距与分流动作时间、启停传感器及三类故障的注入/原因解除/报警确认。故障解除、报警确认和手动继续仍是分离操作，Controller 负责联锁。
 - 规则页先复制规则集作为草稿，由 `RuleEngine.validate` 校验后调用 `saveRules` 写入新版本；优先级通过交换数值调整，既有货物决策保留原规则快照。
 - 设置页编辑模式、自动上料、速度、生成间隔和最大在途量；设备/仿真数值共用 `SET_CONFIGURATION`，由 Controller 校验后和现场检查点原子保存。修改仅允许在暂停/停止且分流机构空闲时执行。
-- API 17 应用与设备测试 HAP 编译通过；本地 Hypium 82/82 通过。2026-12-15 当前没有 hdc 连接设备，因此页面 UI、真实数据库联调和设备重启恢复尚未验收，见 `docs/TEST_RECORDS.md`。
+- API 17 模拟器 UI、真实数据库联调和设备重启恢复于 2026-12-15 实际验收；本地 Hypium 82/82，设备测试 115/115。详细记录见 `docs/TEST_RECORDS.md`。
+
+### 16.4 M6 已落地的统计与日志页面
+
+- `StatisticsPage` 通过 `AppRuntime` 取得同一 Controller；在页面可见期间订阅事件序列，事件提交后刷新统计和当前日志筛选，退出页面时释放订阅。分页与筛选查询经 Controller 串行队列进入共享 RDB。
+- 累计指标来自 `cargo_results` 与 `sessions`，展示 A/B/C、待处理、失败、取消、在途数量、分拣成功率、累计运行时长和按运行时长折算的吞吐。取消记录不计入成功率分母。
+- 七日图按设备本地日历日汇总已完成分拣、待处理、失败和取消记录。查询仅聚合近七天的终结结果，不读取在途货物作为产量。
+- 日志支持时间范围、事件类型、级别及货物编号筛选；列表按时间倒序显示，使用时间戳与日志 ID 组成游标加载较早记录。Controller 复制筛选参数后再排队，避免 UI 后续编辑改变正在执行的查询条件。
+- API 17 模拟器已核对累计结果 A=4、B=0、C=1、完成总数 5；七日图显示 12 月 11 日 3 件、12 月 12 日 2 件；实际筛选分拣完成事件及今天的日志均正确更新列表。设备测试 116/116 通过。

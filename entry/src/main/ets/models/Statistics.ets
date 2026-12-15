@@ -3,6 +3,7 @@ export class StatisticsBucket {
   completed: number = 0;
   pending: number = 0;
   failed: number = 0;
+  cancelled: number = 0;
 }
 
 export class StatisticsSnapshot {

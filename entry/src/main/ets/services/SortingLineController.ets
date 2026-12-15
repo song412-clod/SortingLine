@@ -5,9 +5,11 @@ import { ConfigurationSnapshot } from '../models/Configuration';
 import { CargoStage, DiverterPhase, ExitId, FaultType, LineStatus, LogType, MotionState, RunMode } from '../models/Enums';
 import { CommandResult, CommandType, LineCommand } from '../models/LineCommand';
 import { RunLog } from '../models/RunLog';
+import { StatisticsSnapshot } from '../models/Statistics';
 import { RuntimeCheckpoint } from '../models/SimulationState';
 import { RuleSet } from '../models/SortingRule';
 import { RuntimeTransition } from '../storage/RuntimeRepository';
+import { LogCursor, LogFilter, LogPage } from '../storage/LogRepository';
 import { StorageCodec } from '../storage/StorageCodec';
 import { ControllerInitialState, ControllerStorage, OverviewHistory, SimulationClock } from './ControllerStorage';
 import { DeviceService } from './DeviceService';
@@ -342,6 +344,18 @@ export class SortingLineController {
 
   loadOverview(): Promise<OverviewHistory> {
     return this.enqueue((): Promise<OverviewHistory> => this.storage.loadOverview());
+  }
+
+  loadStatistics(nowMs: number = Date.now()): Promise<StatisticsSnapshot> {
+    return this.enqueue((): Promise<StatisticsSnapshot> => this.storage.loadStatistics(nowMs));
+  }
+
+  queryLogs(filter: LogFilter, cursor: LogCursor | null = null, limit: number = 30): Promise<LogPage> {
+    const copy = new LogFilter();
+    copy.sessionId = filter.sessionId; copy.cargoId = filter.cargoId;
+    copy.level = filter.level; copy.type = filter.type;
+    copy.fromMs = filter.fromMs; copy.toMs = filter.toMs;
+    return this.enqueue((): Promise<LogPage> => this.storage.queryLogs(copy, cursor, limit));
   }
 
   setBackground(value: boolean): Promise<void> {

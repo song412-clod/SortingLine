@@ -43,11 +43,11 @@ export class LogRepository {
       if (!Number.isSafeInteger(cursor.timestampMs) || cursor.timestampMs < 0 || cursor.id.length === 0) {
         return Promise.reject(new StorageError('INVALID_FILTER', '日志分页游标无效'));
       }
-      clauses.push('(timestamp>? OR (timestamp=? AND id>?))');
+      clauses.push('(timestamp<? OR (timestamp=? AND id<?))');
       args.push(cursor.timestampMs, cursor.timestampMs, cursor.id);
     }
     args.push(limit + 1);
-    const sql = `SELECT payload FROM run_logs WHERE ${clauses.join(' AND ')} ORDER BY timestamp,id LIMIT ?`;
+    const sql = `SELECT payload FROM run_logs WHERE ${clauses.join(' AND ')} ORDER BY timestamp DESC,id DESC LIMIT ?`;
     return this.db.run(async (store: relationalStore.RdbStore): Promise<LogPage> => {
       const rows = await store.querySql(sql, args);
       const page = new LogPage();

@@ -155,6 +155,22 @@ export default function storageTest() {
       await rejects(async (): Promise<void> => { await service.runtime.recentCompleted(); });
     });
 
+    it('statistics_groups_committed_results_into_seven_local_days', 0, async (): Promise<void> => {
+      const today = new Date(); today.setHours(12, 0, 0, 0);
+      const now = today.getTime();
+      const initial = await service.runtime.beginSession(now - 3000);
+      const active = activeCargoTransition(initial);
+      await service.runtime.commitTransition(active);
+      const completed = completedTransition(active.checkpoint);
+      await service.runtime.commitTransition(completed);
+
+      const stats = await service.runtime.statistics(now);
+      expect(stats.timeBuckets.length).assertEqual(7);
+      expect(stats.timeBuckets[6].startAtMs <= now).assertTrue();
+      expect(stats.timeBuckets[6].completed).assertEqual(1);
+      expect(stats.completedA).assertEqual(1);
+    });
+
     it('storage_failure_rolls_back_all_writes_and_retry_succeeds', 0, async (): Promise<void> => {
       const first = await service.runtime.beginSession(1000);
       const active = activeCargoTransition(first); await service.runtime.commitTransition(active);
@@ -316,6 +332,7 @@ export default function storageTest() {
       const second = await service.logs.query(new LogFilter(), first.next, 2);
       const third = await service.logs.query(new LogFilter(), second.next, 2);
       expect(first.items.length + second.items.length + third.items.length).assertEqual(5);
+      expect(first.items[0].eventSequence > first.items[1].eventSequence).assertTrue();
       expect(first.items[1].id === second.items[0].id).assertFalse(); expect(third.next).assertNull();
       const filter = new LogFilter(); filter.cargoId = 'cargo-even';
       expect((await service.logs.query(filter)).items.length).assertEqual(3);

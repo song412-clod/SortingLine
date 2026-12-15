@@ -4,6 +4,7 @@ import { RuntimeCheckpoint } from '../models/SimulationState';
 import { RuleSet } from '../models/SortingRule';
 import { StatisticsSnapshot } from '../models/Statistics';
 import { RestoreResult, RuntimeTransition } from '../storage/RuntimeRepository';
+import { LogCursor, LogFilter, LogPage } from '../storage/LogRepository';
 import { StorageService } from './StorageService';
 
 export class ControllerInitialState {
@@ -22,6 +23,8 @@ export interface ControllerStorage {
   commit(transition: RuntimeTransition): Promise<boolean>;
   saveRules(rules: RuleSet): Promise<void>;
   loadOverview(): Promise<OverviewHistory>;
+  loadStatistics(nowMs?: number): Promise<StatisticsSnapshot>;
+  queryLogs(filter: LogFilter, cursor: LogCursor | null, limit: number): Promise<LogPage>;
   close(): Promise<void>;
 }
 
@@ -46,6 +49,12 @@ export class RepositoryControllerStorage implements ControllerStorage {
     result.recentResults = await this.service.runtime.recentCompleted();
     result.statistics = await this.service.runtime.statistics();
     return result;
+  }
+  loadStatistics(nowMs: number = Date.now()): Promise<StatisticsSnapshot> {
+    return this.service.runtime.statistics(nowMs);
+  }
+  queryLogs(filter: LogFilter, cursor: LogCursor | null, limit: number): Promise<LogPage> {
+    return this.service.logs.query(filter, cursor, limit);
   }
   close(): Promise<void> { return this.service.close(); }
 }

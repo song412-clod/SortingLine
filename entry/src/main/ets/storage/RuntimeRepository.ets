@@ -5,7 +5,7 @@ import { CargoStage, DecisionStatus, ExitId, LineStatus, LogType } from '../mode
 import { RunLog } from '../models/RunLog';
 import { Sensor } from '../models/Sensor';
 import { RuntimeCheckpoint } from '../models/SimulationState';
-import { StatisticsSnapshot } from '../models/Statistics';
+import { StatisticsBucket, StatisticsSnapshot } from '../models/Statistics';
 import { RuleEngine } from '../services/RuleEngine';
 import { readConfiguration, writeConfiguration } from './ConfigurationRepository';
 import { Database, readPayload } from './Database';
@@ -233,7 +233,10 @@ export class RuntimeRepository {
     });
   }
 
-  statistics(): Promise<StatisticsSnapshot> {
+  statistics(nowMs: number = Date.now()): Promise<StatisticsSnapshot> {
+    if (!Number.isSafeInteger(nowMs) || nowMs < 0) {
+      return Promise.reject(new StorageError('INVALID_TIME', '统计时间无效'));
+    }
     return this.db.run(async (store: relationalStore.RdbStore): Promise<StatisticsSnapshot> => {
       const result = new StatisticsSnapshot();
       const rows = await store.querySql('SELECT stage,exit_id,COUNT(*) FROM cargo_results GROUP BY stage,exit_id');
@@ -255,9 +258,45 @@ export class RuntimeRepository {
       finally { elapsed.close(); }
       const checkpoint = await readCheckpoint(store);
       if (checkpoint !== null) { result.activeCount = checkpoint.stateDto.cargos.length; }
+      const today = new Date(nowMs);
+      today.setHours(0, 0, 0, 0);
+      for (let offset = 6; offset >= 0; offset--) {
+        const day = new Date(today.getTime());
+        day.setDate(day.getDate() - offset);
+        const bucket = new StatisticsBucket();
+        bucket.startAtMs = day.getTime();
+        result.timeBuckets.push(bucket);
+      }
+      const firstDay = result.timeBuckets[0].startAtMs;
+      const dailyRows = await store.querySql(
+        "SELECT strftime('%Y-%m-%d', timestamp / 1000, 'unixepoch', 'localtime'), stage, exit_id, COUNT(*) " +
+        'FROM cargo_results WHERE timestamp>=? AND timestamp<=? GROUP BY 1,2,3',
+        [firstDay, nowMs]);
+      try {
+        while (dailyRows.goToNextRow()) {
+          const key = dailyRows.getString(0);
+          const stage = dailyRows.getString(1);
+          const exit = dailyRows.getString(2);
+          const count = dailyRows.getLong(3);
+          const bucket = result.timeBuckets.find((item: StatisticsBucket): boolean =>
+            localDateKey(item.startAtMs) === key);
+          if (bucket === undefined) { continue; }
+          if (stage === CargoStage.CANCELLED) { bucket.cancelled += count; }
+          else if (stage === CargoStage.FAILED) { bucket.failed += count; }
+          else if (exit === ExitId.PENDING) { bucket.pending += count; }
+          else if (exit === ExitId.A || exit === ExitId.B || exit === ExitId.C) { bucket.completed += count; }
+        }
+      } finally { dailyRows.close(); }
       return result;
     });
   }
+}
+
+function localDateKey(timestampMs: number): string {
+  const date = new Date(timestampMs);
+  const month = `${date.getMonth() + 1}`.padStart(2, '0');
+  const day = `${date.getDate()}`.padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
 }
 
 async function readCheckpoint(store: relationalStore.RdbStore): Promise<RuntimeCheckpoint | null> {

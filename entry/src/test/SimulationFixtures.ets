@@ -5,6 +5,8 @@ import { RuleSet } from '../main/ets/models/SortingRule';
 import { ControllerInitialState, ControllerStorage, OverviewHistory, SimulationClock } from '../main/ets/services/ControllerStorage';
 import { createDefaultRuleSet } from '../main/ets/services/DefaultRules';
 import { RuntimeTransition } from '../main/ets/storage/RuntimeRepository';
+import { LogCursor, LogFilter, LogPage } from '../main/ets/storage/LogRepository';
+import { StatisticsSnapshot } from '../main/ets/models/Statistics';
 import { StorageCodec } from '../main/ets/storage/StorageCodec';
 import { SortingLineController } from '../main/ets/services/SortingLineController';
 
@@ -64,6 +66,8 @@ export class MemoryControllerStorage implements ControllerStorage {
   }
   async saveRules(rules: RuleSet): Promise<void> { this.initial.rules = rules; }
   async loadOverview(): Promise<OverviewHistory> { return new OverviewHistory(); }
+  async loadStatistics(nowMs: number = Date.now()): Promise<StatisticsSnapshot> { return new StatisticsSnapshot(); }
+  async queryLogs(filter: LogFilter, cursor: LogCursor | null, limit: number): Promise<LogPage> { return new LogPage(); }
   async close(): Promise<void> { this.closed = true; }
 }
 
