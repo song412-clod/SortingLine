@@ -1,0 +1,2306 @@
+start ability successfully.
+
+OHOS_REPORT_SUM: 5
+OHOS_REPORT_STATUS: class=DomainModels
+
+
+OHOS_REPORT_STATUS: class=DomainModels
+OHOS_REPORT_STATUS: current=1
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=different_cargos_do_not_share_measurement_or_decision
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=DomainModels
+OHOS_REPORT_STATUS: current=1
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=different_cargos_do_not_share_measurement_or_decision
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=DomainModels
+OHOS_REPORT_STATUS: current=2
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=fault_acknowledgement_cannot_clear_an_active_fault
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=DomainModels
+OHOS_REPORT_STATUS: current=2
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=fault_acknowledgement_cannot_clear_an_active_fault
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=9
+
+
+OHOS_REPORT_STATUS: class=DomainModels
+OHOS_REPORT_STATUS: current=3
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=cleared_fault_still_needs_acknowledgement
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=DomainModels
+OHOS_REPORT_STATUS: current=3
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=cleared_fault_still_needs_acknowledgement
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=3
+
+
+OHOS_REPORT_STATUS: class=DomainModels
+OHOS_REPORT_STATUS: current=4
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=independent_states_do_not_share_devices_or_fault_lists
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=DomainModels
+OHOS_REPORT_STATUS: current=4
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=independent_states_do_not_share_devices_or_fault_lists
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=8
+
+
+OHOS_REPORT_STATUS: class=DomainModels
+OHOS_REPORT_STATUS: current=5
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=checkpoint_and_configuration_instances_are_independent
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=DomainModels
+OHOS_REPORT_STATUS: current=5
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=checkpoint_and_configuration_instances_are_independent
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=DomainModels
+OHOS_REPORT_STATUS: suiteconsuming=24
+
+
+OHOS_REPORT_SUM: 4
+OHOS_REPORT_STATUS: class=InputValidator
+
+
+OHOS_REPORT_STATUS: class=InputValidator
+OHOS_REPORT_STATUS: current=6
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=decimal_kg_is_converted_to_exact_integer_grams
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=InputValidator
+OHOS_REPORT_STATUS: current=6
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=decimal_kg_is_converted_to_exact_integer_grams
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=4
+
+
+OHOS_REPORT_STATUS: class=InputValidator
+OHOS_REPORT_STATUS: current=7
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=minimum_and_maximum_cargo_weight_are_valid
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=InputValidator
+OHOS_REPORT_STATUS: current=7
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=minimum_and_maximum_cargo_weight_are_valid
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=InputValidator
+OHOS_REPORT_STATUS: current=8
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_number_formats_and_out_of_range_values_are_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=InputValidator
+OHOS_REPORT_STATUS: current=8
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_number_formats_and_out_of_range_values_are_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=16
+
+
+OHOS_REPORT_STATUS: class=InputValidator
+OHOS_REPORT_STATUS: current=9
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unknown_color_and_non_integer_grams_are_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=InputValidator
+OHOS_REPORT_STATUS: current=9
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unknown_color_and_non_integer_grams_are_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=4
+
+
+OHOS_REPORT_STATUS: class=InputValidator
+OHOS_REPORT_STATUS: suiteconsuming=26
+
+
+OHOS_REPORT_SUM: 26
+OHOS_REPORT_STATUS: class=RuleEngine
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=10
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=default_rules_are_valid
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=10
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=default_rules_are_valid
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=11
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=heavy_red_uses_highest_priority
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=11
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=heavy_red_uses_highest_priority
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=12
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=weight_threshold_neighbours_4999_5000_5001
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=12
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=weight_threshold_neighbours_4999_5000_5001
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=4
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=13
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=blue_uses_c_exit
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=13
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=blue_uses_c_exit
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=14
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unmatched_valid_color_uses_pending
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=14
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unmatched_valid_color_uses_pending
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=3
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=15
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=disabled_high_priority_rule_is_skipped
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=15
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=disabled_high_priority_rule_is_skipped
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=16
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=priority_does_not_depend_on_array_order_or_mutate_it
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=16
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=priority_does_not_depend_on_array_order_or_mutate_it
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=4
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=17
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=changed_priority_changes_next_decision
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=17
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=changed_priority_changes_next_decision
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=18
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=all_and_any_have_different_meaning
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=18
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=all_and_any_have_different_meaning
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=19
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=all_six_weight_operators_include_correct_boundary
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=19
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=all_six_weight_operators_include_correct_boundary
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=11
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=20
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=color_not_equal_is_supported
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=20
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=color_not_equal_is_supported
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=5
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=21
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=empty_ruleset_has_a_valid_default
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=21
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=empty_ruleset_has_a_valid_default
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=10
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=22
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=pending_or_invalid_measurement_is_blocked
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=22
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=pending_or_invalid_measurement_is_blocked
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=6
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=23
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=faulty_or_stale_sensor_cannot_use_default_exit
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=23
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=faulty_or_stale_sensor_cannot_use_default_exit
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=24
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unknown_color_and_invalid_weight_are_blocked
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=24
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unknown_color_and_invalid_weight_are_blocked
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=14
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=25
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_time_and_future_reading_are_blocked
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=25
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_time_and_future_reading_are_blocked
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=26
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=empty_and_excessive_conditions_are_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=26
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=empty_and_excessive_conditions_are_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=3
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=27
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=duplicate_ids_and_priorities_are_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=27
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=duplicate_ids_and_priorities_are_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=28
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_metadata_and_exit_are_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=28
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_metadata_and_exit_are_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=29
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=incompatible_color_operator_and_nan_threshold_are_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=29
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=incompatible_color_operator_and_nan_threshold_are_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=30
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=contradictory_color_all_is_rejected_but_any_is_valid
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=30
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=contradictory_color_all_is_rejected_but_any_is_valid
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=4
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=31
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=empty_integer_interval_is_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=31
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=empty_integer_interval_is_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=5
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=32
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=not_equal_can_exclude_the_only_possible_weight
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=32
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=not_equal_can_exclude_the_only_possible_weight
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=33
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=any_rule_with_one_possible_branch_remains_valid
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=33
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=any_rule_with_one_possible_branch_remains_valid
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=34
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=shadowed_rule_produces_warning_without_blocking_save
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=34
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=shadowed_rule_produces_warning_without_blocking_save
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=6
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=35
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=decision_snapshot_survives_rule_edits_and_new_version
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: current=35
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=decision_snapshot_survives_rule_edits_and_new_version
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=6
+
+
+OHOS_REPORT_STATUS: class=RuleEngine
+OHOS_REPORT_STATUS: suiteconsuming=102
+
+
+OHOS_REPORT_SUM: 10
+OHOS_REPORT_STATUS: class=StorageCodec
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=36
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=valid_rules_and_configuration_rehydrate_as_instances
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=36
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=valid_rules_and_configuration_rehydrate_as_instances
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=3
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=37
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=malformed_root_missing_fields_and_wrong_types_are_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=37
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=malformed_root_missing_fields_and_wrong_types_are_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=4
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=38
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_enums_cannot_enter_the_domain
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=38
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_enums_cannot_enter_the_domain
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=4
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=39
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_distribution_and_weight_range_are_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=39
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_distribution_and_weight_range_are_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=3
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=40
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=duplicate_sensor_types_are_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=40
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=duplicate_sensor_types_are_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=3
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=41
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=checkpoint_metadata_and_newer_version_are_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=41
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=checkpoint_metadata_and_newer_version_are_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=6
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=42
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recovery_stops_drive_and_requires_manual_continue
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=42
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recovery_stops_drive_and_requires_manual_continue
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=43
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=uncleared_or_unacknowledged_fault_recovers_as_faulted
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=43
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=uncleared_or_unacknowledged_fault_recovers_as_faulted
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=44
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=duplicate_cargo_and_invalid_generator_sequence_are_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=44
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=duplicate_cargo_and_invalid_generator_sequence_are_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=3
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=45
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=in_transit_cargo_cannot_already_be_completed
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: current=45
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=in_transit_cargo_cannot_already_be_completed
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=StorageCodec
+OHOS_REPORT_STATUS: suiteconsuming=32
+
+
+OHOS_REPORT_SUM: 25
+OHOS_REPORT_STATUS: class=M2Storage
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=46
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=first_open_initializes_default_data_once
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=46
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=first_open_initializes_default_data_once
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=340
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=47
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=rules_are_immutable_versioned_and_survive_reopen
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=47
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=rules_are_immutable_versioned_and_survive_reopen
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=181
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=48
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_rules_are_not_written
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=48
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=invalid_rules_are_not_written
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=114
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=49
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=configuration_survives_reopen_and_stale_save_is_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=49
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=configuration_survives_reopen_and_stale_save_is_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=132
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=50
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=active_site_restores_paused_with_position_and_decision
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=50
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=active_site_restores_paused_with_position_and_decision
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=151
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=51
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=faults_are_real_instances_after_restore
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=51
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=faults_are_real_instances_after_restore
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=130
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=52
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=completion_result_log_and_checkpoint_commit_once
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=52
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=completion_result_log_and_checkpoint_commit_once
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=237
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=53
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recent_completed_reads_committed_results_newest_first_and_excludes_cancelled
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=53
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recent_completed_reads_committed_results_newest_first_and_excludes_cancelled
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=303
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=54
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recent_completed_rejects_inconsistent_result_payload
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=54
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recent_completed_rejects_inconsistent_result_payload
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=139
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=55
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=storage_failure_rolls_back_all_writes_and_retry_succeeds
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=55
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=storage_failure_rolls_back_all_writes_and_retry_succeeds
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=187
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=56
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=same_revision_with_changed_payload_is_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=56
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=same_revision_with_changed_payload_is_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=114
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=57
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=event_gap_is_rejected_without_partial_writes
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=57
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=event_gap_is_rejected_without_partial_writes
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=128
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=58
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=in_transit_cargo_cannot_disappear_without_result
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=58
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=in_transit_cargo_cannot_disappear_without_result
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=137
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=59
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unhandled_fault_cannot_be_removed_from_site
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=59
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unhandled_fault_cannot_be_removed_from_site
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=107
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=60
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=changed_replay_event_is_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=60
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=changed_replay_event_is_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=109
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=61
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=failed_configuration_checkpoint_transaction_keeps_old_configuration
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=61
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=failed_configuration_checkpoint_transaction_keeps_old_configuration
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=111
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=62
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=session_identifier_is_not_reused_after_reopen
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=62
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=session_identifier_is_not_reused_after_reopen
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=139
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=63
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=missing_configuration_with_history_is_not_replaced_by_defaults
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=63
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=missing_configuration_with_history_is_not_replaced_by_defaults
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=161
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=64
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=config_change_requires_atomic_checkpoint
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=64
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=config_change_requires_atomic_checkpoint
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=114
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=65
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=rule_changes_do_not_reinterpret_old_in_transit_decision
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=65
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=rule_changes_do_not_reinterpret_old_in_transit_decision
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=145
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=66
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=corrupt_checkpoint_is_retained_and_requires_recovery
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=66
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=corrupt_checkpoint_is_retained_and_requires_recovery
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=149
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=67
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=missing_historical_rule_blocks_recovery
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=67
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=missing_historical_rule_blocks_recovery
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=188
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=68
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=newer_schema_is_rejected_without_reinitializing_it
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=68
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=newer_schema_is_rejected_without_reinitializing_it
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=167
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=69
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=log_pagination_and_filters_are_consistent
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=69
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=log_pagination_and_filters_are_consistent
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=175
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=70
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=preferences_are_flushed_and_survive_cache_removal
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: current=70
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=preferences_are_flushed_and_survive_cache_removal
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=123
+
+
+OHOS_REPORT_STATUS: class=M2Storage
+OHOS_REPORT_STATUS: suiteconsuming=3981
+
+
+OHOS_REPORT_SUM: 1
+OHOS_REPORT_STATUS: class=M2RestartSeed
+
+
+OHOS_REPORT_STATUS: class=M2RestartSeed
+OHOS_REPORT_STATUS: current=71
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=persist_fixture_for_process_restart
+OHOS_REPORT_STATUS_CODE: 1
+
+M2_PROCESS_ID seed=11896
+
+
+OHOS_REPORT_STATUS: class=M2RestartSeed
+OHOS_REPORT_STATUS: current=71
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=persist_fixture_for_process_restart
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=165
+
+
+OHOS_REPORT_STATUS: class=M2RestartSeed
+OHOS_REPORT_STATUS: suiteconsuming=165
+
+
+OHOS_REPORT_SUM: 1
+OHOS_REPORT_STATUS: class=M2RestartVerify
+
+
+OHOS_REPORT_STATUS: class=M2RestartVerify
+OHOS_REPORT_STATUS: current=72
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recover_saved_site_after_process_restart_without_double_counting
+OHOS_REPORT_STATUS_CODE: 1
+
+M2_PROCESS_ID verify=11896
+
+
+OHOS_REPORT_STATUS: class=M2RestartVerify
+OHOS_REPORT_STATUS: current=72
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=recover_saved_site_after_process_restart_without_double_counting
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=96
+
+
+OHOS_REPORT_STATUS: class=M2RestartVerify
+OHOS_REPORT_STATUS: suiteconsuming=96
+
+
+OHOS_REPORT_SUM: 14
+OHOS_REPORT_STATUS: class=SimulationEngine
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=73
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=fixed_step_moves_speed_times_delta
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=73
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=fixed_step_moves_speed_times_delta
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=3
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=74
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=crossed_sensor_is_clamped_and_processing_takes_time
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=74
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=crossed_sensor_is_clamped_and_processing_takes_time
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=75
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=paused_step_freezes_position_processing_and_generation
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=75
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=paused_step_freezes_position_processing_and_generation
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=76
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=trailing_cargo_waits_at_minimum_gap
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=76
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=trailing_cargo_waits_at_minimum_gap
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=77
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=three_branch_cargos_keep_gap_to_nearest_leader
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=77
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=three_branch_cargos_keep_gap_to_nearest_leader
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=78
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=diverter_waits_for_actuation_and_then_routes_without_counting
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=78
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=diverter_waits_for_actuation_and_then_routes_without_counting
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=5
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=79
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=diverter_holds_cargo_until_target_branch_has_safe_gap
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=79
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=diverter_holds_cargo_until_target_branch_has_safe_gap
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=9
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=80
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=reaching_exit_emits_one_result_and_removes_cargo
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=80
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=reaching_exit_emits_one_result_and_removes_cargo
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=5
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=81
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unhealthy_sensor_cannot_return_known_source_color
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=81
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=unhealthy_sensor_cannot_return_known_source_color
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=82
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=interlock_pauses_before_moving_or_measuring
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=82
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=interlock_pauses_before_moving_or_measuring
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=83
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=fixed_seed_reproduces_colors_and_weights
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=83
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=fixed_seed_reproduces_colors_and_weights
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=3
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=84
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=backpressure_preserves_rng_sequence_and_reports_reason
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=84
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=backpressure_preserves_rng_sequence_and_reports_reason
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=3
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=85
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=auto_mode_generates_only_at_due_time
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=85
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=auto_mode_generates_only_at_due_time
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=3
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=86
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=legacy_checkpoint_without_timer_is_readable_and_negative_timer_is_rejected
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: current=86
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=legacy_checkpoint_without_timer_is_readable_and_negative_timer_is_rejected
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=SimulationEngine
+OHOS_REPORT_STATUS: suiteconsuming=42
+
+
+OHOS_REPORT_SUM: 18
+OHOS_REPORT_STATUS: class=SortingLineController
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=87
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=default_red_cargo_completes_once
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=87
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=default_red_cargo_completes_once
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=52
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=88
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=pause_freezes_and_resume_continues_from_same_position
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=88
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=pause_freezes_and_resume_continues_from_same_position
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=8
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=89
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=speed_change_updates_config_checkpoint_and_motion
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=89
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=speed_change_updates_config_checkpoint_and_motion
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=8
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=90
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=configuration_is_atomic_bounded_and_blocked_while_running
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=90
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=configuration_is_atomic_bounded_and_blocked_while_running
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=17
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=91
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=stop_preserves_site_and_start_rechecks_interlocks
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=91
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=stop_preserves_site_and_start_rechecks_interlocks
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=10
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=92
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=same_fault_injection_is_idempotent_and_freezes_site
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=92
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=same_fault_injection_is_idempotent_and_freezes_site
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=9
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=93
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=multiple_faults_require_clear_and_ack_all_before_manual_resume
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=93
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=multiple_faults_require_clear_and_ack_all_before_manual_resume
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=14
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=94
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=diverter_fault_freezes_switch_until_cleared_acknowledged_and_resumed
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=94
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=diverter_fault_freezes_switch_until_cleared_acknowledged_and_resumed
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=52
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=95
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=sensor_fault_restarts_incomplete_reading_after_recovery
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=95
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=sensor_fault_restarts_incomplete_reading_after_recovery
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=23
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=96
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=priority_hot_update_only_applies_before_identification
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=96
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=priority_hot_update_only_applies_before_identification
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=31
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=97
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=background_saves_and_foreground_does_not_auto_resume
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=97
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=background_saves_and_foreground_does_not_auto_resume
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=9
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=98
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=long_stall_pauses_instead_of_teleporting_cargo
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=98
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=long_stall_pauses_instead_of_teleporting_cargo
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=7
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=99
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=fixed_step_accumulates_small_delta_and_periodically_saves
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=99
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=fixed_step_accumulates_small_delta_and_periodically_saves
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=12
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=100
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=write_failure_freezes_and_retry_reuses_original_request_then_pauses
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=100
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=write_failure_freezes_and_retry_reuses_original_request_then_pauses
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=10
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=101
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=cancellation_requires_confirmation_and_never_counts_as_success
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=101
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=cancellation_requires_confirmation_and_never_counts_as_success
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=6
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=102
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=mode_switch_is_blocked_during_run_and_auto_mode_generates
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=102
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=mode_switch_is_blocked_during_run_and_auto_mode_generates
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=16
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=103
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=snapshot_mutation_and_disposed_observer_do_not_change_controller
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=103
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=snapshot_mutation_and_disposed_observer_do_not_change_controller
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=5
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=104
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=queued_commands_run_serially_and_close_rejects_new_operations
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: current=104
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=queued_commands_run_serially_and_close_rejects_new_operations
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=5
+
+
+OHOS_REPORT_STATUS: class=SortingLineController
+OHOS_REPORT_STATUS: suiteconsuming=294
+
+
+OHOS_REPORT_SUM: 5
+OHOS_REPORT_STATUS: class=RuntimeOwner
+
+
+OHOS_REPORT_STATUS: class=RuntimeOwner
+OHOS_REPORT_STATUS: current=105
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=new_open_waits_for_prior_close_to_finish
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuntimeOwner
+OHOS_REPORT_STATUS: current=105
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=new_open_waits_for_prior_close_to_finish
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=RuntimeOwner
+OHOS_REPORT_STATUS: current=106
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=failed_close_keeps_original_controller_for_retry
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuntimeOwner
+OHOS_REPORT_STATUS: current=106
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=failed_close_keeps_original_controller_for_retry
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=5
+
+
+OHOS_REPORT_STATUS: class=RuntimeOwner
+OHOS_REPORT_STATUS: current=107
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=failed_open_can_be_retried
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuntimeOwner
+OHOS_REPORT_STATUS: current=107
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=failed_open_can_be_retried
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=RuntimeOwner
+OHOS_REPORT_STATUS: current=108
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=controller_close_save_failure_retains_retryable_site
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuntimeOwner
+OHOS_REPORT_STATUS: current=108
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=controller_close_save_failure_retains_retryable_site
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=12
+
+
+OHOS_REPORT_STATUS: class=RuntimeOwner
+OHOS_REPORT_STATUS: current=109
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=release_after_rapid_reopen_closes_new_controller
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=RuntimeOwner
+OHOS_REPORT_STATUS: current=109
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=release_after_rapid_reopen_closes_new_controller
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=2
+
+
+OHOS_REPORT_STATUS: class=RuntimeOwner
+OHOS_REPORT_STATUS: suiteconsuming=23
+
+
+OHOS_REPORT_SUM: 4
+OHOS_REPORT_STATUS: class=M3ControllerDatabaseIntegration
+
+
+OHOS_REPORT_STATUS: class=M3ControllerDatabaseIntegration
+OHOS_REPORT_STATUS: current=110
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=real_database_persists_each_route_measurement_and_decision_once
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M3ControllerDatabaseIntegration
+OHOS_REPORT_STATUS: current=110
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=real_database_persists_each_route_measurement_and_decision_once
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=612
+
+
+OHOS_REPORT_STATUS: class=M3ControllerDatabaseIntegration
+OHOS_REPORT_STATUS: current=111
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=active_fault_and_identified_cargo_restore_then_resume_and_complete
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M3ControllerDatabaseIntegration
+OHOS_REPORT_STATUS: current=111
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=active_fault_and_identified_cargo_restore_then_resume_and_complete
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=359
+
+
+OHOS_REPORT_STATUS: class=M3ControllerDatabaseIntegration
+OHOS_REPORT_STATUS: current=112
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=database_failure_rolls_back_and_controller_retry_keeps_site_paused
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M3ControllerDatabaseIntegration
+OHOS_REPORT_STATUS: current=112
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=database_failure_rolls_back_and_controller_retry_keeps_site_paused
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=323
+
+
+OHOS_REPORT_STATUS: class=M3ControllerDatabaseIntegration
+OHOS_REPORT_STATUS: current=113
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=restart_discards_interrupted_sensor_reading_timer
+OHOS_REPORT_STATUS_CODE: 1
+
+
+OHOS_REPORT_STATUS: class=M3ControllerDatabaseIntegration
+OHOS_REPORT_STATUS: current=113
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=restart_discards_interrupted_sensor_reading_timer
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=362
+
+
+OHOS_REPORT_STATUS: class=M3ControllerDatabaseIntegration
+OHOS_REPORT_STATUS: suiteconsuming=1656
+
+
+OHOS_REPORT_SUM: 1
+OHOS_REPORT_STATUS: class=M3RestartSeed
+
+
+OHOS_REPORT_STATUS: class=M3RestartSeed
+OHOS_REPORT_STATUS: current=114
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=persist_controller_site_for_process_restart
+OHOS_REPORT_STATUS_CODE: 1
+
+M3_PROCESS_ID seed=11896
+
+
+OHOS_REPORT_STATUS: class=M3RestartSeed
+OHOS_REPORT_STATUS: current=114
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=persist_controller_site_for_process_restart
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=349
+
+
+OHOS_REPORT_STATUS: class=M3RestartSeed
+OHOS_REPORT_STATUS: suiteconsuming=349
+
+
+OHOS_REPORT_SUM: 1
+OHOS_REPORT_STATUS: class=M3RestartVerify
+
+
+OHOS_REPORT_STATUS: class=M3RestartVerify
+OHOS_REPORT_STATUS: current=115
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=restore_controller_site_in_new_process_and_finish_once
+OHOS_REPORT_STATUS_CODE: 1
+
+M3_PROCESS_ID verify=11896
+
+
+OHOS_REPORT_STATUS: class=M3RestartVerify
+OHOS_REPORT_STATUS: current=115
+OHOS_REPORT_STATUS: id=JS
+OHOS_REPORT_STATUS: numtests=115
+OHOS_REPORT_STATUS: stream=
+OHOS_REPORT_STATUS: test=restore_controller_site_in_new_process_and_finish_once
+OHOS_REPORT_STATUS_CODE: 0
+OHOS_REPORT_STATUS: consuming=191
+
+
+OHOS_REPORT_STATUS: class=M3RestartVerify
+OHOS_REPORT_STATUS: suiteconsuming=191
+
+
+OHOS_REPORT_RESULT: stream=Tests run: 115, Failure: 0, Error: 0, Pass: 115, Ignore: 0
+OHOS_REPORT_CODE: 0
+OHOS_REPORT_STATUS: taskconsuming=6981
+
+TestFinished-ResultCode: 0
+TestFinished-ResultMsg: your test finished!!!
+user test finished.

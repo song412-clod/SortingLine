@@ -116,6 +116,8 @@ export class SortingLineController {
     const copy = new LineCommand(command.type);
     copy.color = command.color; copy.weightGrams = command.weightGrams; copy.speedMmPerSec = command.speedMmPerSec;
     copy.mode = command.mode; copy.autoGenerate = command.autoGenerate; copy.deviceId = command.deviceId;
+    copy.minGapMm = command.minGapMm; copy.diverterSwitchMs = command.diverterSwitchMs;
+    copy.generationIntervalMs = command.generationIntervalMs; copy.maxActiveCargo = command.maxActiveCargo;
     copy.enabled = command.enabled; copy.faultType = command.faultType; copy.faultId = command.faultId;
     copy.confirmed = command.confirmed;
     return this.enqueue(async (): Promise<CommandResult> => {
@@ -185,6 +187,35 @@ export class SortingLineController {
         if (command.mode !== RunMode.MANUAL && command.mode !== RunMode.AUTO) { return new CommandResult(false, '运行模式无效'); }
         config.simulation.mode = command.mode; config.simulation.autoGenerate = command.autoGenerate;
         message = '运行模式已更新'; break;
+      case CommandType.SET_CONFIGURATION: {
+        if (state.lineStatus === LineStatus.RUNNING || state.diverter.phase !== DiverterPhase.IDLE) {
+          return new CommandResult(false, '请暂停运行并等待分流机构空闲后修改参数');
+        }
+        if (!InputValidator.isIntegerInRange(command.speedMmPerSec, 100, 2000) ||
+          !InputValidator.isIntegerInRange(command.minGapMm, 200, 2000) ||
+          !InputValidator.isIntegerInRange(command.diverterSwitchMs, 20, 10000) ||
+          !InputValidator.isIntegerInRange(command.generationIntervalMs, 500, 10000) ||
+          !InputValidator.isIntegerInRange(command.maxActiveCargo, 1, 32)) {
+          return new CommandResult(false, '设备或仿真参数超出允许范围');
+        }
+        if (command.maxActiveCargo < state.cargos.length) {
+          return new CommandResult(false, '最大在途数量不能小于当前货物数量');
+        }
+        if (command.mode !== RunMode.MANUAL && command.mode !== RunMode.AUTO) {
+          return new CommandResult(false, '运行模式无效');
+        }
+        config.devices.speedMmPerSec = command.speedMmPerSec;
+        config.devices.minGapMm = command.minGapMm;
+        config.devices.diverterSwitchMs = command.diverterSwitchMs;
+        config.simulation.mode = command.mode;
+        config.simulation.autoGenerate = command.mode === RunMode.AUTO && command.autoGenerate;
+        config.simulation.generationIntervalMs = command.generationIntervalMs;
+        config.simulation.maxActiveCargo = command.maxActiveCargo;
+        state.conveyor.speedMmPerSec = command.speedMmPerSec;
+        state.conveyor.minGapMm = command.minGapMm;
+        message = '设备与仿真参数已保存';
+        break;
+      }
       case CommandType.SET_SENSOR_ENABLED: {
         if (state.lineStatus === LineStatus.RUNNING) { return new CommandResult(false, '请先暂停再修改传感器'); }
         const sensor = state.sensors.find((item): boolean => item.id === command.deviceId);

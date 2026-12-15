@@ -59,7 +59,7 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 
 ## M2 存储约定与接续入口
 
-- M3 已实现 Controller、固定步进仿真、工位流程、设备联锁与故障状态机，并调用 M2 仓储接口；M4 已接入总览与 Canvas，下一阶段为 M5 设备、规则、仿真设置和导航，不重建项目或替换 SDK。
+- M3 已实现 Controller、固定步进仿真、工位流程、设备联锁与故障状态机，并调用 M2 仓储接口；M4 已接入总览与 Canvas；M5 页面代码已实现，模拟器 UI/RDB 验收待设备连接，不重建项目或替换 SDK。
 - `Database` 每实例一个连接和串行队列；所有仓储共用该实例，禁止嵌套事务或在外部另开并行写连接。建表版本 1，`allowRebuild=false`，未知版本/损坏数据保留并报告。
 - 实际表：schema_meta、rule_sets（整版本 JSON）、configuration（设备/仿真完整快照）、sessions、runtime_checkpoint、cargo_results、fault_records、run_logs。规则版本为最大版本，历史不覆盖；会话自增 ID 与序列组合生成货物 ID。
 - `RuntimeTransition` 是原子保存接口：checkpoint/events/results/可选 configuration。检查点包含 configurationRevision；已有现场的配置变更必须走此接口。事件序列连续，结果与日志同事务，revision 重试一致才幂等；在途货物消失必须有终结结果，未处理故障不能直接移除。
@@ -81,10 +81,18 @@ $env:PATH = 'D:\DevEco Studio\DevEco Studio\tools\node;D:\DevEco Studio\DevEco S
 
 ## M4 总览与场景接续
 
-- 入口 `pages/Index.ets` 挂载 `OverviewPage`；总览提供真实启停/暂停/继续/调速、颜色与 kg 重量上料、选中货物详情、前三条启用规则摘要及默认出口、仿真时长、累计数量与最近完成记录。其他四页和导航尚待 M5/M6。
+- 入口 `pages/Index.ets` 现挂载总览、设备、规则、仿真设置四页；统计与日志页计划在 M6 实现。M5 页通过 AppRuntime 共享 Controller 并订阅快照。
 - `ConveyorScene` 只读 `SimulationState`，通过 `LineGeometry.point` 投影 `routeId + distanceMm`，没有独立业务时钟；按投影深度绘制、同投影点击命中，隐藏时停绘，重新可见时画最新快照。
 - 总览订阅 Controller，普通位移约 40ms 节流，事件/故障/后台/保存阻断即时更新；销毁时释放订阅，异步返回使用 generation 防护。API 17 的 Canvas 字体需用 `UIContext.vp2px` 换算后设置 px；自定义组件需显式高度。
 - `SortingLineController.loadOverview()` 经串行队列读取 `OverviewHistory`；仓储 `recentCompleted(limit=10)` 仅返回已提交完成记录，限制 1—50，校验 payload 与索引字段一致，关闭 ResultSet。界面只随业务事件刷新历史，不每帧查库。
 - 2026-12-13 应用最终 ArkTS/HAP 编译通过（12s415ms），设备测试累计 114/114，通过数、Failure/Error/Ignore 与结束码均核对。2026-12-14 补验规则摘要、时长暂停冻结、双货物点击、900mm/s 调速、完成计数与停止提示；另已验证在途现场重启恢复及后台回来暂停。
 - UI 验证在模拟器业务数据库中保留了 5 条完成演示记录（A=4、C=1），没有清空数据库；结束时已停止、0 件在途，速度恢复为 600mm/s。证据见 `docs/test-evidence/m4-*` 和 `docs/TEST_RECORDS.md`。
 - 超长 uitest 抓取/滚动曾触发现有 250ms 卡顿保护；已做显示节流和不可见 Canvas 停绘。未测量或承诺 32 件货物 30fps；横竖屏、宽屏、真机与故障按钮全流程待后续验收。
+
+## M5 设备/规则/仿真页面接续
+
+- 新增 `DevicesPage`、`RulesPage`、`SimulationSettingsPage`；当前 `Index` 导航包含总览、设备、规则、设置四页，统计与日志完整页留给 M6。
+- `LineCommand.SET_CONFIGURATION` 校验后将设备和仿真参数与检查点通过既有 `RuntimeTransition` 原子提交；仅暂停/停止且分流机构空闲时可修改。速度 100—2000mm/s，最小间距 200—2000mm，分流 20—10000ms，上料间隔 500—10000ms，最大在途 1—32 且不得小于当前货物数。
+- 2026-12-15 固定 API 17 工具链下应用和 ohosTest HAP 编译通过；本地 Hypium 82/82，API 17 模拟器设备测试 115/115（Failure/Error/Ignore 0）。新增配置测试覆盖运行时拒绝、边界校验、当前货物数约束和配置/检查点 revision 一致。
+- API 17 模拟器 UI 已实际验证设备页三类故障的注入、解除、确认流程；规则保存生成版本 2；仿真速度和设备最小间距分别验证保存为 600mm/s、200mm。强制停止后重启，规则版本 2、参数、暂停状态和 0 件在途均恢复；设备页显示无活动故障。业务数据库未清空。
+- README、技术方案和 `docs/TEST_RECORDS.md` 已记录 M5 设备验收。后续待做 M6 统计与日志页面；横竖屏、宽屏、真机签名与运行、满载帧率仍待验证。

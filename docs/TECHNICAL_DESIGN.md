@@ -2,7 +2,7 @@
 
 状态：用户已确认，按 M1—M7 分阶段实施。本文中的模型和接口属于设计契约，实际进展以项目记忆和测试记录为准。
 
-当前进展（2026-12-14）：M1—M4 已实现并完成各阶段记录的验证。运行总览与 Canvas 已接入真实控制器，设备/规则/仿真设置与导航由 M5 实现，统计与日志完整页由 M6 实现。第 2 节保留首次工程检查的历史结果；M4 实际接口与剩余验证见第 16.2 节。
+当前进展（2026-12-15）：M1—M5 已完成；M5 页面在 API 17 模拟器完成实际交互与重启恢复验收，设备测试累计 115/115 通过。统计与日志完整页仍由 M6 实现。第 2 节保留首次工程检查的历史结果；已落地接口与验证边界见第 16 节。
 
 检查日期：2026-12-08。工程根目录：`D:\HarmonyOS_Projects\SortingLine`。
 
@@ -555,11 +555,19 @@ screenY = originY + (worldX + worldY) × scale × sin(30°) - worldZ × scale
 
 ### 16.2 M4 已落地的总览与渲染接口
 
-- `pages/Index.ets` 保留原入口，挂载 `OverviewPage`。页面通过 `AppRuntime.get()` 获取应用级控制器，订阅隔离快照，销毁时退订；不会在页面内重复建立存储连接。
+- `pages/Index.ets` 保留原入口，挂载 `OverviewPage`。页面通过 `AppRuntime.get()` 获取应用级控制器，订阅隔离快照，销毁时退订；不会在页面内重复建立存储连接。M5 已加入设备、规则和仿真设置页面，统计与日志页面待 M6。
 - `ConveyorScene` 接收 `state: SimulationState`、`selectedCargoId: string` 与 `onCargoSelected(id)`。主线、识别工位、分流和四条支路共用 `LineGeometry.point`，货物位置由真实路线与距离决定；Canvas 只负责投影、绘制和点击命中。
-- 总览命令调用现有 `execute(LineCommand)`，覆盖启停、暂停/继续、上料、速度及保存重试；已有故障提供解除原因和报警确认按钮，故障注入及完整设备操作页面留待 M5。
+- 总览命令调用现有 `execute(LineCommand)`，覆盖启停、暂停/继续、上料、速度及保存重试；已有故障提供解除原因和报警确认按钮。M5 的设备页补充了故障注入、原因解除、报警确认和设备参数操作。
 - 货物详情使用测量与决策快照，分别显示计划出口和实际出口。未识别、未命中、尚未到达等状态明确区分；完成后由最近记录展示真实到达结果。
 - `RuntimeRepository.recentCompleted(limit = 10): Promise<Cargo[]>` 只查已提交完成结果，按完成时间与货物 ID 倒序，限制 1—50 条并校验记录字段一致性；取消或在途货物不会进入最近完成列表。
 - `ControllerStorage.loadOverview()` 返回 `OverviewHistory`（`recentResults`、`statistics`）；`SortingLineController.loadOverview()` 在现有串行队列内调用。页面在事件序列变化时查询历史，普通位置变化不查询数据库。
 - 规则摘要从当前真实规则版本提取前三条启用规则，显示优先级、名称、ALL/ANY 条件和出口，额外启用规则显示数量；默认出口独立显示。运行时长读取 `elapsedRunMs`，表示仿真工艺时间。
-- 当前为最大宽度 720vp 的单列滚动布局；五页导航、宽屏多列布局、横竖屏测试、真机及 32 件货物帧率仍待后续阶段。完整验证与证据见 `docs/TEST_RECORDS.md`。
+- 当前为最大宽度 720vp 的单列滚动布局；M5 已接入总览、设备、规则、仿真设置四项导航，统计与日志入口由 M6 加入。宽屏多列布局、横竖屏测试、真机及 32 件货物帧率仍待后续阶段。完整验证与证据见 `docs/TEST_RECORDS.md`。
+
+### 16.3 M5 已落地的设备、规则与仿真页面
+
+- `DevicesPage`、`RulesPage`、`SimulationSettingsPage` 均通过 `AppRuntime.get()` 使用同一应用级 Controller，订阅页面快照并在离开时释放订阅；四项导航保留 M4 总览入口。统计与日志页面由 M6 完成。
+- 设备页支持编辑最小间距与分流动作时间、启停传感器及三类故障的注入/原因解除/报警确认。故障解除、报警确认和手动继续仍是分离操作，Controller 负责联锁。
+- 规则页先复制规则集作为草稿，由 `RuleEngine.validate` 校验后调用 `saveRules` 写入新版本；优先级通过交换数值调整，既有货物决策保留原规则快照。
+- 设置页编辑模式、自动上料、速度、生成间隔和最大在途量；设备/仿真数值共用 `SET_CONFIGURATION`，由 Controller 校验后和现场检查点原子保存。修改仅允许在暂停/停止且分流机构空闲时执行。
+- API 17 应用与设备测试 HAP 编译通过；本地 Hypium 82/82 通过。2026-12-15 当前没有 hdc 连接设备，因此页面 UI、真实数据库联调和设备重启恢复尚未验收，见 `docs/TEST_RECORDS.md`。
