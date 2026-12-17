@@ -371,7 +371,8 @@ export struct StatisticsPage {
               .onClick((): void => { this.chooseLevel(LogLevel.ERROR); });
           }.width('100%');
           TextInput({ text: this.cargoIdText, placeholder: '按货物编号筛选日志' }).id('statistics-cargo-filter')
-            .height(40).backgroundColor('#1B2D43').onChange((value: string): void => { this.cargoIdText = value; });
+            .height(40).fontColor('#F0F5FF').placeholderColor('#687F9B').backgroundColor('#1B2D43')
+            .onChange((value: string): void => { this.cargoIdText = value; });
           Button('应用编号筛选').id('statistics-apply-filter').width('100%').height(36).fontSize(12)
             .backgroundColor('#2B4562').enabled(!this.loading)
             .onClick((): void => { this.refresh(); });

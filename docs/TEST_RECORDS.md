@@ -255,7 +255,7 @@ M5 的应用 HAP、设备测试 HAP 和本地 Hypium 均通过；设备测试使
 - 新增/扩展的 `RuleDraftOperations` 测试覆盖空白和合法/非法重量、上移、下移、旧数组乱序恢复、移动后删除的优先级连续性、无效边界，以及命中/默认/阻断试算。最终本地 Hypium **91/91 通过，Failure 0、Error 0、Ignore 0**；完整输出见 `entry/.test/default/intermediates/test/coverage_data/test_result.txt`。
 - API 17 SDK 声明确认十进制键盘类型为 `InputType.NUMBER_DECIMAL`（SDK ETS 声明 `since 11`）；最终 ArkTS 编译接受该 API。
 - `AppRuntime` 复用 EntryAbility 的 `UIAbilityContext` 并共享 PreferencesStore；设置页 Toggle 保存 `showCargoLabels`，总览订阅后将偏好传给 `ConveyorScene`。场景开关只显示或隐藏工位/出口标签文字，不重复绘制或移除工位图形。PreferencesStore 设备测试覆盖 flush 后移除缓存再打开恢复；本轮模拟器 UI 复测确认标签即时联动，强制停止并重启后偏好仍恢复。最终结束时恢复了原偏好值“显示”。
-- 桌面应用名称与 Ability 标签为“智能分拣线”。README、需求说明、技术方案与本记录已对齐竖屏边界、试算能力及最新验证数量；保留 `CODEX_PROJECT_MEMORY.md` 和录屏链接占位，四张最终 UI 截图已采集。
+- 桌面应用名称与 Ability 标签为“智能分拣线”。已统一优化设备管理、分拣规则、仿真设置、统计日志四个页面全部 `TextInput` 的亮色字体与深色底色对比度，并在 API 17 模拟器重新安装后刷新四张最终 UI 截图；同时清理了开发过程临时文档。README、需求说明、技术方案与本记录已对齐竖屏边界、试算能力及最新验证数量（应用 HAP 构建通过、本地 Hypium 91/91 通过）。
 
 ### 最终源码构建结果与限制
 

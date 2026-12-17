@@ -10,7 +10,6 @@
 /.clang-tidy
 **/.test
 /.appanalyzer
-/codex-work/
 /signing/
 *.p12
 *.p7b

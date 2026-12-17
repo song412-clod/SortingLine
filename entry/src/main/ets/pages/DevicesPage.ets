@@ -113,13 +113,15 @@ export struct DevicesPage {
           Row({ space: 8 }) {
             Text('货物最小间距').fontSize(13).fontColor('#91A6C1');
             TextInput({ text: this.gapText, placeholder: '200—2000' }).id('devices-gap-input')
-              .type(InputType.Number).layoutWeight(1).onChange((value: string): void => { this.gapText = value; });
+              .type(InputType.Number).fontColor('#F0F5FF').placeholderColor('#687F9B').backgroundColor('#1C2D45')
+              .layoutWeight(1).onChange((value: string): void => { this.gapText = value; });
             Text('mm').fontSize(12).fontColor('#91A6C1');
           }.width('100%');
           Row({ space: 8 }) {
             Text('分流动作时间').fontSize(13).fontColor('#91A6C1');
             TextInput({ text: this.switchText, placeholder: '20—10000' }).id('devices-switch-input')
-              .type(InputType.Number).layoutWeight(1).onChange((value: string): void => { this.switchText = value; });
+              .type(InputType.Number).fontColor('#F0F5FF').placeholderColor('#687F9B').backgroundColor('#1C2D45')
+              .layoutWeight(1).onChange((value: string): void => { this.switchText = value; });
             Text('ms').fontSize(12).fontColor('#91A6C1');
           }.width('100%');
           Button('保存设备参数').id('devices-save').width('100%').height(42)

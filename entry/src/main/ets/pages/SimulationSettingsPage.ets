@@ -171,19 +171,22 @@ export struct SimulationSettingsPage {
           Row({ space: 8 }) {
             Text('输送速度').fontSize(13).fontColor('#91A6C1').layoutWeight(1);
             TextInput({ text: this.speedText, placeholder: '100—2000' }).id('settings-speed')
-              .type(InputType.Number).width('45%').onChange((value: string): void => { this.speedText = value; });
+              .type(InputType.Number).fontColor('#F0F5FF').placeholderColor('#687F9B').backgroundColor('#1C2D45')
+              .width('45%').onChange((value: string): void => { this.speedText = value; });
             Text('mm/s').fontSize(11).fontColor('#91A6C1');
           }.width('100%');
           Row({ space: 8 }) {
             Text('自动生成间隔').fontSize(13).fontColor('#91A6C1').layoutWeight(1);
             TextInput({ text: this.intervalText, placeholder: '500—10000' }).id('settings-interval')
-              .type(InputType.Number).width('45%').onChange((value: string): void => { this.intervalText = value; });
+              .type(InputType.Number).fontColor('#F0F5FF').placeholderColor('#687F9B').backgroundColor('#1C2D45')
+              .width('45%').onChange((value: string): void => { this.intervalText = value; });
             Text('ms').fontSize(11).fontColor('#91A6C1');
           }.width('100%');
           Row({ space: 8 }) {
             Text('最大在途数量').fontSize(13).fontColor('#91A6C1').layoutWeight(1);
             TextInput({ text: this.maxCargoText, placeholder: '1—32' }).id('settings-max-cargo')
-              .type(InputType.Number).width('45%').onChange((value: string): void => { this.maxCargoText = value; });
+              .type(InputType.Number).fontColor('#F0F5FF').placeholderColor('#687F9B').backgroundColor('#1C2D45')
+              .width('45%').onChange((value: string): void => { this.maxCargoText = value; });
             Text('件').fontSize(11).fontColor('#91A6C1');
           }.width('100%');
           Button('保存仿真参数').id('settings-save').width('100%').height(42)

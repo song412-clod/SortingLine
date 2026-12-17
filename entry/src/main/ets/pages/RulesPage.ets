@@ -266,6 +266,7 @@ export struct RulesPage {
               Row({ space: 8 }) {
                 Text(`优先级 ${rule.priority}`).fontSize(12).fontColor('#8CC3FF');
                 TextInput({ text: rule.name, placeholder: '规则名称' }).id(`rules-name-${rule.id}`)
+                  .fontColor('#F0F5FF').placeholderColor('#687F9B').backgroundColor('#1C2D45')
                   .layoutWeight(1).onChange((value: string): void => {
                     this.updateRule(index, (item: SortingRule): void => { item.name = value; });
                   });
@@ -297,7 +298,8 @@ export struct RulesPage {
                       .onClick((): void => { this.cycleColor(index, conditionIndex); });
                   } else {
                     TextInput({ text: `${condition.weightGrams}`, placeholder: '克' }).id(`rules-weight-${rule.id}-${conditionIndex}`)
-                      .type(InputType.Number).layoutWeight(1).onChange((value: string): void => {
+                      .type(InputType.Number).fontColor('#F0F5FF').placeholderColor('#687F9B').backgroundColor('#1C2D45')
+                      .layoutWeight(1).onChange((value: string): void => {
                         const grams = RuleDraftOperations.parseWeightInput(value);
                         if (grams !== null) {
                           this.updateCondition(index, conditionIndex, (item: RuleCondition): void => { item.weightGrams = grams; });
@@ -362,7 +364,8 @@ export struct RulesPage {
             Row({ space: 8 }) {
               Text('测试重量').fontSize(12).fontColor('#91A6C1');
               TextInput({ text: this.trialWeightText, placeholder: '0.001—20' }).id('rules-trial-weight')
-                .type(InputType.NUMBER_DECIMAL).layoutWeight(1)
+                .type(InputType.NUMBER_DECIMAL).fontColor('#F0F5FF').placeholderColor('#687F9B').backgroundColor('#1C2D45')
+                .layoutWeight(1)
                 .onChange((value: string): void => { this.trialWeightText = value; this.clearTrial(); });
               Text('kg').fontSize(11).fontColor('#91A6C1');
             }.width('100%');

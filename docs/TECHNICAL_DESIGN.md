@@ -51,7 +51,6 @@
 | 设备连接 | `hdc list targets` 返回 `[Empty]` | 本次实际检查 |
 | Git | 当前根目录及父目录未识别为 Git 仓库 | `git rev-parse`、`git status` |
 | Git 身份 | 当前 `git config --get user.name/user.email` 均未返回值 | 本次实际检查；首次提交前需取得用户指定身份 |
-| 项目指令与记忆 | 检查前未发现项目级 `AGENTS.md`、`CODEX_PROJECT_MEMORY.md` | 根目录、上级目录与源码目录检查 |
 
 保留现有 SDK、Stage 模型、单 entry 结构、包名和依赖版本。`local.properties` 当前没有显式 SDK 路径，不据此判定 SDK 缺失；本次使用 IDE 内置工具链成功编译。没有单独的项目 `tsconfig.json`，ArkTS 由 Hvigor 和 SDK ETS 工具链处理，不添加通用 TypeScript 配置覆盖它。
 
@@ -166,13 +165,11 @@ SortingLine/
 ├─ hvigor/                                     # 现有构建配置
 ├─ build-profile.json5                         # 保留版本与模型
 ├─ oh-package.json5 / oh-package-lock.json5     # 保留依赖版本
-├─ CODEX_PROJECT_MEMORY.md                     # 长期约定与有效命令
 ├─ README.md                                   # 后续：说明、截图、录屏与运行方式
 ├─ docs/
 │  ├─ TECHNICAL_DESIGN.md                      # 本文
 │  ├─ REQUIREMENTS.md                          # 后续：软件需求说明书
 │  └─ TEST_RECORDS.md                          # 后续：实际输入、结果、证据与修复
-├─ codex-work/                                 # 按需：临时日志、截图、脚本，用后清理
 └─ entry/
    ├─ build-profile.json5 / hvigorfile.ts / oh-package.json5
    └─ src/
